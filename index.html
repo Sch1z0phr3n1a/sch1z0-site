@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sch1z0</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: #e8e6f0;
+      background: #0d0b14;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .glow {
+      position: fixed;
+      width: 60vmax; height: 60vmax;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .g1 { background: #6d3df5; top: -20vmax; left: -15vmax; }
+    .g2 { background: #e0457b; bottom: -25vmax; right: -15vmax; animation-delay: -9s; }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(8vmax, 6vmax) scale(1.15); }
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+    main {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 2.5rem 3rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      background: rgba(20, 16, 32, 0.55);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, #b9a3ff, #ff8fb5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p {
+      margin-top: 0.9rem;
+      font-size: 1rem;
+      color: #a9a3bd;
+    }
+    p::after {
+      content: "_";
+      margin-left: 2px;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <main>
+    <h1>sch1z0</h1>
+    <p>website draft - just testing</p>
+  </main>
+</body>
+</html>
