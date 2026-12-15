@@ -1,16 +1,8 @@
 /**
- * SCH1Z0 — MEMBERS DIRECTORY DATA
- * ─────────────────────────────────────────────────────────────────────────────
- * ⚠️  CONTENT REQUIRED FROM THE SCH1Z0 TEAM
- * No verified member information has been supplied yet, so every entry below is
- * a clearly-labelled PLACEHOLDER SLOT (placeholder: true). Placeholder slots are
- * rendered as "Profile pending" and never show a fictional name, photo or bio.
- *
- * To add a real member:
- *   1. Copy the TEMPLATE at the bottom of this file into MEMBERS.
- *   2. Fill in verified details only. Put photos in /public/members/<id>.jpg.
- *   3. Delete the placeholder slot it replaces.
- * To hide all placeholder slots once real data is in, set SHOW_PLACEHOLDERS = false.
+ * SCH1Z0 MEMBERS DIRECTORY DATA
+ * Bios and expertise are drafts written for the site; ask each member to confirm or edit theirs.
+ * To add a member, copy the TEMPLATE at the bottom into MEMBERS. Photos go in /public/members/<id>.jpg.
+ * Only list verified achievements.
  */
 
 export type MemberCategory = 'leadership' | 'core' | 'ctf' | 'cryptic' | 'member'
@@ -45,28 +37,76 @@ export type Member = {
   placeholder?: boolean
 }
 
-export const SHOW_PLACEHOLDERS = true
+export const SHOW_PLACEHOLDERS = false
 
-const slot = (id: string, role: string, categories: MemberCategory[]): Member => ({
-  id,
-  name: 'Profile pending',
-  role,
-  categories,
-  bio: 'This profile slot is waiting for verified information from the Sch1z0 team. Details will appear here once confirmed.',
-  expertise: [],
-  placeholder: true,
-})
 
 export const MEMBERS: Member[] = [
-  slot('slot-leadership-1', 'Founder / Leadership', ['leadership', 'core']),
-  slot('slot-leadership-2', 'Founder / Leadership', ['leadership', 'core']),
-  slot('slot-core-1', 'Core Team', ['core']),
-  slot('slot-core-2', 'Core Team', ['core']),
-  slot('slot-ctf-1', 'CTF Specialist', ['ctf']),
-  slot('slot-ctf-2', 'CTF Specialist', ['ctf']),
-  slot('slot-cryptic-1', 'Cryptic Hunt Specialist', ['cryptic']),
-  slot('slot-cryptic-2', 'Cryptic Hunt Specialist', ['cryptic']),
-  slot('slot-member-1', 'Member', ['member']),
+  {
+    id: 'keys',
+    name: 'Atharv Goyal',
+    handle: 'keys_',
+    role: 'President and founder',
+    categories: ['leadership', 'core', 'ctf', 'cryptic'],
+    bio: 'Started Sch1z0 to give students a place to break things properly. Sets the direction, writes levels for both tracks and keeps the whole thing running.',
+    expertise: ['Web exploitation', 'Cryptography', 'Puzzle design', 'Leadership'],
+    socials: [{ label: 'Instagram', href: 'https://www.instagram.com/atharvbeats/' }],
+  },
+  {
+    id: 'firefeet',
+    name: 'Siddhartha Agrawal',
+    handle: 'firefeet',
+    role: 'Admin team',
+    categories: ['core', 'cryptic'],
+    bio: 'Lives in the cryptic hunt track, building layered clues that reward lateral thinking. Happiest when a hint looks harmless and isn\'t.',
+    expertise: ['OSINT', 'Wordplay', 'Steganography', 'Puzzle design'],
+    socials: [{ label: 'Instagram', href: 'https://www.instagram.com/s1d.w/' }],
+  },
+  {
+    id: 'itznub',
+    name: 'Atharva Singh Negi',
+    handle: 'itznub',
+    role: 'Admin team',
+    categories: ['core', 'ctf', 'cryptic'],
+    bio: 'Believes every cipher can be cracked with enough patience. Builds and tests levels across both tracks.',
+    expertise: ['Cryptography', 'Classical ciphers', 'Reverse engineering', 'OSINT'],
+    socials: [{ label: 'Instagram', href: 'https://www.instagram.com/nubshalldecipherit/' }],
+  },
+  {
+    id: 'match',
+    name: 'Nilay Mishra',
+    handle: 'match',
+    role: 'Admin team',
+    categories: ['core', 'ctf', 'cryptic'],
+    bio: 'Digs through files, packets and metadata for the detail everyone else missed. Writes forensics heavy CTF levels and hunt clues.',
+    expertise: ['Forensics', 'Web exploitation', 'OSINT'],
+    socials: [{ label: 'Instagram', href: 'https://www.instagram.com/geela_paani_/' }],
+  },
+  {
+    id: 'mr-pixel',
+    name: 'Mr. Pixel',
+    role: 'Admin team',
+    categories: ['core', 'ctf', 'cryptic'],
+    bio: 'Hides things in plain sight, usually inside an image. Behind most of the visual and stego puzzles on both tracks.',
+    expertise: ['Steganography', 'Image forensics', 'Puzzle design'],
+  },
+  {
+    id: 'anshu',
+    name: 'Anshuman',
+    handle: 'anshu',
+    role: 'Admin team',
+    categories: ['core', 'ctf', 'cryptic'],
+    bio: 'Keeps the challenge infrastructure up and the levels fair. Comfortable anywhere there\'s a terminal.',
+    expertise: ['Linux', 'Networking', 'Web exploitation'],
+  },
+  {
+    id: 'zeus',
+    name: 'Agastya',
+    handle: 'Zeus',
+    role: 'Teacher',
+    categories: ['ctf', 'cryptic'],
+    bio: 'Teaches and mentors Sch1z0 players, turning stuck moments into lessons. Guides newcomers through their first CTF levels and hunts.',
+    expertise: ['Mentoring', 'Cryptography', 'Problem solving'],
+  },
 ]
 
 /*
