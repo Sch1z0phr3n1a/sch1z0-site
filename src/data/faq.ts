@@ -1,4 +1,4 @@
-import { DISCORD_URL, INSTAGRAM_URL } from './site'
+import { CONTACT, DISCORD_URL, INSTAGRAM_URL, MAILTO } from './site'
 
 /** Edit answers freely. Keep them accurate: do not add requirements Sch1z0 hasn’t set. */
 export type Faq = { q: string; a: string; links?: { label: string; href: string }[] }
@@ -41,5 +41,10 @@ export const FAQS: Faq[] = [
     q: 'How do I become a member?',
     a: 'Joining the Discord makes you part of the Sch1z0 community. If you’re interested in a more involved role with the team, reach out to the organisers directly on the server.',
     links: [{ label: 'Join the Discord', href: DISCORD_URL }],
+  },
+  {
+    q: 'How do I contact Sch1z0 for business or partnerships?',
+    a: `Email the team at ${CONTACT.email} for sponsorships, collaborations, events or any other business enquiry.`,
+    links: [{ label: CONTACT.email, href: MAILTO }],
   },
 ]

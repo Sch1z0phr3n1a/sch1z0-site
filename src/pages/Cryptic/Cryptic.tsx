@@ -11,7 +11,7 @@ import Button from '../../components/ui/Button'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
 import DecryptedText from '../../components/animations/DecryptedText'
-import FinalCTA from '../../components/sections/FinalCTA'
+import NextPage from '../../components/sections/NextPage'
 import { CipherVisual } from '../../components/cards/Visuals'
 import { DiscordIcon } from '../../components/ui/Icons'
 
@@ -286,8 +286,8 @@ export default function Cryptic() {
         <Button href="#demo" size="lg" cursor="Solve">
           Try the demo hunt
         </Button>
-        <Button href={track.cta.href} size="lg" variant="ghost" icon={<DiscordIcon size={18} />}>
-          {track.cta.label}
+        <Button href="/challenges/ctf" size="lg" variant="ghost">
+          CTF track
         </Button>
       </PageHero>
       <div className="relative bg-gradient-to-b from-transparent via-ink/80 to-ink">
@@ -310,7 +310,7 @@ export default function Cryptic() {
         </section>
         <Anatomy />
         <Pillars />
-        <FinalCTA title={['The next clue', 'drops', 'tomorrow.']} cta={track.cta.label} />
+        <NextPage to="/members" label="Members" index="03" />
       </div>
     </>
   )

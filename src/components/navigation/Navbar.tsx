@@ -3,12 +3,10 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import { NAV_ITEMS } from '../../data/navigation'
-import { DISCORD_URL } from '../../data/site'
 import Logo from '../ui/Logo'
 import Magnetic from '../animations/Magnetic'
 import MobileMenu from './MobileMenu'
 import { cn } from '../../lib/utils'
-import { DiscordIcon } from '../ui/Icons'
 
 const isActive = (pathname: string, to: string) => (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(to + '/'))
 
@@ -126,18 +124,13 @@ export default function Navbar() {
 
             <div className="flex items-center gap-2">
               <Magnetic strength={0.2} className="hidden sm:inline-block">
-                <a
-                  href={DISCORD_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-accent px-5 font-display text-[0.9rem] font-medium text-ink isolate"
-                  data-cursor="Join"
+                <Link
+                  to="/community"
+                  className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full border border-line-strong px-5 font-display text-[0.9rem] font-medium text-bone isolate transition-colors duration-500 hover:border-accent hover:text-ink"
                 >
-                  <span aria-hidden className="absolute inset-0 -z-10 translate-y-full bg-bone transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-y-0" />
-                  <DiscordIcon size={16} />
+                  <span aria-hidden className="absolute inset-0 -z-10 translate-y-full bg-accent transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-y-0" />
                   Join Sch1z0
-                  <span className="sr-only">(opens Discord in a new tab)</span>
-                </a>
+                </Link>
               </Magnetic>
               <button
                 className="relative flex h-11 w-11 items-center justify-center rounded-full border border-line-strong lg:hidden"

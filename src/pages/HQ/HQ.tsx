@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, BookOpen, Flag, LayoutGrid, Megaphone, Puzzle, Radio, Users, Inbox, Clock3, ArrowRight } from 'lucide-react'
-import { SITE, SOCIALS } from '../../data/site'
+import { CONTACT, MAILTO, SITE, SOCIALS } from '../../data/site'
 import { CTF_CATEGORIES, TRACKS } from '../../data/challenges'
 import { ANNOUNCEMENTS } from '../../data/announcements'
 import { RESOURCES, HQ_ROADMAP } from '../../data/resources'
@@ -71,7 +71,6 @@ function EmptyAnnouncements() {
     <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
       <Inbox className="h-8 w-8 text-dim" strokeWidth={1.3} />
       <p className="t-body !text-[0.92rem]">No announcements published yet.</p>
-      <a href={SOCIALS.discord.href} target="_blank" rel="noopener noreferrer" className="t-label text-accent hover:text-bone">Latest updates live on Discord →</a>
     </div>
   )
 }
@@ -120,15 +119,27 @@ function SocialTile({ kind }: { kind: 'discord' | 'instagram' }) {
   const s = SOCIALS[kind]
   const Icon = kind === 'discord' ? DiscordIcon : InstagramIcon
   return (
-    <a href={s.href} target="_blank" rel="noopener noreferrer" data-cursor={kind === 'discord' ? 'Join' : 'Follow'} className={cn('group flex items-center justify-between gap-4 rounded-[18px] border p-5 transition-all duration-500', kind === 'discord' ? 'border-accent bg-accent text-ink hover:bg-accent-soft' : 'border-line bg-graphite/85 backdrop-blur-md hover:border-accent/50')}>
+    <a href={s.href} target="_blank" rel="noopener noreferrer" data-cursor={kind === 'discord' ? 'Join' : 'Follow'} className={cn('group flex items-center justify-between gap-4 rounded-[18px] border p-5 transition-all duration-500', 'border-line bg-graphite/85 backdrop-blur-md hover:border-accent/50')}>
       <div className="flex items-center gap-4">
         <Icon size={26} />
         <div>
           <div className="font-display text-lg leading-tight">{s.label}</div>
-          <div className={cn('t-mono', kind === 'discord' ? 'text-ink/70' : 'text-mute')}>{s.handle}</div>
+          <div className="t-mono text-mute">{s.handle}</div>
         </div>
       </div>
       <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:rotate-45" />
+    </a>
+  )
+}
+
+function EmailTile() {
+  return (
+    <a href={MAILTO} className="group flex items-center justify-between gap-4 rounded-[18px] border border-line bg-graphite/85 p-5 backdrop-blur-md transition-all duration-500 hover:border-accent/50">
+      <div className="min-w-0">
+        <div className="font-display text-lg leading-tight">{CONTACT.label}</div>
+        <div className="t-mono truncate text-mute">{CONTACT.email}</div>
+      </div>
+      <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-500 group-hover:rotate-45" />
     </a>
   )
 }
@@ -154,6 +165,7 @@ function Overview({ go }: { go: (s: SectionId) => void }) {
       <div className="flex flex-col gap-4 xl:col-span-4">
         <SocialTile kind="discord" />
         <SocialTile kind="instagram" />
+        <EmailTile />
         <button onClick={() => go('resources')} className="group flex flex-1 items-center justify-between rounded-[18px] border border-line bg-graphite/85 p-5 text-left backdrop-blur-md transition-colors hover:border-accent/50">
           <div className="flex items-center gap-4">
             <BookOpen className="h-6 w-6 text-accent" strokeWidth={1.5} />
@@ -349,6 +361,7 @@ export default function HQ() {
                     <div className="grid gap-4 md:grid-cols-2">
                       <SocialTile kind="discord" />
                       <SocialTile kind="instagram" />
+                      <div className="md:col-span-2"><EmailTile /></div>
                       <Panel className="md:col-span-2" title="Community hub">
                         <p className="t-body">Daily levels, discussions and collaborative solving happen on Discord. Updates are shared on Instagram.</p>
                         <Link to="/community" className="t-label mt-4 inline-block text-accent hover:text-bone">Visit the community page →</Link>

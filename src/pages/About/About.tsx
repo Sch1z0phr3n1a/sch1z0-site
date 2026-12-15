@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
-import { DISCORD_URL, PRINCIPLES } from '../../data/site'
+import { PRINCIPLES } from '../../data/site'
 import PageHero from '../../components/ui/PageHero'
 import SectionLabel from '../../components/ui/SectionLabel'
 import Button from '../../components/ui/Button'
@@ -9,8 +9,7 @@ import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
 import DecryptedText from '../../components/animations/DecryptedText'
 import ScrubText from '../../components/sections/ScrubText'
-import FinalCTA from '../../components/sections/FinalCTA'
-import { DiscordIcon } from '../../components/ui/Icons'
+import NextPage from '../../components/sections/NextPage'
 
 const SPECIALISMS = ['Capture The Flag', 'Daily CTF levels', 'Daily cryptic hunts', 'Cybersecurity challenges', 'Cryptography & puzzles', 'Logical reasoning', 'Unconventional problem-solving', 'Collaborative learning']
 
@@ -154,8 +153,8 @@ function Approach() {
             </Reveal>
             <SplitText lines={['How we', 'actually work.']} className="t-h1 mt-6 uppercase" />
             <Reveal className="mt-10">
-              <Button href={DISCORD_URL} icon={<DiscordIcon size={16} />}>
-                See it in action
+              <Button href="/challenges" variant="ghost">
+                See the challenges
               </Button>
             </Reveal>
           </div>
@@ -199,7 +198,7 @@ export default function About() {
         <Mission />
         <Philosophy />
         <Approach />
-        <FinalCTA title={['Curious?', 'Good.', 'Come solve.']} />
+        <NextPage to="/challenges" label="Challenges" index="02" />
       </div>
     </>
   )

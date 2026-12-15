@@ -1,12 +1,10 @@
 import { ArrowUpRight } from 'lucide-react'
 import { FAQS } from '../../data/faq'
-import { DISCORD_URL } from '../../data/site'
+import { CONTACT, MAILTO } from '../../data/site'
 import PageHero from '../../components/ui/PageHero'
 import Accordion from '../../components/ui/Accordion'
 import Reveal from '../../components/animations/Reveal'
 import SectionLabel from '../../components/ui/SectionLabel'
-import Button from '../../components/ui/Button'
-import { DiscordIcon } from '../../components/ui/Icons'
 
 export default function FAQ() {
   const jsonLd = {
@@ -19,7 +17,7 @@ export default function FAQ() {
       <title>FAQ — Sch1z0</title>
       <meta name="description" content="Frequently asked questions about Sch1z0, CTFs, cryptic hunts, daily levels and how to join." />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      <PageHero index="06" label="Frequently asked" title={['Questions,', 'answered.']} accentLine={1} lead="Everything you need to know before you dive in. Still curious? Ask the community directly on Discord." className="!min-h-[70svh]" />
+      <PageHero index="06" label="Frequently asked" title={['Questions,', 'answered.']} accentLine={1} lead="Everything you need to know before you dive in. Still curious? Get in touch." className="!min-h-[70svh]" />
       <div className="relative bg-gradient-to-b from-transparent via-ink/85 to-ink">
         <section className="container-x grid gap-14 pb-32 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -27,13 +25,12 @@ export default function FAQ() {
               <Reveal>
                 <SectionLabel>{`${FAQS.length} questions`}</SectionLabel>
               </Reveal>
-              <Reveal className="mt-8 rounded-2xl border border-line bg-graphite/80 p-7 backdrop-blur-sm">
-                <DiscordIcon size={28} className="text-accent" />
-                <p className="t-h3 mt-6">Didn’t find your answer?</p>
-                <p className="t-body mt-2">The community and the team are on Discord.</p>
-                <div className="mt-6">
-                  <Button href={DISCORD_URL} magnetic={false}>Ask on Discord</Button>
-                </div>
+              <Reveal className="mt-10 border-t border-line pt-8">
+                <p className="t-h3">Didn’t find your answer?</p>
+                <p className="t-body mt-2">For business or partnership enquiries, email the team.</p>
+                <a href={MAILTO} className="mt-5 inline-block break-all font-display text-lg text-bone underline decoration-accent decoration-1 underline-offset-[6px] transition-colors hover:text-accent">
+                  {CONTACT.email}
+                </a>
               </Reveal>
             </div>
           </div>

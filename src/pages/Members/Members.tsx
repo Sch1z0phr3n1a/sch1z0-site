@@ -4,13 +4,13 @@ import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { ArrowUpRight, Info, Search, UserRound, X } from 'lucide-react'
 import { MEMBER_CATEGORIES, hasVerifiedMembers, visibleMembers, type Member, type MemberCategory } from '../../data/members'
-import { DISCORD_URL } from '../../data/site'
+import { CONTACT, MAILTO } from '../../data/site'
 import { useLenis } from '../../hooks/useLenis'
 import { initials, cn } from '../../lib/utils'
 import PageHero from '../../components/ui/PageHero'
 import MemberCard from '../../components/cards/MemberCard'
 import Reveal from '../../components/animations/Reveal'
-import FinalCTA from '../../components/sections/FinalCTA'
+import NextPage from '../../components/sections/NextPage'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -222,13 +222,13 @@ export default function Members() {
           )}
 
           <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-line pt-10 md:flex-row md:items-center">
-            <p className="t-body max-w-xl">Part of Sch1z0 and want your profile here? Reach out to the team on Discord.</p>
-            <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="t-label flex items-center gap-2 text-accent hover:text-bone">
-              Contact the team <ArrowUpRight className="h-3.5 w-3.5" />
+            <p className="t-body max-w-xl">Part of Sch1z0 and want your profile here? Get in touch with the team.</p>
+            <a href={MAILTO} className="t-label flex items-center gap-2 text-accent hover:text-bone">
+              {CONTACT.email} <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </Reveal>
         </section>
-        <FinalCTA title={['Your name', 'could be', 'next.']} />
+        <NextPage to="/community" label="Community" index="04" />
       </div>
       <AnimatePresence>{open && <ProfileModal key={open.id} member={open} onClose={() => setOpen(null)} />}</AnimatePresence>
     </>

@@ -2,10 +2,9 @@ import { useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { NAV_ITEMS } from '../../data/navigation'
-import { SOCIALS } from '../../data/site'
+import { CONTACT, MAILTO, SOCIALS } from '../../data/site'
 import { useLenis } from '../../hooks/useLenis'
-import { DiscordIcon, InstagramIcon } from '../ui/Icons'
-import Button from '../ui/Button'
+import { InstagramIcon } from '../ui/Icons'
 import { cn } from '../../lib/utils'
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -65,11 +64,11 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
             </ul>
           </nav>
           <motion.div className="container-x relative flex flex-wrap items-center gap-3 border-t border-line py-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-            <Button href={SOCIALS.discord.href} icon={<DiscordIcon size={16} />} magnetic={false}>
-              Join Sch1z0
-            </Button>
             <a href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center gap-2 rounded-full border border-line-strong px-5 text-mist">
               <InstagramIcon size={16} /> {SOCIALS.instagram.handle}
+            </a>
+            <a href={MAILTO} className="flex h-12 items-center gap-2 rounded-full border border-line-strong px-5 text-mist" aria-label={`${CONTACT.label}: ${CONTACT.email}`}>
+              {CONTACT.email}
             </a>
           </motion.div>
         </motion.div>
