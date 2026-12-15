@@ -17,7 +17,7 @@ import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
 import { EmptyState } from '@astryxdesign/core/EmptyState'
 import { Divider } from '@astryxdesign/core/Divider'
 import { sch1z0Theme } from '../../themes/sch1z0/sch1z0Theme'
-import { CONTACT, MAILTO, SOCIALS } from '../../data/site'
+import { CONTACT, MAILTO, SITE, SOCIALS } from '../../data/site'
 import { CTF_CATEGORIES, TRACKS } from '../../data/challenges'
 import { ANNOUNCEMENTS } from '../../data/announcements'
 import { RESOURCES, HQ_ROADMAP } from '../../data/resources'
@@ -172,6 +172,9 @@ function MembersSection() {
           <Button label="Open directory" variant="primary" href="/members" />
         </HStack>
         <MetadataList title={<Heading level={3}>Structure</Heading>}>
+          <MetadataListItem label="Community members">
+            <Text hasTabularNumbers>{SITE.memberCount}</Text>
+          </MetadataListItem>
           {MEMBER_CATEGORIES.filter((c) => c.id !== 'all').map((c) => {
             const n = members.filter((m) => m.categories.includes(c.id as never) && !m.placeholder).length
             return (
@@ -181,7 +184,7 @@ function MembersSection() {
             )
           })}
         </MetadataList>
-        <Text type="supporting" color="secondary">Counts include verified profiles only.</Text>
+        <Text type="supporting" color="secondary">Team counts include published profiles only.</Text>
       </Stack>
       <Lockers className="w-full" label="A bank of twelve lockers, one ajar" />
     </Grid>

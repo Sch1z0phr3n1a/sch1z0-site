@@ -53,6 +53,7 @@ function Hero() {
 
 function Intro() {
   const facts = [
+    { k: `${SITE.memberCount} members`, v: 'Players across CTF and cryptic hunts, and the number keeps growing.' },
     { k: 'Student-led', v: 'Built and run by students, for anyone curious enough to dig in.' },
     { k: 'Expert-headed', v: 'Led by top CTF and cryptic hunt players who set the bar for every level.' },
     { k: 'Unconventional', v: 'Lateral thinking is a skill. We train it every single day.' },

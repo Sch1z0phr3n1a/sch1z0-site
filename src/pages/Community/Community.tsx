@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, Copy, MessagesSquare, Puzzle, Flag, Users, Compass, GraduationCap, Repeat } from 'lucide-react'
-import { CONTACT, MAILTO, SOCIALS } from '../../data/site'
+import { CONTACT, MAILTO, SITE, SOCIALS } from '../../data/site'
 import PageHero from '../../components/ui/PageHero'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
@@ -121,7 +121,7 @@ export default function Community() {
         label="Community hub"
         title={['More than a server.', 'A community of', 'problem-solvers.']}
         accentLine={2}
-        lead="Discord is our home base. It’s where the daily levels live and where the community solves, argues, explains and celebrates together."
+        lead={`Discord is home base for ${SITE.memberCount} members. It’s where the daily levels live and where the community solves, argues, explains and celebrates together.`}
       />
       <div className="relative bg-gradient-to-b from-transparent via-ink/80 to-ink">
         <DiscordFeature />

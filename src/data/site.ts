@@ -9,6 +9,8 @@ export const SITE = {
     'An independent, student-led cybersecurity collective exploring the world of CTFs, cryptic hunts, and unconventional problem-solving.',
   /** Set this to the production domain once it is final (used for canonical/OG URLs). */
   url: '',
+  /** Community size. Update as the club grows. */
+  memberCount: '70+',
   logo: {
     dark: '/brand/sch1z0-logo-dark.png',
     original: '/brand/sch1z0-logo-original.png',
