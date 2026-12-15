@@ -61,7 +61,7 @@ export const MEMBERS: Member[] = [
   {
     id: 'firefeet',
     discordId: '772375924926578708',
-    name: 'Siddhartha Agrawal',
+    name: 'Siddhartha',
     handle: 'firefeet',
     role: 'Admin team',
     categories: ['core', 'cryptic'],
