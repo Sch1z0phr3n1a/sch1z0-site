@@ -1,107 +1,77 @@
-/* Custom GLSL for the Sch1z0 filament. No scene lights: lighting is computed here. */
+/* Custom GLSL for the Sch1z0 cipher frames. No scene lights: lighting is computed here. */
 
-const morph = /* glsl */ `
-  uniform float uTime;
-  uniform float uOrder;
-  uniform float uChaos;
-  uniform float uUnravel;
-  uniform vec3 uStretch;
-
-  vec3 morphPos(vec3 a, vec3 b, float seed) {
-    // per-loop staggered morph so the change ripples through the structure
-    float o = smoothstep(0.0, 1.0, clamp(uOrder * 1.35 - seed * 0.35, 0.0, 1.0));
-    vec3 p = mix(a, b, o);
-    float t = uTime * 0.22;
-    float amp = uChaos * 0.085 * (1.0 - o * 0.7);
-    p += amp * vec3(
-      sin(p.y * 1.7 + t + seed * 6.28),
-      sin(p.z * 2.1 + t * 1.3 + seed * 3.1),
-      sin(p.x * 1.5 + t * 0.8 + seed * 9.4)
-    );
-    p *= 1.0 + uUnravel * (0.18 + 0.55 * seed);
-    return p * uStretch;
-  }
-`
-
-export const filamentVertex = /* glsl */ `
-  ${morph}
-  attribute vec3 aPosB;
-  attribute vec3 aNormB;
-  attribute float aSeed;
-  varying vec2 vUv;
-  varying float vSeed;
+export const frameVertex = /* glsl */ `
+  attribute float aT;
+  attribute float aBar;
   varying vec3 vNormal;
-  varying vec3 vView;
-  varying float vDepth;
-
+  varying vec3 vWorld;
+  varying float vT;
+  varying float vBar;
   void main() {
-    vec3 p = morphPos(position, aPosB, aSeed);
-    float o = smoothstep(0.0, 1.0, clamp(uOrder * 1.35 - aSeed * 0.35, 0.0, 1.0));
-    vec3 n = normalize(mix(normal, aNormB, o));
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    vUv = uv;
-    vSeed = aSeed;
-    vNormal = normalize(normalMatrix * n);
-    vView = normalize(-mv.xyz);
-    vDepth = -mv.z;
-    gl_Position = projectionMatrix * mv;
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vWorld = world.xyz;
+    vNormal = normalize(mat3(modelMatrix) * normal);
+    vT = aT;
+    vBar = aBar;
+    gl_Position = projectionMatrix * viewMatrix * world;
   }
 `
 
-export const filamentFragment = /* glsl */ `
+export const frameFragment = /* glsl */ `
   uniform float uTime;
   uniform float uFlow;
   uniform float uOpacity;
-  uniform vec3 uColor;
-  uniform vec3 uDeep;
-  uniform vec3 uHot;
-  varying vec2 vUv;
-  varying float vSeed;
+  uniform float uHeat;
+  uniform vec3 uCore;
+  uniform vec3 uBase;
+  uniform vec3 uRim;
+  uniform vec3 uAccent;
   varying vec3 vNormal;
-  varying vec3 vView;
-  varying float vDepth;
-
+  varying vec3 vWorld;
+  varying float vT;
+  varying float vBar;
   void main() {
     vec3 n = normalize(vNormal);
-    vec3 L = normalize(vec3(-0.45, 0.75, 0.55));
-    float diff = dot(n, L) * 0.5 + 0.5;                    // wrapped diffuse
-    float rim = pow(1.0 - max(dot(n, vView), 0.0), 2.2);   // fresnel rim
-    vec3 H = normalize(L + vView);
-    float spec = pow(max(dot(n, H), 0.0), 48.0);
+    vec3 v = normalize(cameraPosition - vWorld);
+    vec3 keyDir = normalize(vec3(-0.45, 0.75, 0.55));
+    float diff = max(dot(n, keyDir), 0.0);
+    float fres = pow(1.0 - max(dot(n, v), 0.0), 2.5);
 
-    vec3 col = mix(uDeep, uColor, smoothstep(0.05, 0.95, diff));
-    col += rim * uColor * 0.9;
-    col += spec * uHot * 0.65;
+    // the red core lights the faces that look at it
+    vec3 toCore = uCore - vWorld;
+    float d = length(toCore);
+    float coreLight = max(dot(n, toCore / d), 0.0) * (1.4 / (1.0 + d * d * 0.9)) * uHeat;
 
-    // signal pulses travelling along each filament
-    float f = fract(vUv.x * 2.0 - uTime * 0.07 * uFlow * (0.6 + vSeed) + vSeed * 7.0);
-    float pulse = smoothstep(0.0, 0.012, f) * exp(-f * 38.0);
-    col += uHot * pulse * 1.6;
+    // a short red pulse travelling along some of the bars
+    float p = fract(vT * 0.5 - uTime * 0.11 * uFlow + vBar * 7.13);
+    float pulse = smoothstep(0.0, 0.015, p) * smoothstep(0.07, 0.015, p) * step(0.55, vBar);
 
-    // atmospheric depth: far strands sink into the dark
-    float fog = smoothstep(14.0, 7.0, vDepth);
-    col *= mix(0.22, 1.0, fog);
-
+    vec3 col = uBase * (0.28 + 0.72 * diff) + uRim * fres * 0.55;
+    col += uAccent * (coreLight + pulse * 1.3);
     gl_FragColor = vec4(col, uOpacity);
     #include <colorspace_fragment>
   }
 `
 
-export const sparkVertex = /* glsl */ `
-  ${morph}
-  attribute vec3 aPosB;
-  attribute float aRand;
-  uniform float uPixelRatio;
-  uniform float uSize;
-  varying float vAlpha;
+export const haloVertex = /* glsl */ `
+  varying vec2 vUv;
   void main() {
-    vec3 p = morphPos(position, aPosB, aRand);
-    p += 0.06 * vec3(sin(uTime * 0.6 + aRand * 40.0), cos(uTime * 0.5 + aRand * 23.0), sin(uTime * 0.4 + aRand * 11.0));
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    float tw = 0.55 + 0.45 * sin(uTime * (1.2 + aRand * 2.5) + aRand * 60.0);
-    vAlpha = tw * smoothstep(15.0, 6.0, -mv.z);
-    gl_PointSize = uSize * (0.35 + aRand * 0.9) * uPixelRatio * (8.0 / -mv.z);
+    vUv = uv;
+    vec4 mv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+    mv.xy += position.xy;
     gl_Position = projectionMatrix * mv;
+  }
+`
+
+export const haloFragment = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uOpacity;
+  varying vec2 vUv;
+  void main() {
+    float d = length(vUv - 0.5) * 2.0;
+    float a = pow(max(1.0 - d, 0.0), 3.0);
+    gl_FragColor = vec4(uColor, a * uOpacity);
+    #include <colorspace_fragment>
   }
 `
 

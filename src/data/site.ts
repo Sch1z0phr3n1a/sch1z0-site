@@ -12,10 +12,12 @@ export const SITE = {
   /** Community size. Update as the club grows. */
   memberCount: '70+',
   logo: {
-    dark: '/brand/sch1z0-logo-dark.png',
-    original: '/brand/sch1z0-logo-original.png',
-    width: 662,
-    height: 422,
+    /** SCH1Z0 wordmark: bone letters, red dot in the 0. For dark backgrounds. */
+    dark: '/brand/sch1z0-wordmark-light.svg',
+    /** Ink letters for light backgrounds. */
+    light: '/brand/sch1z0-wordmark-dark.svg',
+    width: 653,
+    height: 87,
   },
 } as const
 

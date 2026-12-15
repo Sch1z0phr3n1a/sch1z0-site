@@ -4,7 +4,7 @@ import { useGraphicsTier } from '../../hooks/useGraphicsTier'
 import { variantForPath } from './sceneConfig'
 import SceneFallback from './SceneFallback'
 
-const FilamentScene = lazy(() => import('./FilamentScene'))
+const CipherScene = lazy(() => import('./CipherScene'))
 
 /** Persistent background layer. One WebGL context for the whole site; it morphs per route. */
 export default function SceneLayer() {
@@ -17,7 +17,7 @@ export default function SceneLayer() {
         <SceneFallback variant={variant} />
       ) : (
         <Suspense fallback={null}>
-          <FilamentScene variant={variant} tier={tier} />
+          <CipherScene variant={variant} tier={tier} />
         </Suspense>
       )}
       {/* vignette keeps typography legible over the structure */}
