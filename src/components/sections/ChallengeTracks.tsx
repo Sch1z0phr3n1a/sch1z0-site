@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { TRACKS } from '../../data/challenges'
 import Reveal from '../animations/Reveal'
 import TiltCard from '../ui/TiltCard'
+import ShinyText from '../reactbits/ShinyText'
 import { CipherVisual, NetworkVisual } from '../cards/Visuals'
 
 /** The two daily ecosystems, presented with exactly equal weight. */
@@ -23,7 +24,7 @@ export default function ChallengeTracks({ headingLevel = 'h3' }: { headingLevel?
               <div className="relative flex items-center justify-between">
                 <span className="t-label text-accent">{t.code}</span>
                 <span className="t-label flex items-center gap-2 text-mute">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" /> Daily on Discord
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" /> <ShinyText text="Daily on Discord" color="#7d7c78" shineColor="#f2f0ea" speed={3} />
                 </span>
               </div>
               <div className="relative mx-auto my-6 h-56 w-full max-w-sm transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04] md:h-64" aria-hidden>

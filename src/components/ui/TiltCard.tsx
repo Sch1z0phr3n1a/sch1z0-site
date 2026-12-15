@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 import { useFinePointer, useReducedMotion } from '../../hooks/useMediaQuery'
 import { cn } from '../../lib/utils'
 

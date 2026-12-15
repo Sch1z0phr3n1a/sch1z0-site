@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { Lightbulb, Lock, RotateCcw, Unlock } from 'lucide-react'
 import { TRACKS } from '../../data/challenges'
 import { PUZZLE, normaliseAnswer } from '../../data/puzzle'

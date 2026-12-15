@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { NAV_ITEMS } from '../../data/navigation'
 import { SOCIALS } from '../../data/site'
 import { useLenis } from '../../hooks/useLenis'

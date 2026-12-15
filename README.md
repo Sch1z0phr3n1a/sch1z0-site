@@ -2,7 +2,7 @@
 
 The multi-page website for **Sch1z0**, a student-led cybersecurity collective (CTFs, cryptic hunts, unconventional problem-solving).
 
-**Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Three.js + React Three Fiber + Drei (custom GLSL) · GSAP + ScrollTrigger · Framer Motion · Lenis · Lucide
+**Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Three.js + React Three Fiber + Drei (custom GLSL) · GSAP + ScrollTrigger + SplitText · Motion (formerly Framer Motion) · React Bits · Lenis · Lucide
 
 ## Run it
 
@@ -61,6 +61,27 @@ Answers are normalised (lowercase, letters and digits only) then hashed:
 node -e "console.log(require('crypto').createHash('sha256').update('youranswer').digest('hex'))"
 ```
 
+## React Bits
+
+Components from [React Bits](https://reactbits.dev) live in `src/components/reactbits/` (TypeScript + Tailwind source, copied as the library intends, with its licence alongside):
+
+| Component | Where it's used |
+|---|---|
+| SplitText | Every headline's masked character reveal (via `animations/SplitText.tsx`) |
+| DecryptedText | Cipher-scramble text across the site (via `animations/DecryptedText.tsx`) |
+| ScrollReveal | Scroll-scrubbed paragraphs on Home and About (via `sections/ScrubText.tsx`) |
+| Magnet | Magnetic CTA buttons (via `animations/Magnetic.tsx`) |
+| ScrollVelocity | Scroll-speed-reactive marquee on Home |
+| RotatingText | Rotating discipline label in the Home hero |
+| ShinyText | "Daily / Live on Discord" badges |
+| ClickSpark | Red-orange sparks on click, site-wide |
+| Noise | Animated film-grain overlay |
+| SpotlightCard | HQ dashboard panels |
+| DotGrid | Interactive dot field behind the CTF console |
+| GlitchText | 404 page |
+
+To add more, copy a component from the React Bits repo's `src/ts-tailwind/` into that folder.
+
 ## Architecture
 
 ```
@@ -73,6 +94,7 @@ src/
     sections/     ChallengeTracks, StackedCards, ScrubText, FinalCTA
     cards/        MemberCard, SVG visuals (network, cipher wheel, daily clock)
     ui/           Button, PageHero, TiltCard, Accordion, Icons, Logo, SectionLabel
+    reactbits/    React Bits components (see above)
   pages/          one folder per route (all lazy-loaded except Home)
   data/           all editable content
   hooks/          media queries, graphics tier detection, Lenis provider

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { Check, Minus } from 'lucide-react'
 import { CTF_CATEGORIES, DIFFICULTY_TIERS, TRACKS } from '../../data/challenges'
 import PageHero from '../../components/ui/PageHero'
@@ -12,6 +12,8 @@ import FinalCTA from '../../components/sections/FinalCTA'
 import { NetworkVisual } from '../../components/cards/Visuals'
 import { DiscordIcon } from '../../components/ui/Icons'
 import { cn } from '../../lib/utils'
+import ShinyText from '../../components/reactbits/ShinyText'
+import DotGrid from '../../components/reactbits/DotGrid'
 
 const track = TRACKS.ctf
 
@@ -60,7 +62,7 @@ function Console() {
               <div className="t-label flex items-center gap-5 text-dim">
                 <span className="hidden sm:inline">{now.toLocaleDateString(undefined, { weekday: 'short', day: '2-digit', month: 'short' })}</span>
                 <span className="tabular-nums text-mist">{now.toLocaleTimeString(undefined, { hour12: false })}</span>
-                <span className="flex items-center gap-2 text-accent"><span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />Live on Discord</span>
+                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" /><ShinyText text="Live on Discord" color="#ff4328" shineColor="#ffd9c9" speed={2.5} /></span>
               </div>
             </div>
 
@@ -92,7 +94,10 @@ function Console() {
 
               {/* detail */}
               <div id="ctf-cat-panel" role="tabpanel" className="relative min-h-[420px] border-b border-line p-6 md:p-9 lg:col-span-6 lg:border-b-0 lg:border-r">
-                <div className="grid-bg pointer-events-none absolute inset-0 opacity-40" aria-hidden />
+                <div className="grid-bg pointer-events-none absolute inset-0 opacity-40 lg:hidden" aria-hidden />
+                <div className="absolute inset-0 hidden opacity-60 lg:block" aria-hidden>
+                  <DotGrid dotSize={3} gap={22} baseColor="#2a2928" activeColor="#ff4328" proximity={110} shockRadius={200} shockStrength={4} />
+                </div>
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={cat.id}

@@ -7,7 +7,8 @@ import { DISCORD_URL, SITE, SOCIALS } from '../../data/site'
 import { hasVerifiedMembers, visibleMembers } from '../../data/members'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
-import Marquee from '../../components/animations/Marquee'
+import ScrollVelocity from '../../components/reactbits/ScrollVelocity'
+import RotatingText from '../../components/reactbits/RotatingText'
 import DecryptedText from '../../components/animations/DecryptedText'
 import Parallax from '../../components/animations/Parallax'
 import Button from '../../components/ui/Button'
@@ -44,7 +45,15 @@ function Hero() {
           <span className="text-dim">Student-led cybersecurity collective</span>
         </div>
         <div className="hero-meta t-label hidden text-right text-mute md:block">
-          CTF · Cryptic hunts
+          <span className="inline-flex items-center justify-end gap-2">
+            Daily
+            <RotatingText
+              texts={['CTF levels', 'Cryptic hunts', 'Cryptography', 'Forensics', 'Logic']}
+              rotationInterval={2400}
+              staggerDuration={0.02}
+              mainClassName="text-accent"
+            />
+          </span>
           <br />
           <span className="text-dim">Unconventional problem-solving</span>
         </div>
@@ -313,15 +322,19 @@ export default function Home() {
       <title>Sch1z0 — Think Different. Break Patterns.</title>
       <meta name="description" content={SITE.description} />
       <Hero />
-      <div className="relative border-y border-line bg-ink/60 py-6 backdrop-blur-sm">
-        <Marquee duration={45}>
-          {MARQUEE.map((m) => (
-            <span key={m} className="flex items-center font-display text-2xl uppercase tracking-[-0.02em] text-bone/80 md:text-4xl">
-              <span className="px-8">{m}</span>
-              <span className="text-accent">✺</span>
-            </span>
-          ))}
-        </Marquee>
+      <div className="relative overflow-hidden border-y border-line bg-ink/60 py-6 backdrop-blur-sm" aria-hidden>
+        <ScrollVelocity
+          texts={[MARQUEE.join('  ✺  ') + '  ✺  ']}
+          velocity={40}
+          numCopies={4}
+          damping={50}
+          stiffness={400}
+          skewWithVelocity={6}
+          fadeEdges
+          className="px-4 font-display uppercase tracking-[-0.02em] text-bone/80"
+          fontSize="clamp(1.5rem, 3.2vw, 2.6rem)"
+          fontWeight={600}
+        />
       </div>
       <div className="relative bg-gradient-to-b from-ink/40 via-ink/85 to-ink">
         <Intro />

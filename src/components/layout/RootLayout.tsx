@@ -1,6 +1,6 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { LenisProvider, useLenis } from '../../hooks/useLenis'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
 import { ScrollTrigger } from '../../lib/gsap'
@@ -9,6 +9,8 @@ import Footer from './Footer'
 import SceneLayer from '../three/SceneLayer'
 import CustomCursor from '../animations/CustomCursor'
 import Loader from '../animations/Loader'
+import ClickSpark from '../reactbits/ClickSpark'
+import Noise from '../reactbits/Noise'
 
 const ease = [0.76, 0, 0.24, 1] as const
 
@@ -82,6 +84,7 @@ function Shell() {
   return (
     <>
       <SceneLayer />
+      <Noise fixed opacity={0.045} fps={12} zIndex={1} blendMode="overlay" />
       <Navbar />
       <AnimatePresence mode="wait" onExitComplete={onExitComplete}>
         <motion.div
@@ -91,12 +94,14 @@ function Shell() {
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none', transform: 'none' }, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: reduced ? 0 : 0.05 } }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, y: -30, filter: 'blur(6px)', transition: { duration: 0.5, ease } }}
         >
-          <main id="main" ref={mainRef} tabIndex={-1} className="outline-none">
-            <Suspense fallback={<PageFallback />}>
-              <FrozenOutlet />
-            </Suspense>
-          </main>
-          <Footer />
+          <ClickSpark sparkColor={['#ff4328', '#ff6a52', '#f2f0ea']} sparkCount={9} sparkRadius={22} sparkSize={9} duration={520} className="!h-auto">
+            <main id="main" ref={mainRef} tabIndex={-1} className="outline-none">
+              <Suspense fallback={<PageFallback />}>
+                <FrozenOutlet />
+              </Suspense>
+            </main>
+            <Footer />
+          </ClickSpark>
         </motion.div>
       </AnimatePresence>
       {/* transition curtain: a thin accent scan line sweeps the viewport on every route change */}

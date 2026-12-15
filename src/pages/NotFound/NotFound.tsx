@@ -1,5 +1,5 @@
 import Button from '../../components/ui/Button'
-import DecryptedText from '../../components/animations/DecryptedText'
+import GlitchText from '../../components/reactbits/GlitchText'
 
 export default function NotFound() {
   return (
@@ -8,10 +8,16 @@ export default function NotFound() {
       <meta name="robots" content="noindex" />
       <section className="container-x flex min-h-[90svh] flex-col items-start justify-center pt-[var(--nav-h)]">
         <div className="t-label text-accent">Error 404 · route not found</div>
-        <h1 className="t-mega mt-6 uppercase">
-          <DecryptedText text="Lost the" />
-          <br />
-          <span className="text-accent"><DecryptedText text="trail?" /></span>
+        <h1 className="mt-6">
+          <span className="sr-only">Lost the trail?</span>
+          <span aria-hidden>
+            <GlitchText speed={0.6} enableShadows shadowColors={['#ff4328', '#f2f0ea']} className="!mx-0 font-display !font-semibold uppercase tracking-[-0.05em] !text-[clamp(3.1rem,10.5vw,11.5rem)] leading-[0.86]">
+              Lost the
+            </GlitchText>
+            <GlitchText speed={0.6} enableShadows shadowColors={['#f2f0ea', '#ff4328']} color="#ff4328" className="!mx-0 font-display !font-semibold uppercase tracking-[-0.05em] !text-[clamp(3.1rem,10.5vw,11.5rem)] leading-[0.86]">
+              trail?
+            </GlitchText>
+          </span>
         </h1>
         <p className="t-lead mt-8 max-w-lg">This path doesn’t exist, or it’s hidden better than our cryptic levels. Either way, head back to HQ.</p>
         <div className="mt-10 flex flex-wrap gap-3">
