@@ -1,6 +1,6 @@
 import { SITE } from '../../data/site'
 
-/** The official logo, unmodified in form: dark-mode colourway (text in off-white, scribble in original red-orange). */
+/** The SCH1Z0 wordmark: square-stroke letters with the red dot in the 0, in the dark-mode colourway. */
 export default function Logo({ className, priority }: { className?: string; priority?: boolean }) {
   return (
     <img

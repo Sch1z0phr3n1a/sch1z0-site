@@ -1,6 +1,6 @@
-/* Hallmark · v2.0.0 · redesign: full (home, community, HQ), restyle (other routes) · theme: brand (kept: the Sch1z0 logo red #ff4328 on ink, Space Grotesk display) · genre: atmospheric · shape: Marquee hero over an index · hero: Ledge (/), Ledge (inner pages) · signature: the logo scribble, drawn live in 3D behind the headline · built: the project */
+/* Hallmark · v2.0.0 · redesign: full (home, community, HQ), restyle (other routes) · theme: brand (kept: the Sch1z0 logo red #ff4328 on ink, Space Grotesk display) · genre: atmospheric · shape: Marquee hero over an index · hero: Ledge (/), Ledge (inner pages) · signature: the logo's dotted 0, built live in 3D as nested frames around a red core · built: the project */
 /* critique: the old system spoke in tracked mono capitals, grain, glows, shimmer and boxes; the brand red and the scribble were the only things that were its own, so they stay and everything around them goes quiet */
-/* Hallmark · waive 80 · the Hairline line figures and the WebGL scribble are the drawings flagged · the user chose Hairline as the illustration system and the scribble is the logo itself */
+/* Hallmark · waive 80 · the Hairline line figures and the WebGL cipher frames are the drawings flagged · the user chose Hairline as the illustration system and the frames are the logo itself */
 /* Hallmark · dropped onPointerMove, onPointerLeave, onBlur, onDone, onClick, onMouseEnter, onMouseLeave, onPointerCancel, onPointerDown, onPointerUp · the cursor-following preview, the intro loader, the magnetic buttons and the dot-grid backdrop were decoration the redesign removed */
 @import 'tailwindcss';
 @import '@fontsource-variable/space-grotesk';

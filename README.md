@@ -94,7 +94,7 @@ A `photo` always wins over the Discord avatar. Without a token or avatar the car
 ```
 src/
   components/
-    three/        FilamentScene (R3F), custom shaders, geometry, per-route compositions, SVG fallback
+    three/        CipherScene (R3F), custom shaders, frame geometry, per-route compositions, SVG fallback
     animations/   SplitText, Reveal, DecryptedText
     navigation/   Navbar (glass on scroll, active indicator, dropdown), MobileMenu
     layout/       RootLayout (Lenis, page transitions), Footer
@@ -109,11 +109,11 @@ src/
   lib/            GSAP setup, shared scroll/pointer state, hashing, utils
 ```
 
-### The 3D filament
+### The 3D cipher
 
-One persistent WebGL scene (`components/three/`) renders the logo's red-orange scribble as interlinked 3D filaments: hand-drawn orbital loops, light pulses travelling along each strand, particle sparks and atmospheric dust. Each loop also carries an "ordered" polygonal twin, so the vertex shader can morph between **chaos** (the logo scribble) and **structure** (the CTF lattice). Every route defines a composition in `sceneConfig.ts`; the scene eases between them on navigation, reacts to scroll (it unravels on the home hero), and follows the cursor.
+One persistent WebGL scene (`components/three/`) builds the logo's dotted 0 in 3D: three nested square frames around a glowing red core. When the frames lock together, the view head-on is the logo icon. When they come apart they tumble on their own axes. The core lights the faces turned towards it, and short red pulses run along the edges. Every route defines a composition in `sceneConfig.ts` (how locked the frames are, how fast they tumble, position and scale); the scene eases between them on navigation. On the home page the frames start locked and come apart as you scroll.
 
-Performance: a single draw call for all filaments, lazy-loaded scene chunk, adaptive DPR, a lighter tier on phones/low-memory devices, and a static SVG fallback when WebGL is unavailable or the visitor prefers reduced motion.
+Performance: three small meshes sharing one shader, lazy-loaded scene chunk, adaptive DPR, a lighter tier on phones/low-memory devices, and a static SVG fallback when WebGL is unavailable or the visitor prefers reduced motion.
 
 ### Accessibility
 
@@ -121,4 +121,4 @@ Skip link, semantic landmarks, focus management on route change, keyboard-operab
 
 ## Brand assets
 
-`public/brand/`: the original logo (`sch1z0-logo-original.png`), a dark-mode colourway with identical form (off-white letters, original `#FF4328` scribble), favicons and a 1200×630 social preview image.
+`public/brand/`: the SCH1Z0 wordmark as SVG (`sch1z0-wordmark-light.svg` for dark backgrounds, `sch1z0-wordmark-dark.svg` for light), the dotted-0 icon (`sch1z0-icon-light.svg`), a 1024px Discord server icon, favicons (SVG, 32, 64, 180, 192, 512) and a 1200×630 social preview image. The letters are square-stroke shapes drawn in the style of the pigpen cipher; the only colour is the red `#FF4328` dot in the 0.

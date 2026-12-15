@@ -56,7 +56,7 @@ export default function Navbar() {
             )}
           >
             <Link to="/" className="relative z-10 flex items-center" aria-label="Sch1z0 home">
-              <Logo className="h-8 w-auto md:h-9" priority />
+              <Logo className="h-[18px] w-auto md:h-5" priority />
             </Link>
 
             <ul className="hidden items-center gap-1 lg:flex">

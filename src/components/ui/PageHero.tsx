@@ -15,7 +15,7 @@ type Props = {
   aside?: ReactNode
 }
 
-/** Shared hero for inner pages: masked headline over the live filament scene. */
+/** Shared hero for inner pages: masked headline over the live cipher scene. */
 export default function PageHero({ title, accentLine, lead, children, className, aside }: Props) {
   return (
     <section className={cn('relative flex min-h-[88svh] items-end pb-16 pt-[calc(var(--nav-h)+4rem)] md:pb-24', className)}>
