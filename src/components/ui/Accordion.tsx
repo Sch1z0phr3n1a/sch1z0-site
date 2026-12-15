@@ -25,9 +25,9 @@ export default function Accordion({ items, defaultOpen }: { items: AccordionItem
                 onClick={() => setOpen(isOpen ? null : item.id)}
                 className="group flex w-full items-center gap-5 py-7 text-left md:gap-8 md:py-9"
               >
-                {item.index && <span className={cn('t-label w-10 shrink-0 transition-colors', isOpen ? 'text-accent' : 'text-dim')}>{item.index}</span>}
+                {item.index && <span className={cn('t-label w-10 shrink-0 transition-colors', isOpen ? 'text-accent' : 'text-mute')}>{item.index}</span>}
                 <span className={cn('t-h3 flex-1 transition-colors duration-300 md:!text-[1.65rem]', isOpen ? 'text-bone' : 'text-mist group-hover:text-bone')}>{item.title}</span>
-                <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-[var(--ease-expo)]', isOpen ? 'rotate-45 border-accent bg-accent text-ink' : 'border-line-strong text-bone group-hover:border-bone/50')}>
+                <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-[color,background-color,border-color,transform,opacity] duration-500 ease-[var(--ease-expo)]', isOpen ? 'rotate-45 border-accent bg-accent text-ink' : 'border-line-strong text-bone group-hover:border-bone/50')}>
                   <Plus className="h-4 w-4" />
                 </span>
               </button>

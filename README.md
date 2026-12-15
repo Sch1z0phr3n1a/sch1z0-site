@@ -2,7 +2,7 @@
 
 The multi-page website for **Sch1z0**, a student-led cybersecurity collective (CTFs, cryptic hunts, unconventional problem-solving).
 
-**Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Three.js + React Three Fiber + Drei (custom GLSL) · GSAP + ScrollTrigger + SplitText · Motion (formerly Framer Motion) · React Bits · Lenis · Lucide
+**Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Three.js + React Three Fiber + Drei (custom GLSL) · GSAP + ScrollTrigger + SplitText · Motion (formerly Framer Motion) · React Bits · Astryx (HQ) · Hairline · Lenis · Lucide
 
 ## Run it
 
@@ -19,14 +19,14 @@ Deploys to **Vercel** as-is (`vercel.json` adds the SPA rewrites so deep links l
 
 | Route | Page |
 |---|---|
-| `/` | Home (cinematic hero, intro, disciplines, daily tracks, members, community, CTA) |
+| `/` | Home (hero, what we do with Hairline figures, daily tracks, CTA) |
 | `/about` | Identity, mission, the four principles (pinned horizontal scroll), approach |
 | `/challenges` | Challenge HQ: both tracks with equal weight, comparison, difficulty tiers |
 | `/challenges/ctf` | CTF HQ: interactive category console, progression, the daily loop |
 | `/challenges/cryptic` | Cryptic HQ: **playable 3-stage demo hunt**, anatomy of a clue |
 | `/members` | Filterable, searchable directory with profile modals (`?member=<id>` deep links) |
 | `/community` | Discord feature (copy invite), what's inside, Instagram |
-| `/hq` | Dashboard: sidebar sections (`?section=…`), clock, tracks, socials, resources, announcements, roadmap |
+| `/hq` | Astryx dashboard: side nav sections (`?section=…`), tracks, quick links, resources, announcements, roadmap |
 | `/faq` | Animated accordion with FAQPage structured data |
 
 ## Editing content (no frontend knowledge needed)
@@ -70,17 +70,15 @@ Components from [React Bits](https://reactbits.dev) live in `src/components/reac
 | SplitText | Every headline's masked character reveal (via `animations/SplitText.tsx`) |
 | DecryptedText | Cipher-scramble text across the site (via `animations/DecryptedText.tsx`) |
 | ScrollReveal | Scroll-scrubbed paragraphs on Home and About (via `sections/ScrubText.tsx`) |
-| Magnet | Magnetic CTA buttons (via `animations/Magnetic.tsx`) |
-| ScrollVelocity | Scroll-speed-reactive marquee on Home |
-| RotatingText | Rotating discipline label in the Home hero |
-| ShinyText | "Daily / Live on Discord" badges |
-| ClickSpark | Red-orange sparks on click, site-wide |
-| Noise | Animated film-grain overlay |
-| SpotlightCard | HQ dashboard panels |
-| DotGrid | Interactive dot field behind the CTF console |
-| GlitchText | 404 page |
 
 To add more, copy a component from the React Bits repo's `src/ts-tailwind/` into that folder.
+
+## Design system
+
+- **Hallmark** ([Nutlope/hallmark](https://github.com/Nutlope/hallmark)) sets the design rules: tokens only, no eyebrow labels, sentence case, a 2px focus ring, no sideways scroll. The stamp at the top of `src/styles/index.css` records the rules this site follows and any it waives. A baseline audit lives in `.hallmark/before.txt`.
+- **unslop** ([heydamir/unslop](https://github.com/heydamir/unslop)) informs the quiet chrome: one bright element per screen, no glows, gradients, grain or looping motion, and 8 to 10px control radii.
+- **Hairline** (`@lucasmarkes/hairline`) supplies the line-drawn figures on Home, Challenges, CTF, Cryptic, Community, HQ and 404. They take their colours from the `--hairline-*` variables in `:root`.
+- **Astryx** (`@astryxdesign/core`) powers the `/hq` dashboard: SideNav, TabList, MetadataList and EmptyState. The theme is in `src/themes/sch1z0/sch1z0Theme.ts`. Astryx CSS loads only on the HQ route.
 
 ## Architecture
 
@@ -88,13 +86,14 @@ To add more, copy a component from the React Bits repo's `src/ts-tailwind/` into
 src/
   components/
     three/        FilamentScene (R3F), custom shaders, geometry, per-route compositions, SVG fallback
-    animations/   SplitText, Reveal, Parallax, DecryptedText, Magnetic, CustomCursor, Loader, Marquee
+    animations/   SplitText, Reveal, DecryptedText
     navigation/   Navbar (glass on scroll, active indicator, dropdown), MobileMenu
-    layout/       RootLayout (Lenis, page transitions, loader, cursor), Footer
-    sections/     ChallengeTracks, StackedCards, ScrubText, FinalCTA
-    cards/        MemberCard, SVG visuals (network, cipher wheel, daily clock)
-    ui/           Button, PageHero, TiltCard, Accordion, Icons, Logo, SectionLabel
+    layout/       RootLayout (Lenis, page transitions), Footer
+    sections/     ChallengeTracks, ScrubText, FinalCTA, NextPage
+    cards/        MemberCard
+    ui/           Button, PageHero, Accordion, Icons, Logo
     reactbits/    React Bits components (see above)
+  themes/         Astryx theme for HQ
   pages/          one folder per route (all lazy-loaded except Home)
   data/           all editable content
   hooks/          media queries, graphics tier detection, Lenis provider
@@ -109,7 +108,7 @@ Performance: a single draw call for all filaments, lazy-loaded scene chunk, adap
 
 ### Accessibility
 
-Skip link, semantic landmarks, focus management on route change, keyboard-operable menus/tabs/accordions/modals (Escape closes), ARIA on interactive widgets, `prefers-reduced-motion` support (no loader, no smooth scroll, no WebGL, no text animations), and a custom cursor only on fine pointers.
+Skip link, semantic landmarks, focus management on route change, keyboard-operable menus/tabs/accordions/modals (Escape closes), ARIA on interactive widgets, `prefers-reduced-motion` support (no smooth scroll, no WebGL, no text animations), and content that stays visible without JavaScript.
 
 ## Brand assets
 

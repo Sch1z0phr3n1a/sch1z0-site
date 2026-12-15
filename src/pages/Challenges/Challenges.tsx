@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { DIFFICULTY_TIERS, TRACKS } from '../../data/challenges'
+import { DIFFICULTY_TIERS } from '../../data/challenges'
 import PageHero from '../../components/ui/PageHero'
-import SectionLabel from '../../components/ui/SectionLabel'
 import Button from '../../components/ui/Button'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
@@ -20,18 +19,15 @@ function Compare() {
   return (
     <section className="section-y relative">
       <div className="container-x">
-        <Reveal>
-          <SectionLabel index="02">Side by side</SectionLabel>
-        </Reveal>
-        <SplitText lines={['Different worlds.', 'Same discipline.']} className="t-h1 mt-6 uppercase" lineClassName={(i) => (i === 1 ? 'text-accent' : undefined)} />
-        <Reveal className="mt-14 overflow-x-auto rounded-[22px] border border-line" selector="[data-row]">
-          <div className="grid min-w-[620px] grid-cols-[1fr_1.4fr_1.4fr] border-b border-line bg-charcoal/90 text-sm" data-row>
-            <div className="t-label p-5 text-dim md:p-6">Aspect</div>
+        <SplitText lines={['Different worlds.', 'Same discipline.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent' : undefined)} />
+        <Reveal className="mt-14 overflow-x-auto rounded-[16px] border border-line" selector="[data-row]">
+          <div className="grid min-w-[620px] grid-cols-[1fr_1.4fr_1.4fr] border-b border-line bg-charcoal text-sm" data-row>
+            <div className="t-label p-5 text-mute md:p-6">Aspect</div>
             <Link to="/challenges/ctf" className="t-label flex items-center gap-2 border-l border-line p-5 text-accent hover:text-bone md:p-6">CTF <ArrowRight className="h-3 w-3" /></Link>
             <Link to="/challenges/cryptic" className="t-label flex items-center gap-2 border-l border-line p-5 text-accent hover:text-bone md:p-6">Cryptic <ArrowRight className="h-3 w-3" /></Link>
           </div>
           {rows.map((r) => (
-            <div key={r.k} data-row className="grid min-w-[620px] grid-cols-[1fr_1.4fr_1.4fr] border-b border-line bg-ink/70 backdrop-blur-sm transition-colors last:border-b-0 hover:bg-graphite">
+            <div key={r.k} data-row className="grid min-w-[620px] grid-cols-[1fr_1.4fr_1.4fr] border-b border-line bg-ink transition-colors last:border-b-0 hover:bg-graphite">
               <div className="t-label p-5 text-mute md:p-6">{r.k}</div>
               <div className="border-l border-line p-5 text-[0.95rem] text-mist md:p-6">{r.ctf}</div>
               <div className="border-l border-line p-5 text-[0.95rem] text-mist md:p-6">{r.cryptic}</div>
@@ -48,17 +44,14 @@ function Difficulty() {
     <section className="section-y relative">
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Reveal>
-            <SectionLabel index="03">Progression</SectionLabel>
-          </Reveal>
-          <SplitText lines={['Difficulty', 'that grows', 'with you.']} className="t-h1 mt-6 uppercase" />
+          <SplitText lines={['Difficulty', 'that grows', 'with you.']} className="t-h1" />
           <Reveal className="mt-8">
             <p className="t-body max-w-md">Both tracks use progressive difficulty. These tiers describe how levels escalate. They’re a guide, not a scoreboard.</p>
           </Reveal>
         </div>
         <Reveal className="space-y-3 lg:col-span-7" selector="[data-tier]">
           {DIFFICULTY_TIERS.map((t) => (
-            <div key={t.id} data-tier className="group flex items-center gap-6 rounded-2xl border border-line bg-ink/70 p-5 backdrop-blur-sm transition-all duration-500 hover:border-accent/40 hover:bg-graphite md:p-6">
+            <div key={t.id} data-tier className="group flex items-center gap-6 rounded-[16px] border border-line bg-ink p-5 transition-[color,background-color,border-color,transform,opacity] duration-500 hover:border-accent/40 hover:bg-graphite md:p-6">
               <div className="flex gap-1" aria-label={`Difficulty ${t.id} of 5`}>
                 {Array.from({ length: 5 }, (_, i) => (
                   <span key={i} className={`h-6 w-1.5 rounded-full transition-colors duration-500 ${i < t.id ? 'bg-accent' : 'bg-line-strong'}`} />
@@ -68,7 +61,7 @@ function Difficulty() {
                 <div className="font-display text-xl tracking-[-0.02em]">{t.label}</div>
                 <div className="t-body !text-[0.92rem]">{t.body}</div>
               </div>
-              <span className="t-label hidden text-dim md:block">T{t.id}</span>
+              <span className="t-label hidden text-mute md:block">T{t.id}</span>
             </div>
           ))}
         </Reveal>
@@ -80,14 +73,14 @@ function Difficulty() {
 export default function Challenges() {
   return (
     <>
-      <title>Challenge HQ — Sch1z0</title>
+      <title>Challenge HQ | Sch1z0</title>
       <meta name="description" content="Sch1z0 runs two daily challenge systems: daily CTF levels and daily cryptic hunt levels, both played on Discord." />
       <PageHero
         index="02"
         label="Challenge headquarters"
         title={['Your daily dose', 'of the unexpected.']}
         accentLine={1}
-        lead={<span className="t-label !text-[0.85rem] !tracking-[0.22em] text-bone">Two worlds. Countless problems. One community.</span>}
+        lead="Two worlds. Countless problems. One community."
       >
         <Button href="#tracks" size="lg">
           Choose your track
@@ -96,11 +89,8 @@ export default function Challenges() {
       <div className="relative bg-gradient-to-b from-transparent via-ink/80 to-ink">
         <section id="tracks" className="section-y relative scroll-mt-24">
           <div className="container-x">
-            <Reveal>
-              <SectionLabel index="01">The two tracks</SectionLabel>
-            </Reveal>
             <div className="mb-14 mt-6 grid gap-6 md:grid-cols-2">
-              <SplitText lines={[TRACKS.ctf.code + ' / ' + TRACKS.cryptic.code]} className="t-h2 font-mono uppercase text-mute" />
+              <SplitText lines={['The two tracks']} className="t-h2" />
               <Reveal>
                 <p className="t-body">Equal importance, distinct experiences. Pick one, or do both every day like most of us.</p>
               </Reveal>

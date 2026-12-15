@@ -16,46 +16,40 @@ export default function Footer() {
           <Logo className="h-16 w-auto md:h-20" />
           <p className="t-body mt-6 max-w-sm">{SITE.description}</p>
           <div className="mt-8 flex gap-3">
-            <a href={SOCIALS.discord.href} target="_blank" rel="noopener noreferrer" aria-label="Sch1z0 on Discord (opens in a new tab)" className="flex h-12 w-12 items-center justify-center rounded-full border border-line-strong text-bone transition-all duration-500 hover:border-accent hover:bg-accent hover:text-ink">
+            <a href={SOCIALS.discord.href} target="_blank" rel="noopener noreferrer" aria-label="Sch1z0 on Discord (opens in a new tab)" className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-line-strong text-bone transition-colors duration-200 hover:border-mist hover:bg-bone/[0.04]">
               <DiscordIcon size={18} />
             </a>
-            <a href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer" aria-label="Sch1z0 on Instagram (opens in a new tab)" className="flex h-12 w-12 items-center justify-center rounded-full border border-line-strong text-bone transition-all duration-500 hover:border-accent hover:bg-accent hover:text-ink">
+            <a href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer" aria-label="Sch1z0 on Instagram (opens in a new tab)" className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-line-strong text-bone transition-colors duration-200 hover:border-mist hover:bg-bone/[0.04]">
               <InstagramIcon size={18} />
             </a>
           </div>
         </div>
         {FOOTER_LINKS.map((col) => (
           <nav key={col.title} aria-label={col.title} className="md:col-span-2">
-            <div className="t-label text-dim">{col.title}</div>
+            <div className="t-label text-mute">{col.title}</div>
             <ul className="mt-5 space-y-3">
               {col.links.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-mist transition-colors hover:text-accent">{l.label}</Link>
+                  <Link to={l.to} className="whitespace-nowrap text-mist transition-colors hover:text-bone">{l.label}</Link>
                 </li>
               ))}
             </ul>
           </nav>
         ))}
         <div className="md:col-span-3">
-          <div className="t-label text-dim">Connect</div>
+          <div className="t-label text-mute">Connect</div>
           <ul className="mt-5 space-y-3">
-            <li><a className="text-mist transition-colors hover:text-accent" href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer">Instagram {SOCIALS.instagram.handle} ↗</a></li>
+            <li><a className="text-mist transition-colors hover:text-bone" href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer">Instagram {SOCIALS.instagram.handle}<span className="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
-          <div className="t-label mt-8 text-dim">{CONTACT.label}</div>
-          <a href={MAILTO} className="mt-3 block break-all text-mist transition-colors hover:text-accent">{CONTACT.email}</a>
-        </div>
-      </div>
-
-      <div className="container-x" aria-hidden>
-        <div className="select-none font-display text-[23vw] font-semibold leading-[0.78] tracking-[-0.07em] text-transparent [-webkit-text-stroke:1px_rgba(242,240,234,0.09)]">
-          sch1z0
+          <div className="t-label mt-8 text-mute">{CONTACT.label}</div>
+          <a href={MAILTO} className="mt-3 block break-all text-mist transition-colors hover:text-bone">{CONTACT.email}</a>
         </div>
       </div>
 
       <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-line py-6 md:flex-row md:items-center">
-        <p className="t-mono text-dim">© {new Date().getFullYear()} Sch1z0. A student-led cybersecurity collective.</p>
-        <button onClick={toTop} className="t-label group flex items-center gap-2 text-mute transition-colors hover:text-bone">
-          Back to top <ArrowUp className="h-3.5 w-3.5 transition-transform duration-500 group-hover:-translate-y-1" />
+        <p className="t-label text-mute">© {new Date().getFullYear()} Sch1z0. A student-led cybersecurity collective.</p>
+        <button onClick={toTop} className="t-label flex h-11 items-center gap-2 text-mute transition-colors hover:text-bone">
+          Back to top <ArrowUp className="h-4 w-4" strokeWidth={1.75} aria-hidden />
         </button>
       </div>
     </footer>

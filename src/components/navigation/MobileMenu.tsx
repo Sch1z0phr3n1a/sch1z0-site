@@ -34,7 +34,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-0 z-[90] flex flex-col bg-ink/95 backdrop-blur-xl lg:hidden"
+          className="fixed inset-0 z-[90] flex flex-col bg-ink/95 lg:hidden"
           initial={{ clipPath: 'inset(0 0 100% 0)' }}
           animate={{ clipPath: 'inset(0 0 0% 0)' }}
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -55,7 +55,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
                         cn('flex items-baseline gap-4 py-1.5 font-display tracking-[-0.04em] transition-colors', child ? 'pl-10 text-[1.4rem]' : 'text-[2.4rem] leading-none sm:text-5xl', isActive ? 'text-accent' : 'text-bone')
                       }
                     >
-                      <span className="t-label !text-[0.6rem] text-dim">{item.index}</span>
+                      <span className="t-label text-mute">{item.index}</span>
                       {item.label}
                     </NavLink>
                   </motion.li>
@@ -64,10 +64,10 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
             </ul>
           </nav>
           <motion.div className="container-x relative flex flex-wrap items-center gap-3 border-t border-line py-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-            <a href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center gap-2 rounded-full border border-line-strong px-5 text-mist">
+            <a href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center gap-2 rounded-[10px] border border-line-strong px-5 text-mist">
               <InstagramIcon size={16} /> {SOCIALS.instagram.handle}
             </a>
-            <a href={MAILTO} className="flex h-12 items-center gap-2 rounded-full border border-line-strong px-5 text-mist" aria-label={`${CONTACT.label}: ${CONTACT.email}`}>
+            <a href={MAILTO} className="flex h-12 items-center gap-2 rounded-[10px] border border-line-strong px-5 text-mist" aria-label={`${CONTACT.label}: ${CONTACT.email}`}>
               {CONTACT.email}
             </a>
           </motion.div>

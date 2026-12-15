@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import { NAV_ITEMS } from '../../data/navigation'
 import Logo from '../ui/Logo'
-import Magnetic from '../animations/Magnetic'
 import MobileMenu from './MobileMenu'
 import { cn } from '../../lib/utils'
 
@@ -52,11 +51,11 @@ export default function Navbar() {
           <nav
             aria-label="Primary"
             className={cn(
-              'flex h-[60px] items-center justify-between rounded-full pl-5 pr-2 transition-all duration-700 ease-[var(--ease-expo)]',
-              scrolled || menuOpen ? 'glass shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)]' : 'border border-transparent bg-transparent',
+              'flex h-[60px] items-center justify-between rounded-[14px] border pl-4 pr-2 transition-[background-color,border-color] duration-300',
+              scrolled || menuOpen ? 'glass' : 'border-transparent bg-transparent',
             )}
           >
-            <Link to="/" className="relative z-10 flex items-center" aria-label="Sch1z0 home" data-cursor="Home">
+            <Link to="/" className="relative z-10 flex items-center" aria-label="Sch1z0 home">
               <Logo className="h-8 w-auto md:h-9" priority />
             </Link>
 
@@ -75,28 +74,24 @@ export default function Navbar() {
                       to={item.to}
                       end={item.to === '/'}
                       className={cn(
-                        'group relative flex items-center gap-1 rounded-full px-4 py-2 font-display text-[0.92rem] tracking-[-0.01em] transition-colors duration-300',
+                        'group relative flex items-center gap-1 rounded-[10px] px-4 py-2 font-display text-[0.92rem] tracking-[-0.01em] transition-colors duration-300',
                         active ? 'text-bone' : 'text-mute hover:text-bone',
                       )}
                       onFocus={() => hasChildren && setDropdown(item.to)}
                     >
-                      {active && (
-                        <motion.span layoutId="nav-active" className="absolute inset-0 -z-0 rounded-full bg-bone/[0.07]" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />
-                      )}
                       <span className="relative">{item.label}</span>
                       {hasChildren && <ChevronDown className={cn('relative h-3.5 w-3.5 transition-transform duration-300', dropdown === item.to && 'rotate-180')} />}
-                      {active && <span className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent" />}
                     </NavLink>
                     <AnimatePresence>
                       {hasChildren && dropdown === item.to && (
                         <motion.div
-                          initial={{ opacity: 0, y: 8, filter: 'blur(6px)' }}
-                          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                          exit={{ opacity: 0, y: 6, filter: 'blur(6px)' }}
-                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                           className="absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3"
                         >
-                          <ul className="glass rounded-2xl p-2">
+                          <ul className="glass rounded-[14px] p-2">
                             {item.children!.map((c) => (
                               <li key={c.to}>
                                 <NavLink
@@ -105,11 +100,11 @@ export default function Navbar() {
                                     if (!e.currentTarget.closest('li')?.parentElement?.contains(e.relatedTarget as Node)) setDropdown(null)
                                   }}
                                   className={({ isActive: a }) =>
-                                    cn('flex items-center justify-between rounded-xl px-4 py-3 transition-colors', a ? 'bg-bone/[0.07] text-bone' : 'text-mist hover:bg-bone/[0.05] hover:text-bone')
+                                    cn('flex items-center justify-between rounded-[8px] px-4 py-3 transition-colors', a ? 'bg-bone/[0.07] text-bone' : 'text-mist hover:bg-bone/[0.05] hover:text-bone')
                                   }
                                 >
                                   <span className="font-display">{c.label}</span>
-                                  <span className="t-label !text-[0.62rem] text-dim">{c.index}</span>
+                                  <span className="t-mono text-mute">{c.index}</span>
                                 </NavLink>
                               </li>
                             ))}
@@ -123,17 +118,14 @@ export default function Navbar() {
             </ul>
 
             <div className="flex items-center gap-2">
-              <Magnetic strength={0.2} className="hidden sm:inline-block">
-                <Link
-                  to="/community"
-                  className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full border border-line-strong px-5 font-display text-[0.9rem] font-medium text-bone isolate transition-colors duration-500 hover:border-accent hover:text-ink"
-                >
-                  <span aria-hidden className="absolute inset-0 -z-10 translate-y-full bg-accent transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-y-0" />
-                  Join Sch1z0
-                </Link>
-              </Magnetic>
+              <Link
+                to="/community"
+                className="hidden h-11 items-center rounded-[10px] border border-line-strong px-5 font-display text-[0.9rem] font-medium text-bone transition-colors duration-200 hover:border-mist hover:bg-bone/[0.04] sm:inline-flex"
+              >
+                Join Sch1z0
+              </Link>
               <button
-                className="relative flex h-11 w-11 items-center justify-center rounded-full border border-line-strong lg:hidden"
+                className="relative flex h-11 w-11 items-center justify-center rounded-[10px] border border-line-strong transition-colors hover:border-mist lg:hidden"
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"

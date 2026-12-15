@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import SplitText from '../animations/SplitText'
 import Reveal from '../animations/Reveal'
-import SectionLabel from './SectionLabel'
 import { cn } from '../../lib/utils'
 
 type Props = {
-  label: string
+  /** kept for call sites; no longer rendered (Hallmark gate 54: no eyebrows) */
+  label?: string
   index?: string
   title: string[]
   accentLine?: number
@@ -16,20 +16,17 @@ type Props = {
 }
 
 /** Shared hero for inner pages: masked headline over the live filament scene. */
-export default function PageHero({ label, index, title, accentLine, lead, children, className, aside }: Props) {
+export default function PageHero({ title, accentLine, lead, children, className, aside }: Props) {
   return (
     <section className={cn('relative flex min-h-[88svh] items-end pb-16 pt-[calc(var(--nav-h)+4rem)] md:pb-24', className)}>
-      <div className="container-x grid w-full gap-10 lg:grid-cols-12">
+      <div className="container-x grid w-full grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-12">
         <div className="lg:col-span-9">
-          <Reveal y={16}>
-            <SectionLabel index={index}>{label}</SectionLabel>
-          </Reveal>
           <SplitText
             as="h1"
             trigger="mount"
             delay={0.15}
             lines={title}
-            className="t-display mt-8 max-w-[14ch] uppercase"
+            className="t-display max-w-[14ch]"
             lineClassName={(i) => (i === accentLine ? 'text-accent' : undefined)}
           />
           {lead && (

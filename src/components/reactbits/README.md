@@ -5,3 +5,5 @@ Used as part of this website under the MIT + Commons Clause licence in `LICENSE-
 They must not be extracted and redistributed or sold as components on their own.
 
 Local modifications are marked with `// sch1z0:` comments.
+
+Components in use: SplitText, DecryptedText and ScrollReveal. The decorative ones (ClickSpark, Noise, DotGrid, GlitchText, ShinyText, RotatingText, ScrollVelocity, SpotlightCard, Magnet) were removed in the Hallmark redesign.

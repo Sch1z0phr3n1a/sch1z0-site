@@ -1,23 +1,19 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useState, type ComponentType } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { Elevator, Terminal, Vault } from '@lucasmarkes/hairline/react'
 import { gsap, useGSAP } from '../../lib/gsap'
-import { useFinePointer, useReducedMotion } from '../../hooks/useMediaQuery'
+import { useReducedMotion } from '../../hooks/useMediaQuery'
 import { SITE } from '../../data/site'
 import { TRACKS } from '../../data/challenges'
 import { hasVerifiedMembers, visibleMembers } from '../../data/members'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
-import ScrollVelocity from '../../components/reactbits/ScrollVelocity'
-import RotatingText from '../../components/reactbits/RotatingText'
 import Button from '../../components/ui/Button'
-import SectionLabel from '../../components/ui/SectionLabel'
 import ScrubText from '../../components/sections/ScrubText'
 import FinalCTA from '../../components/sections/FinalCTA'
 import ContactLine from '../../components/sections/ContactLine'
 import MemberCard from '../../components/cards/MemberCard'
-import { CipherVisual, DailyVisual, NetworkVisual } from '../../components/cards/Visuals'
 import { cn } from '../../lib/utils'
 
 function Hero() {
@@ -26,46 +22,23 @@ function Hero() {
   useGSAP(
     () => {
       if (reduced) return
-      gsap.from('.hero-meta', { y: 20, opacity: 0, stagger: 0.08, duration: 1.2, delay: 0.9 })
-      gsap.to('.hero-l1', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true } })
-      gsap.to('.hero-l2', { xPercent: 8, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true } })
-      gsap.to('.hero-fade', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: '60% top', scrub: true } })
+      gsap.from('.hero-meta', { y: 12, opacity: 0, stagger: 0.08, duration: 0.9, delay: 0.8, ease: 'expo.out' })
     },
     { scope: ref, dependencies: [reduced] },
   )
 
   return (
-    <section ref={ref} className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pb-8 pt-[calc(var(--nav-h)+2.5rem)]">
-      <div className="container-x hero-fade flex items-start justify-between gap-6">
-        <div className="hero-meta t-label text-mute">
-          <span className="text-accent">●</span> Digital HQ
-          <br />
-          <span className="text-dim">Student-led cybersecurity collective</span>
-        </div>
-        <div className="hero-meta t-label hidden text-right text-mute md:block">
-          <span className="inline-flex items-center justify-end gap-2">
-            Daily
-            <RotatingText texts={['CTF levels', 'Cryptic hunts', 'Cryptography', 'Forensics', 'Logic']} rotationInterval={2400} staggerDuration={0.02} mainClassName="text-accent" />
-          </span>
-          <br />
-          <span className="text-dim">Unconventional problem-solving</span>
-        </div>
-      </div>
-
+    <section ref={ref} className="relative flex min-h-[100svh] flex-col justify-end gap-14 pb-12 pt-[calc(var(--nav-h)+2.5rem)] md:gap-20">
       <div className="container-x relative">
         <h1 className="t-mega uppercase" aria-label="Think different. Break patterns.">
-          <span className="hero-l1 block">
-            <SplitText as="span" trigger="mount" delay={0.35} lines={['Think different.']} className="block" />
-          </span>
-          <span className="hero-l2 block text-right">
-            <SplitText as="span" trigger="mount" delay={0.6} lines={['Break patterns.']} className="block text-accent" />
-          </span>
+          <SplitText as="span" trigger="mount" delay={0.3} lines={['Think different.']} className="block" />
+          <SplitText as="span" trigger="mount" delay={0.5} lines={['Break patterns.']} className="block text-right text-accent" />
         </h1>
       </div>
 
-      <div className="container-x hero-fade grid items-end gap-8 md:grid-cols-12">
-        <p className="hero-meta t-lead md:col-span-5">{SITE.description}</p>
-        <div className="hero-meta flex flex-wrap items-center gap-3 md:col-span-7 md:justify-end">
+      <div className="container-x grid items-end gap-8 md:grid-cols-12">
+        <p className="hero-meta t-lead max-w-md md:col-span-6">A student-led cybersecurity collective running daily CTF levels and cryptic hunts.</p>
+        <div className="hero-meta flex flex-wrap items-center gap-3 md:col-span-6 md:justify-end">
           <Button href="/challenges" size="lg">
             Explore the challenges
           </Button>
@@ -74,18 +47,9 @@ function Hero() {
           </Button>
         </div>
       </div>
-
-      <div className="hero-meta pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex" aria-hidden>
-        <span className="t-label !text-[0.6rem] text-dim">Scroll</span>
-        <span className="relative h-12 w-px overflow-hidden bg-line">
-          <span className="animate-scroll-cue absolute inset-x-0 top-0 h-1/2 bg-accent" />
-        </span>
-      </div>
     </section>
   )
 }
-
-const MARQUEE = ['Capture the flag', 'Cryptic hunts', 'Daily challenges', 'Cryptography', 'Forensics', 'Reverse engineering', 'Logic', 'Lateral thinking']
 
 function Intro() {
   const facts = [
@@ -96,13 +60,8 @@ function Intro() {
   return (
     <section className="section-y relative">
       <div className="container-x grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <Reveal>
-            <SectionLabel index="01">Introduction</SectionLabel>
-          </Reveal>
-        </div>
-        <div className="lg:col-span-8">
-          <SplitText lines={['Not just another', 'cybersecurity', 'community.']} className="t-h1 uppercase" lineClassName={(i) => (i === 2 ? 'text-accent' : undefined)} />
+        <div className="lg:col-span-8 lg:col-start-5">
+          <SplitText lines={['Not just another', 'cybersecurity', 'community.']} className="t-h1" lineClassName={(i) => (i === 2 ? 'text-accent' : undefined)} />
           <ScrubText
             className="mt-12 font-display text-[clamp(1.35rem,2.4vw,2.2rem)] leading-[1.28] tracking-[-0.02em] text-bone"
             text="Sch1z0 is a student-led collective headed by some of the best CTF and cryptic hunt players in the country. We gather curious, capable people who enjoy hard problems, and we approach cybersecurity the unconventional way: question everything, reason carefully, and solve together."
@@ -121,83 +80,56 @@ function Intro() {
   )
 }
 
-/** Editorial index: big typographic rows; the visual follows the cursor on hover (desktop). */
+/** Editorial index: big typographic rows beside one Hairline figure that changes with the row in focus. */
 function WhatWeDo() {
-  const items: { n: string; title: string; body: string; tags: string[]; visual: ReactNode; to: string }[] = [
-    { n: '01', title: 'Capture the Flag', body: 'Exploit deliberately vulnerable systems, break weak crypto, dissect binaries and files. Real security skills, practised legally.', tags: ['Web', 'Crypto', 'Forensics', 'Rev', 'Misc'], visual: <NetworkVisual />, to: '/challenges/ctf' },
-    { n: '02', title: 'Cryptic Hunts', body: 'Multi-layered puzzle trails where every clue hides a story. Decode, interpret, research, and leap, but only when the logic holds.', tags: ['Ciphers', 'OSINT', 'Wordplay', 'Lateral thinking'], visual: <CipherVisual />, to: '/challenges/cryptic' },
-    { n: '03', title: 'Daily Challenges', body: 'A new CTF level and a new cryptic hunt level, every day. Consistency compounds: show up, solve, discuss, repeat.', tags: ['Daily CTF', 'Daily cryptic', 'Community'], visual: <DailyVisual />, to: '/challenges' },
+  const items: { n: string; title: string; body: string; tags: string[]; Figure: ComponentType<{ className?: string; label?: string }>; figure: string; to: string }[] = [
+    { n: '01', title: 'Capture the Flag', body: 'Exploit deliberately vulnerable systems, break weak crypto, dissect binaries and files. Real security skills, practised legally.', tags: ['Web', 'Crypto', 'Forensics', 'Rev', 'Misc'], Figure: Terminal, figure: 'A terminal window; move the pointer to scroll its history', to: '/challenges/ctf' },
+    { n: '02', title: 'Cryptic Hunts', body: 'Multi-layered puzzle trails where every clue hides a story. Decode, interpret, research, and leap, but only when the logic holds.', tags: ['Ciphers', 'OSINT', 'Wordplay', 'Lateral thinking'], Figure: Vault, figure: 'A vault door; the pointer turns the dial until the bolts draw back', to: '/challenges/cryptic' },
+    { n: '03', title: 'Daily Challenges', body: 'A new CTF level and a new cryptic hunt level, every day. Consistency compounds: show up, solve, discuss, repeat.', tags: ['Daily CTF', 'Daily cryptic', 'Community'], Figure: Elevator, figure: 'Four floors and a lift; the pointer picks the level', to: '/challenges' },
   ]
-  const fine = useFinePointer()
-  const reduced = useReducedMotion()
-  const [active, setActive] = useState<number | null>(null)
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-  const sx = useSpring(x, { stiffness: 160, damping: 22 })
-  const sy = useSpring(y, { stiffness: 160, damping: 22 })
-  const follow = fine && !reduced
+  const [active, setActive] = useState(0)
+  const Current = items[active]!.Figure
 
   return (
-    <section className="section-y relative" onPointerMove={(e) => { x.set(e.clientX); y.set(e.clientY) }}>
+    <section className="section-y relative">
       <div className="container-x">
         <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <Reveal>
-              <SectionLabel index="02">What we do</SectionLabel>
-            </Reveal>
-            <SplitText lines={['Three disciplines.', 'One mindset.']} className="t-h1 mt-6 uppercase" />
-          </div>
+          <SplitText lines={['Three disciplines.', 'One mindset.']} className="t-h1" />
           <Reveal className="max-w-sm">
             <p className="t-body">Every Sch1z0 activity trains the same muscle: seeing the pattern everyone else missed, then proving it.</p>
           </Reveal>
         </div>
 
-        <Reveal as="ol" selector="li" className="border-b border-line">
-          {items.map((it, i) => (
-            <li key={it.n} className="border-t border-line">
-              <Link
-                to={it.to}
-                onPointerEnter={() => setActive(i)}
-                onPointerLeave={() => setActive(null)}
-                onFocus={() => setActive(i)}
-                onBlur={() => setActive(null)}
-                className="group grid items-baseline gap-4 py-10 md:grid-cols-[6rem_1fr_minmax(0,22rem)] md:gap-10 md:py-14"
-              >
-                <span className={cn('t-label transition-colors duration-500', active === i ? 'text-accent' : 'text-dim')}>{it.n}</span>
-                <span className="flex items-baseline gap-4">
-                  <span className={cn('font-display text-[clamp(2.4rem,6.5vw,6.2rem)] font-semibold uppercase leading-[0.9] tracking-[-0.05em] transition-all duration-700 ease-[var(--ease-expo)]', active === null ? 'text-bone' : active === i ? 'translate-x-3 text-bone' : 'text-bone/25')}>
-                    {it.title}
+        <div className="grid gap-12 lg:grid-cols-12">
+          <Reveal as="ol" selector="li" className="border-b border-line lg:col-span-7">
+            {items.map((it, i) => (
+              <li key={it.n} className="border-t border-line">
+                <Link
+                  to={it.to}
+                  onPointerEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className="group grid gap-4 py-10 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-8 md:py-12"
+                >
+                  <span className={cn('t-mono pt-3 transition-colors duration-300', active === i ? 'text-accent' : 'text-mute')}>{it.n}</span>
+                  <span className="block min-w-0">
+                    <span className={cn('block font-display text-[clamp(2.2rem,5vw,4.6rem)] font-semibold leading-[0.95] tracking-[-0.045em] transition-colors duration-300', active === i ? 'text-bone' : 'text-bone/35 group-hover:text-bone/70')}>
+                      {it.title}
+                    </span>
+                    <span className="t-body mt-5 block max-w-xl">{it.body}</span>
+                    <span className="t-label mt-4 block text-mute">{it.tags.join(', ')}</span>
                   </span>
-                  <ArrowUpRight className={cn('hidden h-8 w-8 shrink-0 transition-all duration-500 md:block', active === i ? 'rotate-45 text-accent opacity-100' : 'opacity-0')} />
-                </span>
-                <span className="block">
-                  <span className="t-body block !text-[0.95rem]">{it.body}</span>
-                  <span className="t-label mt-4 block !text-[0.62rem] text-dim">{it.tags.join(' / ')}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </Reveal>
+                </Link>
+              </li>
+            ))}
+          </Reveal>
+          <div className="hidden lg:col-span-5 lg:block">
+            <div className="sticky top-[calc(var(--nav-h)+2rem)]">
+              <Current key={active} className="w-full" label={items[active]!.figure} />
+              <p className="t-label mt-4 text-mute">{items[active]!.figure}</p>
+            </div>
+          </div>
+        </div>
       </div>
-
-      {follow && (
-        <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-30 hidden md:block" style={{ x: sx, y: sy }}>
-          <AnimatePresence>
-            {active !== null && (
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute h-60 w-60 -translate-x-1/2 -translate-y-1/2"
-              >
-                {items[active]!.visual}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      )}
     </section>
   )
 }
@@ -209,10 +141,7 @@ function DailyPreview() {
       <div className="container-x">
         <div className="mb-16 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Reveal>
-              <SectionLabel index="03">Daily challenges</SectionLabel>
-            </Reveal>
-            <SplitText lines={['Two ecosystems.', 'Every single day.']} className="t-h1 mt-6 uppercase" lineClassName={(i) => (i === 1 ? 'text-accent' : undefined)} />
+            <SplitText lines={['Two ecosystems.', 'Every single day.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent' : undefined)} />
           </div>
           <Reveal className="flex flex-col justify-end lg:col-span-5">
             <p className="t-lead">Daily CTF levels and daily cryptic hunt levels are the twin engines of Sch1z0. Both carry equal weight.</p>
@@ -224,20 +153,14 @@ function DailyPreview() {
             return (
               <Link key={id} to={t.route} className={cn('group relative flex flex-col py-12 md:px-12 md:py-16', i === 0 ? 'md:pl-0' : 'border-t border-line md:border-l md:border-t-0 md:pr-0')}>
                 <div className="flex items-center justify-between">
-                  <span className="t-label text-accent">{t.code}</span>
-                  <span className="t-label text-dim">Daily</span>
+                  <span className="t-mono text-accent">{t.code}</span>
+                  <span className="t-label text-mute">Daily</span>
                 </div>
-                <div className="my-10 h-44 w-44 opacity-70 transition-all duration-700 ease-[var(--ease-expo)] group-hover:scale-105 group-hover:opacity-100 md:h-52 md:w-52" aria-hidden>
-                  {id === 'ctf' ? <NetworkVisual /> : <CipherVisual />}
-                </div>
-                <h3 className="t-h1 uppercase">{t.name}</h3>
+                <h3 className="t-h1 mt-16 transition-colors duration-300 group-hover:text-accent">{t.name}</h3>
                 <p className="t-body mt-4 max-w-md">{t.summary}</p>
-                <span className="t-label mt-10 inline-flex items-center gap-3 text-bone">
-                  <span className="relative">
-                    Enter track
-                    <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100" />
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1.5" />
+                <span className="mt-10 inline-flex items-center gap-3 font-display text-bone">
+                  <span className="underline decoration-line-strong underline-offset-[6px] transition-colors duration-300 group-hover:decoration-accent">Enter the {t.name} track</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-mute" strokeWidth={1.75} aria-hidden />
                 </span>
               </Link>
             )
@@ -261,10 +184,7 @@ function MembersPreview() {
       <div className="container-x">
         <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <Reveal>
-              <SectionLabel index="04">Members</SectionLabel>
-            </Reveal>
-            <SplitText lines={['The minds', 'behind Sch1z0.']} className="t-h1 mt-6 uppercase" />
+            <SplitText lines={['The minds', 'behind Sch1z0.']} className="t-h1" />
           </div>
           <Reveal>
             <Button href="/members" variant="ghost">Full directory</Button>
@@ -283,23 +203,9 @@ function MembersPreview() {
 export default function Home() {
   return (
     <>
-      <title>Sch1z0 — Think Different. Break Patterns.</title>
+      <title>Sch1z0: think different, break patterns</title>
       <meta name="description" content={SITE.description} />
       <Hero />
-      <div className="relative overflow-hidden border-y border-line bg-ink/60 py-6 backdrop-blur-sm" aria-hidden>
-        <ScrollVelocity
-          texts={[MARQUEE.join('  ✺  ') + '  ✺  ']}
-          velocity={40}
-          numCopies={4}
-          damping={50}
-          stiffness={400}
-          skewWithVelocity={6}
-          fadeEdges
-          className="px-4 font-display uppercase tracking-[-0.02em] text-bone/80"
-          fontSize="clamp(1.5rem, 3.2vw, 2.6rem)"
-          fontWeight={600}
-        />
-      </div>
       <div className="relative bg-gradient-to-b from-ink/40 via-ink/85 to-ink">
         <Intro />
         <WhatWeDo />

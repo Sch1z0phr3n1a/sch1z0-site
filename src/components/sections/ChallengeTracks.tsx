@@ -1,47 +1,34 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { Terminal, Vault } from '@lucasmarkes/hairline/react'
 import { TRACKS } from '../../data/challenges'
 import Reveal from '../animations/Reveal'
-import TiltCard from '../ui/TiltCard'
-import ShinyText from '../reactbits/ShinyText'
-import { CipherVisual, NetworkVisual } from '../cards/Visuals'
 
-/** The two daily ecosystems, presented with exactly equal weight. */
+/** The two daily ecosystems as one split spread, with exactly equal weight. */
 export default function ChallengeTracks({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
   const H = headingLevel
   return (
-    <Reveal className="grid gap-5 md:grid-cols-2 md:gap-6">
-      {(['ctf', 'cryptic'] as const).map((id) => {
+    <Reveal className="grid border-y border-line md:grid-cols-2">
+      {(['ctf', 'cryptic'] as const).map((id, i) => {
         const t = TRACKS[id]
+        const Figure = id === 'ctf' ? Terminal : Vault
         return (
-          <TiltCard key={id} max={5} className="h-full rounded-[22px]">
-            <Link
-              to={t.route}
-              data-cursor="Enter"
-              className="group relative flex h-full min-h-[560px] flex-col overflow-hidden rounded-[22px] border border-line bg-graphite/80 p-7 backdrop-blur-sm transition-colors duration-500 hover:border-accent/50 md:p-10"
-            >
-              <div className={`pointer-events-none absolute inset-0 ${id === 'ctf' ? 'grid-bg' : 'dot-bg'} opacity-60`} aria-hidden />
-              <div className="relative flex items-center justify-between">
-                <span className="t-label text-accent">{t.code}</span>
-                <span className="t-label flex items-center gap-2 text-mute">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" /> <ShinyText text="Daily on Discord" color="#7d7c78" shineColor="#f2f0ea" speed={3} />
-                </span>
-              </div>
-              <div className="relative mx-auto my-6 h-56 w-full max-w-sm transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04] md:h-64" aria-hidden>
-                {id === 'ctf' ? <NetworkVisual /> : <CipherVisual />}
-              </div>
-              <div className="relative mt-auto">
-                <H className="t-h1 uppercase">{t.name}</H>
-                <p className="t-body mt-4 max-w-md">{t.summary}</p>
-                <div className="mt-8 flex items-center justify-between border-t border-line pt-6">
-                  <span className="font-display text-bone">{t.headline}</span>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line-strong transition-all duration-500 ease-[var(--ease-expo)] group-hover:border-accent group-hover:bg-accent group-hover:text-ink">
-                    <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:-rotate-45" />
-                  </span>
-                </div>
-              </div>
+          <div key={id} className={i === 0 ? 'py-10 md:pr-10 lg:pr-14' : 'border-t border-line py-10 md:border-l md:border-t-0 md:pl-10 lg:pl-14'}>
+            <div className="flex items-baseline justify-between">
+              <span className="t-mono text-accent">{t.code}</span>
+              <span className="t-label text-mute">Daily on Discord</span>
+            </div>
+            <Figure
+              className="mx-auto my-8 w-full max-w-md"
+              label={id === 'ctf' ? 'A terminal window; move the pointer to scroll back through its history' : 'A vault door; the pointer turns the dial until the bolts draw back'}
+            />
+            <H className="t-h1">{t.name}</H>
+            <p className="t-body mt-4 max-w-md">{t.summary}</p>
+            <Link to={t.route} className="group mt-8 flex items-center justify-between gap-6 border-t border-line pt-6">
+              <span className="font-display text-bone underline decoration-line-strong underline-offset-[6px] transition-colors duration-300 group-hover:decoration-accent">{t.headline}</span>
+              <ArrowRight className="h-5 w-5 shrink-0 text-mute transition-colors duration-300 group-hover:text-accent" strokeWidth={1.75} aria-hidden />
             </Link>
-          </TiltCard>
+          </div>
         )
       })}
     </Reveal>
