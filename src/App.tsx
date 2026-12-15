@@ -1,0 +1,37 @@
+import { lazy } from 'react'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import RootLayout from './components/layout/RootLayout'
+import Home from './pages/Home/Home'
+
+const About = lazy(() => import('./pages/About/About'))
+const Challenges = lazy(() => import('./pages/Challenges/Challenges'))
+const CTF = lazy(() => import('./pages/CTF/CTF'))
+const Cryptic = lazy(() => import('./pages/Cryptic/Cryptic'))
+const Members = lazy(() => import('./pages/Members/Members'))
+const Community = lazy(() => import('./pages/Community/Community'))
+const HQ = lazy(() => import('./pages/HQ/HQ'))
+const FAQ = lazy(() => import('./pages/FAQ/FAQ'))
+const NotFound = lazy(() => import('./pages/NotFound/NotFound'))
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <RootLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'about', element: <About /> },
+      { path: 'challenges', element: <Challenges /> },
+      { path: 'challenges/ctf', element: <CTF /> },
+      { path: 'challenges/cryptic', element: <Cryptic /> },
+      { path: 'members', element: <Members /> },
+      { path: 'community', element: <Community /> },
+      { path: 'hq', element: <HQ /> },
+      { path: 'faq', element: <FAQ /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+])
+
+export default function App() {
+  return <RouterProvider router={router} />
+}
