@@ -6,10 +6,11 @@ import { ArrowUpRight, Info, Search, UserRound, X } from 'lucide-react'
 import { MEMBER_CATEGORIES, hasVerifiedMembers, visibleMembers, type Member, type MemberCategory } from '../../data/members'
 import { CONTACT, MAILTO } from '../../data/site'
 import { useLenis } from '../../hooks/useLenis'
-import { initials, cn } from '../../lib/utils'
+import { cn } from '../../lib/utils'
 import PageHero from '../../components/ui/PageHero'
 import { SITE } from '../../data/site'
 import MemberCard from '../../components/cards/MemberCard'
+import MemberAvatar from '../../components/cards/MemberAvatar'
 import Reveal from '../../components/animations/Reveal'
 import NextPage from '../../components/sections/NextPage'
 
@@ -47,12 +48,12 @@ function ProfileModal({ member, onClose }: { member: Member; onClose: () => void
         data-lenis-prevent
       >
         <div className="relative aspect-[4/3] overflow-hidden bg-charcoal md:aspect-auto md:min-h-[560px]">
-          {member.photo && !pending ? (
-            <img src={member.photo} alt={member.name} className="absolute inset-0 h-full w-full object-cover" />
-          ) : (
+          {pending ? (
             <div className="absolute inset-0 flex items-center justify-center">
-              {pending ? <UserRound className="relative h-24 w-24 text-mute" strokeWidth={1} /> : <span className="relative font-display text-[9rem] font-semibold tracking-[-0.06em]">{initials(member.name)}</span>}
+              <UserRound className="relative h-24 w-24 text-mute" strokeWidth={1} />
             </div>
+          ) : (
+            <MemberAvatar member={member} alt={member.name} initialsClassName="text-[9rem]" />
           )}
         </div>
         <motion.div
