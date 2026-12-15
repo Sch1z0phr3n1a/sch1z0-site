@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { LenisProvider, useLenis } from '../../hooks/useLenis'
@@ -7,10 +7,6 @@ import { ScrollTrigger } from '../../lib/gsap'
 import Navbar from '../navigation/Navbar'
 import Footer from './Footer'
 import SceneLayer from '../three/SceneLayer'
-import CustomCursor from '../animations/CustomCursor'
-import Loader from '../animations/Loader'
-import ClickSpark from '../reactbits/ClickSpark'
-import Noise from '../reactbits/Noise'
 
 const ease = [0.76, 0, 0.24, 1] as const
 
@@ -22,7 +18,7 @@ function FrozenOutlet() {
 }
 
 function PageFallback() {
-  return <div className="min-h-screen" />
+  return <div className="min-h-dvh" />
 }
 
 function Shell() {
@@ -31,21 +27,6 @@ function Shell() {
   const reduced = useReducedMotion()
   const mainRef = useRef<HTMLElement>(null)
   const firstRender = useRef(true)
-  const [loading, setLoading] = useState(() => {
-    if (typeof window === 'undefined') return false
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-    return !sessionStorage.getItem('sch1z0:intro')
-  })
-  const doneLoading = useCallback(() => {
-    sessionStorage.setItem('sch1z0:intro', '1')
-    setLoading(false)
-  }, [])
-
-  useEffect(() => {
-    if (loading) lenis?.stop()
-    else lenis?.start()
-  }, [loading, lenis])
-
   const hashRef = useRef(location.hash)
   hashRef.current = location.hash
 
@@ -84,41 +65,23 @@ function Shell() {
   return (
     <>
       <SceneLayer />
-      <Noise fixed opacity={0.045} fps={12} zIndex={1} blendMode="overlay" />
       <Navbar />
       <AnimatePresence mode="wait" onExitComplete={onExitComplete}>
         <motion.div
           key={location.pathname}
           className="relative z-10"
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 60, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none', transform: 'none' }, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: reduced ? 0 : 0.05 } }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -30, filter: 'blur(6px)', transition: { duration: 0.5, ease } }}
+          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0, transitionEnd: { transform: 'none' }, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.3, ease } }}
         >
-          <ClickSpark sparkColor={['#ff4328', '#ff6a52', '#f2f0ea']} sparkCount={9} sparkRadius={22} sparkSize={9} duration={520} className="!h-auto">
-            <main id="main" ref={mainRef} tabIndex={-1} className="outline-none">
-              <Suspense fallback={<PageFallback />}>
-                <FrozenOutlet />
-              </Suspense>
-            </main>
-            <Footer />
-          </ClickSpark>
+          <main id="main" ref={mainRef} tabIndex={-1} className="outline-none">
+            <Suspense fallback={<PageFallback />}>
+              <FrozenOutlet />
+            </Suspense>
+          </main>
+          <Footer />
         </motion.div>
       </AnimatePresence>
-      {/* transition curtain: a thin accent scan line sweeps the viewport on every route change */}
-      {!reduced && (
-        <AnimatePresence>
-          <motion.div
-            key={'curtain-' + location.pathname}
-            aria-hidden
-            className="pointer-events-none fixed inset-x-0 top-0 z-[150] h-px bg-accent shadow-[0_0_24px_4px_rgba(255,67,40,0.55)]"
-            initial={{ y: '0vh', opacity: 1, scaleX: 0.15 }}
-            animate={{ y: '102vh', opacity: 0, scaleX: 1 }}
-            transition={{ y: { duration: 1.1, ease }, scaleX: { duration: 0.6, ease }, opacity: { duration: 1.1, ease: 'easeIn' } }}
-          />
-        </AnimatePresence>
-      )}
-      <CustomCursor />
-      {loading && <Loader onDone={doneLoading} />}
     </>
   )
 }

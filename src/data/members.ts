@@ -75,7 +75,7 @@ TEMPLATE — copy into MEMBERS above:
   id: 'alias',
   name: 'Full Name',
   handle: 'alias',
-  role: 'Co-founder · CTF Lead',
+  role: 'Co-founder, CTF lead',
   categories: ['leadership', 'ctf'],
   photo: '/members/alias.jpg',
   bio: 'One or two sentences, supplied by the member.',

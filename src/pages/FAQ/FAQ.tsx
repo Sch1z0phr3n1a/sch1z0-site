@@ -4,7 +4,6 @@ import { CONTACT, MAILTO } from '../../data/site'
 import PageHero from '../../components/ui/PageHero'
 import Accordion from '../../components/ui/Accordion'
 import Reveal from '../../components/animations/Reveal'
-import SectionLabel from '../../components/ui/SectionLabel'
 
 export default function FAQ() {
   const jsonLd = {
@@ -14,7 +13,7 @@ export default function FAQ() {
   }
   return (
     <>
-      <title>FAQ — Sch1z0</title>
+      <title>FAQ | Sch1z0</title>
       <meta name="description" content="Frequently asked questions about Sch1z0, CTFs, cryptic hunts, daily levels and how to join." />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       <PageHero index="06" label="Frequently asked" title={['Questions,', 'answered.']} accentLine={1} lead="Everything you need to know before you dive in. Still curious? Get in touch." className="!min-h-[70svh]" />
@@ -22,9 +21,6 @@ export default function FAQ() {
         <section className="container-x grid gap-14 pb-32 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+3rem)]">
-              <Reveal>
-                <SectionLabel>{`${FAQS.length} questions`}</SectionLabel>
-              </Reveal>
               <Reveal className="mt-10 border-t border-line pt-8">
                 <p className="t-h3">Didn’t find your answer?</p>
                 <p className="t-body mt-2">For business or partnership enquiries, email the team.</p>
@@ -47,8 +43,8 @@ export default function FAQ() {
                     {f.links && (
                       <div className="mt-5 flex flex-wrap gap-3">
                         {f.links.map((l) => (
-                          <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-[0.92rem] text-bone transition-colors hover:border-accent">
-                            {l.label} <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:rotate-45" />
+                          <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-[10px] border border-line-strong px-4 py-2 text-[0.92rem] text-bone transition-colors hover:border-accent">
+                            {l.label} <ArrowUpRight className="h-3.5 w-3.5 transition-transform" />
                           </a>
                         ))}
                       </div>

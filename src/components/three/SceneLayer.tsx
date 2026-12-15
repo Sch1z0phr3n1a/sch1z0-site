@@ -21,7 +21,7 @@ export default function SceneLayer() {
         </Suspense>
       )}
       {/* vignette keeps typography legible over the structure */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(8,8,8,0.75)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,color-mix(in_srgb,var(--color-ink)_75%,transparent)_100%)]" />
     </div>
   )
 }

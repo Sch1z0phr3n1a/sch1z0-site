@@ -26,7 +26,6 @@ export default function SceneFallback({ variant }: { variant: SceneVariant }) {
   }, [])
   return (
     <div className={`pointer-events-none fixed inset-0 flex items-center justify-center transition-transform duration-1000 ${POS[variant] ?? ''}`} aria-hidden>
-      <div className="absolute h-[60vmin] w-[60vmin] rounded-full bg-accent/10 blur-[120px]" />
       <svg viewBox="0 0 600 600" className="relative h-[78vmin] w-[78vmin]">
         {paths.map((p, i) => (
           <ellipse key={i} cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} transform={`rotate(${p.rot} ${p.cx} ${p.cy})`}
