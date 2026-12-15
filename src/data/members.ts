@@ -46,6 +46,7 @@ export const SHOW_PLACEHOLDERS = false
 export const MEMBERS: Member[] = [
   {
     id: 'keys',
+    discordId: '1078538806921285662',
     name: 'Atharv Goyal',
     handle: 'keys_',
     role: 'President and founder',
@@ -59,6 +60,7 @@ export const MEMBERS: Member[] = [
   },
   {
     id: 'firefeet',
+    discordId: '772375924926578708',
     name: 'Siddhartha Agrawal',
     handle: 'firefeet',
     role: 'Admin team',
@@ -69,6 +71,7 @@ export const MEMBERS: Member[] = [
   },
   {
     id: 'itznub',
+    discordId: '952838363587706880',
     name: 'Atharva Singh Negi',
     handle: 'itznub',
     role: 'Admin team',
@@ -79,6 +82,7 @@ export const MEMBERS: Member[] = [
   },
   {
     id: 'match',
+    discordId: '900207027127730248',
     name: 'Nilay Mishra',
     handle: 'match',
     role: 'Admin team',
@@ -89,6 +93,7 @@ export const MEMBERS: Member[] = [
   },
   {
     id: 'mr-pixel',
+    discordId: '875365673449189438',
     name: 'Mr. Pixel',
     role: 'Admin team',
     categories: ['core', 'ctf', 'cryptic'],
@@ -97,6 +102,7 @@ export const MEMBERS: Member[] = [
   },
   {
     id: 'anshu',
+    discordId: '1020610771765436436',
     name: 'Anshuman',
     handle: 'anshu',
     role: 'Admin team',
@@ -106,6 +112,7 @@ export const MEMBERS: Member[] = [
   },
   {
     id: 'zeus',
+    discordId: '844557128139014205',
     name: 'Agastya',
     handle: 'Zeus',
     role: 'Teacher',
