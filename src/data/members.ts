@@ -1,7 +1,8 @@
 /**
  * SCH1Z0 MEMBERS DIRECTORY DATA
  * Bios and expertise are drafts written for the site; ask each member to confirm or edit theirs.
- * To add a member, copy the TEMPLATE at the bottom into MEMBERS. Photos go in /public/members/<id>.jpg.
+ * To add a member, copy the TEMPLATE at the bottom into MEMBERS. Photos go in /public/members/<id>.jpg,
+ * or set discordId to use their Discord avatar (needs DISCORD_BOT_TOKEN on Vercel).
  * Only list verified achievements.
  */
 
@@ -28,6 +29,8 @@ export type Member = {
   categories: MemberCategory[]
   /** Path under /public, e.g. "/members/n0va.jpg". Initials are shown when absent. */
   photo?: string
+  /** Discord user ID. Their current Discord avatar is used when no photo is set. */
+  discordId?: string
   bio: string
   expertise: string[]
   socials?: MemberSocial[]
@@ -125,6 +128,7 @@ TEMPLATE — copy into MEMBERS above:
   role: 'Co-founder, CTF lead',
   categories: ['leadership', 'ctf'],
   photo: '/members/alias.jpg',
+  discordId: '123456789012345678',
   bio: 'One or two sentences, supplied by the member.',
   expertise: ['Web', 'Cryptography'],
   socials: [{ label: 'GitHub', href: 'https://github.com/alias' }],

@@ -80,6 +80,15 @@ To add more, copy a component from the React Bits repo's `src/ts-tailwind/` into
 - **Hairline** (`@lucasmarkes/hairline`) supplies the line-drawn figures on Home, Challenges, CTF, Cryptic, Community, HQ and 404. They take their colours from the `--hairline-*` variables in `:root`.
 - **Astryx** (`@astryxdesign/core`) powers the `/hq` dashboard: SideNav, TabList, MetadataList and EmptyState. The theme is in `src/themes/sch1z0/sch1z0Theme.ts`. Astryx CSS loads only on the HQ route.
 
+## Member photos from Discord
+
+Set `discordId` on a member in `src/data/members.ts` to show their current Discord avatar. `api/discord-avatar.js` (a Vercel function) looks it up and redirects to Discord's CDN, cached for a day. It needs a bot token:
+
+1. Create an application at discord.com/developers/applications, open **Bot** and click **Reset Token**. The bot does not need to join any server.
+2. In Vercel, open the project's **Settings → Environment Variables** and add `DISCORD_BOT_TOKEN` with that token, then redeploy.
+
+A `photo` always wins over the Discord avatar. Without a token or avatar the card shows initials.
+
 ## Architecture
 
 ```

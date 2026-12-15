@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { UserRound } from 'lucide-react'
 import type { Member } from '../../data/members'
-import { initials } from '../../lib/utils'
+import MemberAvatar from './MemberAvatar'
 
 /** Portrait card. Placeholder slots render as an explicit "profile pending" state. */
 export default function MemberCard({ member, onOpen, index }: { member: Member; onOpen: (m: Member) => void; index: number }) {
@@ -14,16 +14,16 @@ export default function MemberCard({ member, onOpen, index }: { member: Member; 
         aria-label={pending ? `${member.role}: profile pending` : `Open profile: ${member.name}, ${member.role}`}
         className="group relative block aspect-[3/4] w-full overflow-hidden rounded-[16px] border border-line bg-graphite text-left transition-colors duration-200 hover:border-line-strong"
       >
-        {member.photo && !pending ? (
-          <img src={member.photo} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0" />
-        ) : (
+        {pending ? (
           <div className="absolute inset-0 flex items-center justify-center">
-            {pending ? (
-              <UserRound className="relative h-16 w-16 text-mute transition-colors duration-500 group-hover:text-mute" strokeWidth={1} />
-            ) : (
-              <span className="relative font-display text-7xl font-semibold tracking-[-0.06em] text-bone/80">{initials(member.name)}</span>
-            )}
+            <UserRound className="relative h-16 w-16 text-mute" strokeWidth={1} />
           </div>
+        ) : (
+          <MemberAvatar
+            member={member}
+            imgClassName="grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+            initialsClassName="text-7xl text-bone/80"
+          />
         )}
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent p-5 pt-16">
           <div className="t-label text-mist">{member.role}</div>
