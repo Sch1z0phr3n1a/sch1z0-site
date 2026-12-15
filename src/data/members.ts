@@ -47,8 +47,8 @@ export const MEMBERS: Member[] = [
     handle: 'keys_',
     role: 'President and founder',
     categories: ['leadership', 'core', 'ctf', 'cryptic'],
-    bio: 'Started Sch1z0 to give students a place to break things properly. Sets the direction, writes levels for both tracks and keeps the whole thing running.',
-    expertise: ['Web exploitation', 'Cryptography', 'Puzzle design', 'Leadership'],
+    bio: 'Started Sch1z0 to give students a place to break things properly. Works across every field, sets the direction and keeps the whole thing running.',
+    expertise: ['Web exploitation', 'Cryptography', 'Forensics', 'Reverse engineering', 'OSINT', 'Steganography', 'Puzzle design', 'Leadership'],
     socials: [{ label: 'Instagram', href: 'https://www.instagram.com/atharvbeats/' }],
   },
   {
@@ -58,7 +58,7 @@ export const MEMBERS: Member[] = [
     role: 'Admin team',
     categories: ['core', 'cryptic'],
     bio: 'Lives in the cryptic hunt track, building layered clues that reward lateral thinking. Happiest when a hint looks harmless and isn\'t.',
-    expertise: ['OSINT', 'Wordplay', 'Steganography', 'Puzzle design'],
+    expertise: ['Cryptic hunts', 'OSINT', 'Wordplay', 'Lateral thinking', 'Steganography', 'Puzzle design'],
     socials: [{ label: 'Instagram', href: 'https://www.instagram.com/s1d.w/' }],
   },
   {
@@ -67,8 +67,8 @@ export const MEMBERS: Member[] = [
     handle: 'itznub',
     role: 'Admin team',
     categories: ['core', 'ctf', 'cryptic'],
-    bio: 'Believes every cipher can be cracked with enough patience. Builds and tests levels across both tracks.',
-    expertise: ['Cryptography', 'Classical ciphers', 'Reverse engineering', 'OSINT'],
+    bio: 'Believes every puzzle can be cracked with enough patience. Builds and tests levels across every field on both tracks.',
+    expertise: ['Web exploitation', 'Cryptography', 'Forensics', 'Reverse engineering', 'OSINT', 'Steganography', 'Puzzle design'],
     socials: [{ label: 'Instagram', href: 'https://www.instagram.com/nubshalldecipherit/' }],
   },
   {
@@ -77,8 +77,8 @@ export const MEMBERS: Member[] = [
     handle: 'match',
     role: 'Admin team',
     categories: ['core', 'ctf', 'cryptic'],
-    bio: 'Digs through files, packets and metadata for the detail everyone else missed. Writes forensics heavy CTF levels and hunt clues.',
-    expertise: ['Forensics', 'Web exploitation', 'OSINT'],
+    bio: 'Spends most of the time in the cryptic hunt track, chasing the detail everyone else missed. Writes hunt clues that hide in plain sight.',
+    expertise: ['Cryptic hunts', 'OSINT', 'Wordplay', 'Cryptography', 'Puzzle design'],
     socials: [{ label: 'Instagram', href: 'https://www.instagram.com/geela_paani_/' }],
   },
   {
@@ -86,8 +86,8 @@ export const MEMBERS: Member[] = [
     name: 'Mr. Pixel',
     role: 'Admin team',
     categories: ['core', 'ctf', 'cryptic'],
-    bio: 'Hides things in plain sight, usually inside an image. Behind most of the visual and stego puzzles on both tracks.',
-    expertise: ['Steganography', 'Image forensics', 'Puzzle design'],
+    bio: 'Mostly in the CTF track, building levels that hide things in files, binaries and images. Behind many of the forensics and stego challenges.',
+    expertise: ['Web exploitation', 'Forensics', 'Reverse engineering', 'Binary exploitation', 'Steganography'],
   },
   {
     id: 'anshu',
@@ -95,8 +95,8 @@ export const MEMBERS: Member[] = [
     handle: 'anshu',
     role: 'Admin team',
     categories: ['core', 'ctf', 'cryptic'],
-    bio: 'Keeps the challenge infrastructure up and the levels fair. Comfortable anywhere there\'s a terminal.',
-    expertise: ['Linux', 'Networking', 'Web exploitation'],
+    bio: 'Leans towards the cryptic hunt track, writing clues that need research and a little patience. Also keeps the levels fair and running.',
+    expertise: ['Cryptic hunts', 'OSINT', 'Research', 'Lateral thinking', 'Classical ciphers'],
   },
   {
     id: 'zeus',
@@ -104,8 +104,8 @@ export const MEMBERS: Member[] = [
     handle: 'Zeus',
     role: 'Teacher',
     categories: ['ctf', 'cryptic'],
-    bio: 'Teaches and mentors Sch1z0 players, turning stuck moments into lessons. Guides newcomers through their first CTF levels and hunts.',
-    expertise: ['Mentoring', 'Cryptography', 'Problem solving'],
+    bio: 'Teaches and mentors Sch1z0 players across every field, turning stuck moments into lessons. Guides newcomers through their first CTF levels and hunts.',
+    expertise: ['Web exploitation', 'Cryptography', 'Forensics', 'Reverse engineering', 'OSINT', 'Steganography', 'Puzzle design', 'Mentoring'],
   },
 ]
 
