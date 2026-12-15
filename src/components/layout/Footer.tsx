@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { FOOTER_LINKS } from '../../data/navigation'
-import { SITE, SOCIALS } from '../../data/site'
+import { CONTACT, MAILTO, SITE, SOCIALS } from '../../data/site'
 import { useLenis } from '../../hooks/useLenis'
 import { DiscordIcon, InstagramIcon } from '../ui/Icons'
 import Logo from '../ui/Logo'
@@ -39,9 +39,10 @@ export default function Footer() {
         <div className="md:col-span-3">
           <div className="t-label text-dim">Connect</div>
           <ul className="mt-5 space-y-3">
-            <li><a className="text-mist transition-colors hover:text-accent" href={SOCIALS.discord.href} target="_blank" rel="noopener noreferrer">Discord ↗</a></li>
             <li><a className="text-mist transition-colors hover:text-accent" href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer">Instagram {SOCIALS.instagram.handle} ↗</a></li>
           </ul>
+          <div className="t-label mt-8 text-dim">{CONTACT.label}</div>
+          <a href={MAILTO} className="mt-3 block break-all text-mist transition-colors hover:text-accent">{CONTACT.email}</a>
         </div>
       </div>
 

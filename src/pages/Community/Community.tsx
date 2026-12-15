@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import { ArrowUpRight, Check, Copy, MessagesSquare, Puzzle, Flag, Users, Compass, GraduationCap, Repeat } from 'lucide-react'
-import { SOCIALS } from '../../data/site'
+import { CONTACT, MAILTO, SOCIALS } from '../../data/site'
 import PageHero from '../../components/ui/PageHero'
 import SectionLabel from '../../components/ui/SectionLabel'
-import Button from '../../components/ui/Button'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
 import Parallax from '../../components/animations/Parallax'
 import Marquee from '../../components/animations/Marquee'
 import TiltCard from '../../components/ui/TiltCard'
-import FinalCTA from '../../components/sections/FinalCTA'
+import ContactLine from '../../components/sections/ContactLine'
 import { DiscordIcon, InstagramIcon } from '../../components/ui/Icons'
 
 const HIGHLIGHTS = [
@@ -171,14 +170,7 @@ export default function Community() {
         title={['More than a server.', 'A community of', 'problem-solvers.']}
         accentLine={2}
         lead="Discord is our home base. It’s where the daily levels live and where the community solves, argues, explains and celebrates together."
-      >
-        <Button href={SOCIALS.discord.href} size="lg" icon={<DiscordIcon size={18} />} cursor="Join">
-          Join Sch1z0 on Discord
-        </Button>
-        <Button href={SOCIALS.instagram.href} size="lg" variant="ghost" icon={<InstagramIcon size={18} />}>
-          {SOCIALS.instagram.handle}
-        </Button>
-      </PageHero>
+      />
       <div className="relative bg-gradient-to-b from-transparent via-ink/80 to-ink">
         <div className="border-y border-line py-5">
           <Marquee duration={50}>
@@ -192,7 +184,26 @@ export default function Community() {
         <DiscordFeature />
         <Inside />
         <InstagramFeature />
-        <FinalCTA title={['See you', 'in the', 'server.']} cta="Join Sch1z0 on Discord" />
+        <section className="section-y relative">
+          <div className="container-x grid gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <Reveal>
+                <SectionLabel index="04">Contact</SectionLabel>
+              </Reveal>
+              <SplitText lines={['Business &', 'partnerships.']} className="t-h1 mt-6 uppercase" />
+            </div>
+            <Reveal className="flex flex-col justify-end gap-6 lg:col-span-7">
+              <p className="t-lead">Sponsorships, collaborations, events or anything else: write to the team directly.</p>
+              <a href={MAILTO} className="group inline-flex items-center gap-4 self-start font-display text-[clamp(1.4rem,3.4vw,3rem)] tracking-[-0.03em] text-bone">
+                <span className="break-all underline decoration-accent decoration-1 underline-offset-[10px] transition-colors group-hover:text-accent">{CONTACT.email}</span>
+                <ArrowUpRight className="h-7 w-7 shrink-0 text-mute transition-all duration-500 group-hover:rotate-45 group-hover:text-accent" />
+              </a>
+            </Reveal>
+          </div>
+          <div className="container-x mt-20">
+            <ContactLine />
+          </div>
+        </section>
       </div>
     </>
   )

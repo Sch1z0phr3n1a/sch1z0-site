@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Minus } from 'lucide-react'
 import { CTF_CATEGORIES, DIFFICULTY_TIERS, TRACKS } from '../../data/challenges'
@@ -8,7 +9,7 @@ import Button from '../../components/ui/Button'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
 import DecryptedText from '../../components/animations/DecryptedText'
-import FinalCTA from '../../components/sections/FinalCTA'
+import NextPage from '../../components/sections/NextPage'
 import { NetworkVisual } from '../../components/cards/Visuals'
 import { DiscordIcon } from '../../components/ui/Icons'
 import { cn } from '../../lib/utils'
@@ -181,11 +182,11 @@ function Pillars() {
               <p className="t-body mt-3">{p.body}</p>
             </div>
           ))}
-          <div className="flex flex-col justify-between gap-8 bg-accent p-8 text-ink md:p-10">
-            <span className="t-label">Ready?</span>
-            <a href={track.cta.href} target="_blank" rel="noopener noreferrer" className="group font-display text-3xl font-semibold uppercase leading-none tracking-[-0.04em]" data-cursor="Play">
-              {track.cta.label} <span className="inline-block transition-transform duration-500 group-hover:translate-x-2">→</span>
-            </a>
+          <div className="flex flex-col justify-between gap-8 bg-ink/90 p-8 md:p-10">
+            <span className="t-label text-dim">Prefer puzzles?</span>
+            <Link to="/challenges/cryptic" className="group font-display text-3xl font-semibold uppercase leading-none tracking-[-0.04em] text-bone transition-colors hover:text-accent">
+              Cryptic track <span className="inline-block transition-transform duration-500 group-hover:translate-x-2">→</span>
+            </Link>
           </div>
         </Reveal>
       </div>
@@ -247,7 +248,7 @@ export default function CTF() {
         <Console />
         <Pillars />
         <Flow />
-        <FinalCTA title={['Capture', 'your first', 'flag.']} cta={track.cta.label} />
+        <NextPage to="/challenges/cryptic" label="Cryptic hunt" index="02.2" />
       </div>
     </>
   )

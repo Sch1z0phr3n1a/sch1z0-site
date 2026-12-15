@@ -34,6 +34,13 @@ export const SOCIALS: Record<SocialKey, { label: string; handle: string; href: s
   },
 }
 
+/** Business / partnership enquiries. */
+export const CONTACT = {
+  email: 'sch1z0phr3n1aclub@gmail.com',
+  label: 'Business enquiries',
+} as const
+export const MAILTO = `mailto:${CONTACT.email}`
+
 export const DISCORD_URL = SOCIALS.discord.href
 export const INSTAGRAM_URL = SOCIALS.instagram.href
 

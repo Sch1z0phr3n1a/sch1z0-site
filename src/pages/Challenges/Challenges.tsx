@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { DISCORD_URL } from '../../data/site'
 import { DIFFICULTY_TIERS, TRACKS } from '../../data/challenges'
 import PageHero from '../../components/ui/PageHero'
 import SectionLabel from '../../components/ui/SectionLabel'
@@ -8,8 +7,7 @@ import Button from '../../components/ui/Button'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
 import ChallengeTracks from '../../components/sections/ChallengeTracks'
-import FinalCTA from '../../components/sections/FinalCTA'
-import { DiscordIcon } from '../../components/ui/Icons'
+import NextPage from '../../components/sections/NextPage'
 
 function Compare() {
   const rows = [
@@ -91,10 +89,7 @@ export default function Challenges() {
         accentLine={1}
         lead={<span className="t-label !text-[0.85rem] !tracking-[0.22em] text-bone">Two worlds. Countless problems. One community.</span>}
       >
-        <Button href={DISCORD_URL} size="lg" icon={<DiscordIcon size={18} />}>
-          Play on Discord
-        </Button>
-        <Button href="#tracks" size="lg" variant="ghost">
+        <Button href="#tracks" size="lg">
           Choose your track
         </Button>
       </PageHero>
@@ -115,7 +110,7 @@ export default function Challenges() {
         </section>
         <Compare />
         <Difficulty />
-        <FinalCTA title={['Pick a track.', 'Start today.']} cta="Get today’s levels" />
+        <NextPage to="/challenges/ctf" label="CTF levels" index="02.1" />
       </div>
     </>
   )
