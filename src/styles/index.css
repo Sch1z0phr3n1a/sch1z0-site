@@ -179,10 +179,6 @@
   }
 }
 
-/* split text helpers */
-.split-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.split-word { display: inline-block; white-space: nowrap; }
-.split-char { display: inline-block; will-change: transform; }
 
 /* marquee */
 @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }

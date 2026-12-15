@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, BookOpen, Flag, LayoutGrid, Megaphone, Puzzle, Radio, Users, Inbox, Clock3, ArrowRight } from 'lucide-react'
 import { SITE, SOCIALS } from '../../data/site'
 import { CTF_CATEGORIES, TRACKS } from '../../data/challenges'
@@ -11,6 +11,7 @@ import { CipherVisual, NetworkVisual } from '../../components/cards/Visuals'
 import { DiscordIcon, InstagramIcon } from '../../components/ui/Icons'
 import Logo from '../../components/ui/Logo'
 import { cn } from '../../lib/utils'
+import SpotlightCard from '../../components/reactbits/SpotlightCard'
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview', icon: LayoutGrid },
@@ -27,7 +28,12 @@ const ease = [0.16, 1, 0.3, 1] as const
 
 function Panel({ title, meta, children, className }: { title?: string; meta?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <div className={cn('relative overflow-hidden rounded-[18px] border border-line bg-graphite/85 backdrop-blur-md', className)}>
+    <SpotlightCard
+      theme="dark"
+      spotlightColor="rgba(255, 67, 40, 0.16)"
+      className={cn('!rounded-[18px] !p-0 border border-line backdrop-blur-md', className)}
+      style={{ ['--spotlight-card-surface' as string]: 'rgba(15,15,16,0.85)' }}
+    >
       {title && (
         <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
           <span className="t-label text-mute">{title}</span>
@@ -35,7 +41,7 @@ function Panel({ title, meta, children, className }: { title?: string; meta?: Re
         </div>
       )}
       <div className="p-5">{children}</div>
-    </div>
+    </SpotlightCard>
   )
 }
 

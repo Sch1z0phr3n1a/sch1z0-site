@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { UserRound } from 'lucide-react'
 import type { Member } from '../../data/members'
 import { initials } from '../../lib/utils'

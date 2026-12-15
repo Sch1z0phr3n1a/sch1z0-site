@@ -13,7 +13,7 @@ export default defineConfig({
           if (id.includes('node_modules')) {
             if (/[\\/](three|@react-three)[\\/]/.test(id)) return 'three'
             if (/[\\/](gsap|@gsap|lenis)[\\/]/.test(id)) return 'motion-gsap'
-            if (/[\\/](framer-motion|motion-dom|motion-utils)[\\/]/.test(id)) return 'motion-framer'
+            if (/[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/.test(id)) return 'motion'
             if (/[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id)) return 'react'
           }
         },

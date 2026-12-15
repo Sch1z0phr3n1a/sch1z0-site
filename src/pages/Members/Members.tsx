@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useSearchParams } from 'react-router-dom'
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { ArrowUpRight, Info, Search, UserRound, X } from 'lucide-react'
 import { MEMBER_CATEGORIES, hasVerifiedMembers, visibleMembers, type Member, type MemberCategory } from '../../data/members'
 import { DISCORD_URL } from '../../data/site'
