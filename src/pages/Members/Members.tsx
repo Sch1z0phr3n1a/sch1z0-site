@@ -8,6 +8,7 @@ import { CONTACT, MAILTO } from '../../data/site'
 import { useLenis } from '../../hooks/useLenis'
 import { initials, cn } from '../../lib/utils'
 import PageHero from '../../components/ui/PageHero'
+import { SITE } from '../../data/site'
 import MemberCard from '../../components/cards/MemberCard'
 import Reveal from '../../components/animations/Reveal'
 import NextPage from '../../components/sections/NextPage'
@@ -152,7 +153,7 @@ export default function Members() {
         label="Members directory"
         title={['The minds', 'behind Sch1z0.']}
         accentLine={1}
-        lead="A collective of unconventional thinkers, curious minds, and dedicated problem-solvers."
+        lead={`${SITE.memberCount} members and growing. Meet the team that runs Sch1z0 and sets the levels.`}
         className="!min-h-[72svh]"
       />
       <div className="relative bg-gradient-to-b from-transparent via-ink/85 to-ink">
