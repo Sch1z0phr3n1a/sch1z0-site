@@ -49,7 +49,10 @@ export const MEMBERS: Member[] = [
     categories: ['leadership', 'core', 'ctf', 'cryptic'],
     bio: 'Started Sch1z0 to give students a place to break things properly. Works across every field, sets the direction and keeps the whole thing running.',
     expertise: ['Web exploitation', 'Cryptography', 'Forensics', 'Reverse engineering', 'OSINT', 'Steganography', 'Puzzle design', 'Leadership'],
-    socials: [{ label: 'Instagram', href: 'https://www.instagram.com/atharvbeats/' }],
+    socials: [
+      { label: 'GitHub', href: 'https://github.com/cryptickeys-hellfire' },
+      { label: 'Instagram', href: 'https://www.instagram.com/atharvbeats/' },
+    ],
   },
   {
     id: 'firefeet',
@@ -106,6 +109,10 @@ export const MEMBERS: Member[] = [
     categories: ['ctf', 'cryptic'],
     bio: 'Teaches and mentors Sch1z0 players across every field, turning stuck moments into lessons. Guides newcomers through their first CTF levels and hunts.',
     expertise: ['Web exploitation', 'Cryptography', 'Forensics', 'Reverse engineering', 'OSINT', 'Steganography', 'Puzzle design', 'Mentoring'],
+    socials: [
+      { label: 'GitHub', href: 'https://github.com/zeusssz' },
+      { label: 'Instagram', href: 'https://www.instagram.com/solocompuuter/' },
+    ],
   },
 ]
 
