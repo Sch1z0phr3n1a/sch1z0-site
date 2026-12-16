@@ -2,6 +2,7 @@ import { lazy } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import RootLayout from './components/layout/RootLayout'
 import Home from './pages/Home/Home'
+import RouteError from './components/layout/RouteError'
 
 const About = lazy(() => import('./pages/About/About'))
 const Challenges = lazy(() => import('./pages/Challenges/Challenges'))
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <Home /> },
       { path: 'about', element: <About /> },
