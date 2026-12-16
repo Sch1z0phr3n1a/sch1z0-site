@@ -44,7 +44,7 @@ export const SOCIALS: Record<SocialKey, { label: string; handle: string; href: s
 
 /** Business / partnership enquiries. */
 export const CONTACT = {
-  email: 'sch1z0phr3n1aclub@gmail.com',
+  email: 'keys@sch1z0.org',
   label: 'Business enquiries',
 } as const
 export const MAILTO = `mailto:${CONTACT.email}`
