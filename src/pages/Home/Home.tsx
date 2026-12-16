@@ -32,7 +32,7 @@ function Hero() {
       <div className="container-x relative">
         <h1 className="t-mega uppercase" aria-label="Think different. Break patterns.">
           <SplitText as="span" trigger="mount" delay={0.3} lines={['Think different.']} className="block" />
-          <SplitText as="span" trigger="mount" delay={0.5} lines={['Break patterns.']} className="block text-right text-accent" />
+          <SplitText as="span" trigger="mount" delay={0.5} lines={['Break patterns.']} className="block text-right text-accent-soft" />
         </h1>
       </div>
 
@@ -62,7 +62,7 @@ function Intro() {
     <section className="section-y relative">
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-8 lg:col-start-5">
-          <SplitText lines={['Not just another', 'cybersecurity', 'community.']} className="t-h1" lineClassName={(i) => (i === 2 ? 'text-accent' : undefined)} />
+          <SplitText lines={['Not just another', 'cybersecurity', 'community.']} className="t-h1" lineClassName={(i) => (i === 2 ? 'text-accent-soft' : undefined)} />
           <ScrubText
             className="mt-12 font-display text-[clamp(1.35rem,2.4vw,2.2rem)] leading-[1.28] tracking-[-0.02em] text-bone"
             text="Sch1z0 is a student-led collective headed by some of the best CTF and cryptic hunt players in the country. We gather curious, capable people who enjoy hard problems, and we approach cybersecurity the unconventional way: question everything, reason carefully, and solve together."
@@ -111,7 +111,7 @@ function WhatWeDo() {
                   onFocus={() => setActive(i)}
                   className="group grid gap-4 py-10 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-8 md:py-12"
                 >
-                  <span className={cn('t-mono pt-3 transition-colors duration-300', active === i ? 'text-accent' : 'text-mute')}>{it.n}</span>
+                  <span className={cn('t-mono pt-3 transition-colors duration-300', active === i ? 'text-accent-soft' : 'text-mute')}>{it.n}</span>
                   <span className="block min-w-0">
                     <span className={cn('block font-display text-[clamp(2.2rem,5vw,4.6rem)] font-semibold leading-[0.95] tracking-[-0.045em] transition-colors duration-300', active === i ? 'text-bone' : 'text-bone/35 group-hover:text-bone/70')}>
                       {it.title}
@@ -142,7 +142,7 @@ function DailyPreview() {
       <div className="container-x">
         <div className="mb-16 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SplitText lines={['Two ecosystems.', 'Every single day.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent' : undefined)} />
+            <SplitText lines={['Two ecosystems.', 'Every single day.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent-soft' : undefined)} />
           </div>
           <Reveal className="flex flex-col justify-end lg:col-span-5">
             <p className="t-lead">Daily CTF levels and daily cryptic hunt levels are the twin engines of Sch1z0. Both carry equal weight.</p>
@@ -154,10 +154,10 @@ function DailyPreview() {
             return (
               <Link key={id} to={t.route} className={cn('group relative flex flex-col py-12 md:px-12 md:py-16', i === 0 ? 'md:pl-0' : 'border-t border-line md:border-l md:border-t-0 md:pr-0')}>
                 <div className="flex items-center justify-between">
-                  <span className="t-mono text-accent">{t.code}</span>
+                  <span className="t-mono text-accent-soft">{t.code}</span>
                   <span className="t-label text-mute">Daily</span>
                 </div>
-                <h3 className="t-h1 mt-16 transition-colors duration-300 group-hover:text-accent">{t.name}</h3>
+                <h3 className="t-h1 mt-16 transition-colors duration-300 group-hover:text-accent-soft">{t.name}</h3>
                 <p className="t-body mt-4 max-w-md">{t.summary}</p>
                 <span className="mt-10 inline-flex items-center gap-3 font-display text-bone">
                   <span className="underline decoration-line-strong underline-offset-[6px] transition-colors duration-300 group-hover:decoration-accent">Enter the {t.name} track</span>

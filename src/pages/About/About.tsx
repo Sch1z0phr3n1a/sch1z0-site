@@ -98,7 +98,7 @@ function Philosophy() {
         {PRINCIPLES.map((p) => (
           <article key={p.id} className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[16px] border border-line bg-charcoal p-8 transition-colors duration-500 md:p-10 lg:h-[60vh] lg:w-[min(560px,40vw)]">
             <div className="flex items-start justify-between">
-              <span className="font-display text-[5.5rem] font-semibold leading-none tracking-[-0.06em] text-accent">
+              <span className="font-display text-[5.5rem] font-semibold leading-none tracking-[-0.06em] text-accent-soft">
                 {p.id}
               </span>
               <span className="t-label mt-3 text-mute">Principle</span>

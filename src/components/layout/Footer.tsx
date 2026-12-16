@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="relative z-10 overflow-hidden border-t border-line bg-ink">
       <div className="container-x grid gap-14 pb-10 pt-20 md:grid-cols-12 md:pt-28">
         <div className="md:col-span-5">
-          <Logo className="h-8 w-auto md:h-10" />
+          <Logo variant="emblem" className="-ml-[9%] h-auto w-[300px] md:w-[340px]" />
           <p className="t-body mt-6 max-w-sm">{SITE.description}</p>
           <div className="mt-8 flex gap-3">
             <a href={SOCIALS.discord.href} target="_blank" rel="noopener noreferrer" aria-label="Sch1z0 on Discord (opens in a new tab)" className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-line-strong text-bone transition-colors duration-200 hover:border-mist hover:bg-bone/[0.04]">

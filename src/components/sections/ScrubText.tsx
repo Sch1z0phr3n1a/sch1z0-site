@@ -12,7 +12,7 @@ export default function ScrubText({ text, className }: { text: string; className
       baseOpacity={0.12}
       enableBlur
       blurStrength={4}
-      highlightColor="#ff4328"
+      highlightColor="#e5484a"
     >
       {text}
     </ScrollReveal>

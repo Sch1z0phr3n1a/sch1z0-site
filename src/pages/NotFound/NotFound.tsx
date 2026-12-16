@@ -8,11 +8,11 @@ export default function NotFound() {
       <meta name="robots" content="noindex" />
       <section className="container-x grid min-h-[90svh] items-center gap-12 pt-[var(--nav-h)] lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="t-mono text-accent">404</p>
+          <p className="t-mono text-accent-soft">404</p>
           <h1 className="t-display mt-6">
             Lost the
             <br />
-            <span className="text-accent">trail?</span>
+            <span className="text-accent-soft">trail?</span>
           </h1>
           <p className="t-lead mt-8 max-w-md">This page doesn’t exist, or it’s hidden better than our cryptic levels.</p>
           <div className="mt-10 flex flex-wrap gap-3">

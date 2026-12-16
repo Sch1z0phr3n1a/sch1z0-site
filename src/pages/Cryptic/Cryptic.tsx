@@ -29,7 +29,7 @@ function ShiftDecoder({ text }: { text: string }) {
     <div className="mt-6 rounded-[16px] border border-line bg-ink p-5">
       <div className="flex items-center justify-between">
         <label htmlFor="shift" className="t-label text-mute">Decoder shift</label>
-        <span className="t-label tabular-nums text-accent">+{k}</span>
+        <span className="t-label tabular-nums text-accent-soft">+{k}</span>
       </div>
       <input
         id="shift"
@@ -46,7 +46,7 @@ function ShiftDecoder({ text }: { text: string }) {
         {Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').map((c, i) => (
           <span key={c} className="flex flex-col items-center rounded bg-bone/[0.03] py-1">
             <span>{c}</span>
-            <span className="text-accent">{String.fromCharCode(((i + k) % 26) + 65)}</span>
+            <span className="text-accent-soft">{String.fromCharCode(((i + k) % 26) + 65)}</span>
           </span>
         ))}
       </div>
@@ -102,7 +102,7 @@ function PuzzleDemo() {
           const state = i < stage ? 'solved' : i === stage ? 'active' : 'locked'
           return (
             <div key={p.id} className={cn('relative flex flex-1 items-center gap-3 px-4 py-4 md:px-6', i > 0 && 'border-l border-line')}>
-              {state === 'solved' ? <Unlock className="h-4 w-4 text-accent" /> : <Lock className={cn('h-4 w-4', state === 'active' ? 'text-bone' : 'text-mute')} />}
+              {state === 'solved' ? <Unlock className="h-4 w-4 text-accent-soft" /> : <Lock className={cn('h-4 w-4', state === 'active' ? 'text-bone' : 'text-mute')} />}
               <div className="min-w-0">
                 <div className="t-label text-mute">Stage {i + 1}</div>
                 <div className={cn('truncate font-display text-[0.95rem]', state === 'locked' ? 'text-mute' : 'text-bone')}>{state === 'locked' ? '▒▒▒▒▒▒' : p.title}</div>
@@ -118,7 +118,7 @@ function PuzzleDemo() {
           {!done ? (
             <motion.div key={current.id} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.5, ease }}>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="t-label text-accent">Level {stage + 1} / {PUZZLE.length}</span>
+                <span className="t-label text-accent-soft">Level {stage + 1} / {PUZZLE.length}</span>
                 <span className="t-label rounded-[10px] border border-line-strong px-2.5 py-1 text-mute">{current.kind}</span>
               </div>
               <p className="t-lead mt-6 max-w-2xl text-bone">{current.prompt}</p>
@@ -148,12 +148,12 @@ function PuzzleDemo() {
                   )}
                   aria-describedby="pz-status"
                 />
-                <button type="submit" disabled={status === 'checking'} className="h-[52px] rounded-[10px] bg-bone px-6 font-display font-medium text-accent-ink transition-colors hover:bg-mist active:translate-y-px disabled:opacity-60">
+                <button type="submit" disabled={status === 'checking'} className="h-[52px] rounded-[10px] bg-bone px-6 font-display font-medium text-ink transition-colors hover:bg-mist active:translate-y-px disabled:opacity-60">
                   Submit
                 </button>
               </form>
               <div id="pz-status" aria-live="polite" className="t-mono mt-4 min-h-6">
-                {status === 'wrong' && <span className="text-accent">Not quite. Look again.</span>}
+                {status === 'wrong' && <span className="text-accent-soft">Not quite. Look again.</span>}
                 {status === 'right' && <span className="text-ok">Correct. Next layer</span>}
                 {status === 'checking' && <span className="text-mute">Verifying…</span>}
               </div>
@@ -175,7 +175,7 @@ function PuzzleDemo() {
               <h3 className="t-display">
                 <DecryptedText text="Pattern" />
                 <br />
-                <span className="text-accent"><DecryptedText text="broken." /></span>
+                <span className="text-accent-soft"><DecryptedText text="broken." /></span>
               </h3>
               <p className="t-label mt-6 text-mist">All layers decoded in {attempts} attempt{attempts === 1 ? '' : 's'}</p>
               <p className="t-lead mt-6 max-w-lg">
@@ -227,7 +227,7 @@ function Anatomy() {
               style={{ transform: `translateX(${i * 1.5}rem)`, maxWidth: `calc(100% - ${i * 1.5}rem)` }}
             >
               <div className="flex items-center justify-between">
-                <span className="t-label text-accent">Layer {i + 1}</span>
+                <span className="t-label text-accent-soft">Layer {i + 1}</span>
                 <span className={cn('font-mono text-sm transition-colors', active === i ? 'text-bone' : 'text-mute')}>{l.ex}</span>
               </div>
               <div className="t-h2 mt-4">{l.k}</div>
@@ -284,7 +284,7 @@ export default function Cryptic() {
         <section id="demo" className="section-y relative scroll-mt-20">
           <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <SplitText lines={['Three layers.', 'One message.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent' : undefined)} />
+              <SplitText lines={['Three layers.', 'One message.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent-soft' : undefined)} />
               <Reveal className="mt-8 space-y-4">
                 <p className="t-body">A small taste of the format. Decode each layer to unlock the next. Answers are case-insensitive; spaces and punctuation are ignored.</p>
                 <p className="t-mono text-mute">No peeking: answers are verified by hash, so the source won’t give them away.</p>

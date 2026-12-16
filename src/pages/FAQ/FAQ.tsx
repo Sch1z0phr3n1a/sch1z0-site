@@ -24,7 +24,7 @@ export default function FAQ() {
               <Reveal className="mt-10 border-t border-line pt-8">
                 <p className="t-h3">Didn’t find your answer?</p>
                 <p className="t-body mt-2">For business or partnership enquiries, email the team.</p>
-                <a href={MAILTO} className="mt-5 inline-block break-all font-display text-lg text-bone underline decoration-accent decoration-1 underline-offset-[6px] transition-colors hover:text-accent">
+                <a href={MAILTO} className="mt-5 inline-block break-all font-display text-lg text-bone underline decoration-accent decoration-1 underline-offset-[6px] transition-colors hover:text-accent-soft">
                   {CONTACT.email}
                 </a>
               </Reveal>

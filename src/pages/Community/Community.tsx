@@ -32,7 +32,7 @@ function CopyInvite() {
   }
   return (
     <button onClick={copy} className="inline-flex h-[52px] items-center gap-3 rounded-[10px] border border-line-strong px-5 font-mono text-[0.85rem] text-mist transition-colors duration-200 hover:border-mist hover:text-bone active:translate-y-px" aria-label="Copy Discord invite link">
-      {copied ? <Check className="h-4 w-4 text-accent" strokeWidth={1.75} /> : <Copy className="h-4 w-4" strokeWidth={1.75} />}
+      {copied ? <Check className="h-4 w-4 text-accent-soft" strokeWidth={1.75} /> : <Copy className="h-4 w-4" strokeWidth={1.75} />}
       {copied ? 'Copied' : SOCIALS.discord.handle}
       <span className="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
     </button>
@@ -44,7 +44,7 @@ function DiscordFeature() {
     <section className="section-y relative">
       <div className="container-x grid items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <SplitText lines={['Join Sch1z0', 'on Discord.']} className="t-display" lineClassName={(i) => (i === 1 ? 'text-accent' : undefined)} />
+          <SplitText lines={['Join Sch1z0', 'on Discord.']} className="t-display" lineClassName={(i) => (i === 1 ? 'text-accent-soft' : undefined)} />
           <Reveal className="mt-8">
             <p className="t-lead max-w-xl">Every daily level, every discussion, every “wait, what if…” moment happens here. Bring your curiosity; the community brings the rest.</p>
             <div className="mt-10 flex flex-wrap items-center gap-3">

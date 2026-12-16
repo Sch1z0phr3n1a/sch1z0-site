@@ -15,7 +15,7 @@ export default function ChallengeTracks({ headingLevel = 'h3' }: { headingLevel?
         return (
           <div key={id} className={i === 0 ? 'py-10 md:pr-10 lg:pr-14' : 'border-t border-line py-10 md:border-l md:border-t-0 md:pl-10 lg:pl-14'}>
             <div className="flex items-baseline justify-between">
-              <span className="t-mono text-accent">{t.code}</span>
+              <span className="t-mono text-accent-soft">{t.code}</span>
               <span className="t-label text-mute">Daily on Discord</span>
             </div>
             <Figure
@@ -26,7 +26,7 @@ export default function ChallengeTracks({ headingLevel = 'h3' }: { headingLevel?
             <p className="t-body mt-4 max-w-md">{t.summary}</p>
             <Link to={t.route} className="group mt-8 flex items-center justify-between gap-6 border-t border-line pt-6">
               <span className="font-display text-bone underline decoration-line-strong underline-offset-[6px] transition-colors duration-300 group-hover:decoration-accent">{t.headline}</span>
-              <ArrowRight className="h-5 w-5 shrink-0 text-mute transition-colors duration-300 group-hover:text-accent" strokeWidth={1.75} aria-hidden />
+              <ArrowRight className="h-5 w-5 shrink-0 text-mute transition-colors duration-300 group-hover:text-accent-soft" strokeWidth={1.75} aria-hidden />
             </Link>
           </div>
         )

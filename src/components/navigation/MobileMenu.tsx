@@ -52,7 +52,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
                       end={item.to === '/' || item.to === '/challenges'}
                       onClick={onClose}
                       className={({ isActive }) =>
-                        cn('flex items-baseline gap-4 py-1.5 font-display tracking-[-0.04em] transition-colors', child ? 'pl-10 text-[1.4rem]' : 'text-[2.4rem] leading-none sm:text-5xl', isActive ? 'text-accent' : 'text-bone')
+                        cn('flex items-baseline gap-4 py-1.5 font-display tracking-[-0.04em] transition-colors', child ? 'pl-10 text-[1.4rem]' : 'text-[2.4rem] leading-none sm:text-5xl', isActive ? 'text-accent-soft' : 'text-bone')
                       }
                     >
                       <span className="t-label text-mute">{item.index}</span>

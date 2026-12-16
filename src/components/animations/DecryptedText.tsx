@@ -25,7 +25,7 @@ export default function DecryptedText({ text, className, onView = true, onHover 
       revealDirection="start"
       speed={speed}
       characters={GLYPHS}
-      encryptedClassName="text-accent"
+      encryptedClassName="text-accent-soft"
     />
   )
 }

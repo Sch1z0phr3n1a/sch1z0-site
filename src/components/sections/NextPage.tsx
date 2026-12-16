@@ -10,7 +10,7 @@ export default function NextPage({ to, label }: { to: string; label: string; ind
           <span className="sr-only">Next page: </span>
           {label}
         </span>
-        <ArrowRight className="mb-3 h-10 w-10 shrink-0 text-mute transition-colors duration-300 group-hover:text-accent md:h-16 md:w-16" strokeWidth={1.25} aria-hidden />
+        <ArrowRight className="mb-3 h-10 w-10 shrink-0 text-mute transition-colors duration-300 group-hover:text-accent-soft md:h-16 md:w-16" strokeWidth={1.25} aria-hidden />
       </Link>
     </section>
   )
