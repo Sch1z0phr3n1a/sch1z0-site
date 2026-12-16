@@ -8,8 +8,7 @@
     "build": "rm -rf dist && cp -r site dist",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "build:os": "tsc -b && vite build",
-    "build:site": "python3 firefeet-source/build.py && python3 firefeet-source/build_home.py"
+    "build:os": "tsc -b && vite build"
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.25",
