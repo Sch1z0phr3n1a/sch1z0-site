@@ -1,5 +1,5 @@
 INVITE = 'https://discord.gg/aBY83Peeds'
-EMAIL = 'sch1z0phr3n1aclub@gmail.com'
+EMAIL = 'keys@sch1z0.org'
 INSTA = 'https://www.instagram.com/sch1.z0/'
 
 MEMBERS = f'''

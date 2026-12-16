@@ -2,8 +2,10 @@
 """Build the sch1z0 site: 98.css pages, one self-contained file each."""
 import re, pathlib, sys
 
-ROOT = pathlib.Path('/downloads/site')
-SRC = pathlib.Path('/downloads/firefeet-live.html').read_text(encoding='utf-8')
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE
+OUT = HERE.parent / 'site'
+SRC = (HERE / 'landing-v4.html').read_text(encoding='utf-8')
 
 fonts = '\n'.join(re.findall(r'@font-face\{[^}]*\}', SRC))
 css98 = SRC[SRC.find('/*! 98.css'):SRC.find('/*# sourceMappingURL')]
@@ -17,7 +19,7 @@ from responsive import CSS as RESPONSIVE
 
 
 DISCORD = 'https://discord.com/channels/1579076413795864729'
-EMAIL = 'sch1z0phr3n1aclub@gmail.com'
+EMAIL = 'keys@sch1z0.org'
 INSTA = 'https://www.instagram.com/sch1.z0/'
 
 
@@ -102,7 +104,7 @@ def shell(slug, title, wintitle, status, body, head_extra=''):
 
 def build():
     from pages import VISIBLE, HIDDEN, PAGES, NOTFOUND
-    out = ROOT / 'out'
+    out = OUT
     out.mkdir(exist_ok=True)
     for p in VISIBLE:
         html = shell(p['slug'], p['title'], p['win'], p['status'], p['body'])

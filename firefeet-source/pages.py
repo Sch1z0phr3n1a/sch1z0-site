@@ -1,7 +1,7 @@
 """Page table for the sch1z0 site."""
 import re, pathlib
 
-SRC = pathlib.Path('/downloads/firefeet-live.html').read_text(encoding='utf-8')
+SRC = (pathlib.Path(__file__).resolve().parent / 'landing-v4.html').read_text(encoding='utf-8')
 MARK = re.search(r'<svg class="mark-svg"[^>]*>(.*?)</svg>', SRC, re.S).group(1)
 
 import c1, c2
