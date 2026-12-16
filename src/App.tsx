@@ -6,6 +6,8 @@ import RouteError from './components/layout/RouteError'
 
 const About = lazy(() => import('./pages/About/About'))
 const Challenges = lazy(() => import('./pages/Challenges/Challenges'))
+const Archive = lazy(() => import('./pages/Archive/Archive'))
+const HallOfFame = lazy(() => import('./pages/HallOfFame/HallOfFame'))
 const CTF = lazy(() => import('./pages/CTF/CTF'))
 const Cryptic = lazy(() => import('./pages/Cryptic/Cryptic'))
 const Members = lazy(() => import('./pages/Members/Members'))
@@ -28,6 +30,8 @@ const router = createBrowserRouter([
       { path: 'members', element: <Members /> },
       { path: 'community', element: <Community /> },
       { path: 'hq', element: <HQ /> },
+      { path: 'archive', element: <Archive /> },
+      { path: 'hall-of-fame', element: <HallOfFame /> },
       { path: 'faq', element: <FAQ /> },
       { path: '*', element: <NotFound /> },
     ],

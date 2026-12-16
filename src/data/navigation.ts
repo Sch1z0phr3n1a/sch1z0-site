@@ -11,6 +11,8 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { label: 'CTF Levels', to: '/challenges/ctf', index: '02.1' },
       { label: 'Cryptic Hunt', to: '/challenges/cryptic', index: '02.2' },
+      { label: 'Level archive', to: '/archive', index: '02.3' },
+      { label: 'Hall of fame', to: '/hall-of-fame', index: '02.4' },
     ],
   },
   { label: 'Members', to: '/members', index: '03' },
@@ -34,6 +36,8 @@ export const FOOTER_LINKS: { title: string; links: { label: string; to: string }
       { label: 'Challenge HQ', to: '/challenges' },
       { label: 'CTF Levels', to: '/challenges/ctf' },
       { label: 'Cryptic Hunt', to: '/challenges/cryptic' },
+      { label: 'Level archive', to: '/archive' },
+      { label: 'Hall of fame', to: '/hall-of-fame' },
       { label: 'FAQ', to: '/faq' },
     ],
   },

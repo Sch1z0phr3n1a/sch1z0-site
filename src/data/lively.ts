@@ -1,3 +1,5 @@
+import { LEVELS } from './archive'
+
 /**
  * Flavour content for the home page: sample levels, the shape of a day, lines from the server.
  * This is illustrative writing, not a live feed. Swap in real levels whenever you like.
@@ -16,16 +18,8 @@ export type SampleLevel = {
   blurb: string
 }
 
-export const SAMPLE_LEVELS: SampleLevel[] = [
-  { n: '0x2A', track: 'CTF', title: 'Off by one', tags: ['web', 'logic'], difficulty: 2, blurb: 'A login form that checks every character of your password except the one that matters.' },
-  { n: 'C-117', track: 'Cryptic', title: 'Platform 9', tags: ['geo', 'wordplay'], difficulty: 3, blurb: 'A photo of a railway clock, stopped at a time that is also a postcode.' },
-  { n: '0x2B', track: 'CTF', title: 'Sticky notes', tags: ['forensics'], difficulty: 1, blurb: 'Somebody screenshotted their desktop. The wallpaper is not the interesting part.' },
-  { n: 'C-118', track: 'Cryptic', title: 'Liner notes', tags: ['music', 'acrostic'], difficulty: 4, blurb: 'Track list of an album that does not exist. Read it the way the artist intended.' },
-  { n: '0x2C', track: 'CTF', title: 'Pickled', tags: ['python', 'rev'], difficulty: 4, blurb: 'A save file for a tiny game. Load it and you win. Load it wrong and it loads you.' },
-  { n: 'C-119', track: 'Cryptic', title: 'Dead letters', tags: ['cipher', 'history'], difficulty: 3, blurb: 'Five postcards, one sender, and a stamp collection that spells something.' },
-  { n: '0x2D', track: 'CTF', title: 'XOR the cat', tags: ['crypto'], difficulty: 2, blurb: 'One key byte, one image, and a header everybody knows by heart.' },
-  { n: 'C-120', track: 'Cryptic', title: 'Room 404', tags: ['osint', 'web'], difficulty: 5, blurb: 'A hotel website with a room that is never available. Book it anyway.' },
-]
+/** The eight newest levels from the archive (src/data/archive.ts), for the home page carousel. */
+export const SAMPLE_LEVELS: SampleLevel[] = LEVELS.slice(0, 8).map((l) => ({ n: l.id, track: l.track, title: l.title, tags: l.tags, difficulty: l.difficulty, blurb: l.blurb }))
 
 /** The vulnerable check from "Off by one", shown highlighted on the home page. */
 export const FEATURED_SNIPPET = `function check(input, secret) {
