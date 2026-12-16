@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './styles/index.css'
+// styles load with the desktop (src/os/os.css)
 import App from './App'
 import { reloadOnce } from './lib/chunkReload'
 
