@@ -2,8 +2,8 @@
 """Rebuild index.html from the v4 landing page, adding only navigation."""
 import re, pathlib, build
 
-V4 = pathlib.Path(__file__).resolve().parent / 'landing-v4.html'
-OUT = build.OUT / 'index.html'
+V4 = pathlib.Path('/downloads/index-b837f2bd.html')
+OUT = pathlib.Path('/downloads/site/out/index.html')
 
 html = V4.read_text(encoding='utf-8')
 assert V4.stat().st_size == 74915, V4.stat().st_size
