@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { highlight } from 'sugar-high'
+import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { FEATURED_SNIPPET, SAMPLE_LEVELS } from '../../data/lively'
 import { cn } from '../../lib/utils'
@@ -46,7 +47,7 @@ export default function LevelArchive() {
       </div>
 
       <div className="mt-10 flex items-center justify-between">
-        <span className="t-label text-mute">More from the archive</span>
+        <Link to="/archive" className="t-label text-mute underline decoration-line-strong underline-offset-4 transition-colors hover:text-bone">More from the archive</Link>
         <div className="flex">
           <button aria-label="Previous levels" disabled={!edge.prev} onClick={() => api?.scrollPrev()} className="flex h-10 w-10 items-center justify-center border border-line-strong text-bone transition-colors hover:bg-slate disabled:opacity-30">
             <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
