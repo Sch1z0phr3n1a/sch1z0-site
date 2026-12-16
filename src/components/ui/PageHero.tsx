@@ -27,7 +27,7 @@ export default function PageHero({ title, accentLine, lead, children, className,
             delay={0.15}
             lines={title}
             className="t-display max-w-[14ch]"
-            lineClassName={(i) => (i === accentLine ? 'text-accent' : undefined)}
+            lineClassName={(i) => (i === accentLine ? 'text-accent-soft' : undefined)}
           />
           {lead && (
             <Reveal delay={0.5} y={24} className="mt-8 max-w-2xl">

@@ -74,7 +74,7 @@ function Console() {
                         )}
                       >
                         {active === c.id && <motion.span layoutId="ctf-cat" className="absolute inset-0 rounded-[10px] border border-accent/40 bg-accent/[0.07]" transition={{ type: 'spring', stiffness: 400, damping: 36 }} />}
-                        <span className="t-mono relative w-10 text-accent">{c.code}</span>
+                        <span className="t-mono relative w-10 text-accent-soft">{c.code}</span>
                         <span className="relative font-display">{c.label}</span>
                       </button>
                     </li>
@@ -152,18 +152,18 @@ function Pillars() {
   return (
     <section className="section-y relative">
       <div className="container-x">
-        <SplitText lines={['Method over', 'luck. Every day.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent' : undefined)} />
+        <SplitText lines={['Method over', 'luck. Every day.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent-soft' : undefined)} />
         <Reveal className="mt-14 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {track.pillars.map((p, i) => (
             <div key={p.title} className="group relative bg-ink p-8 transition-colors duration-500 hover:bg-graphite md:p-10">
-              <span className="t-label text-mute transition-colors group-hover:text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <span className="t-label text-mute transition-colors group-hover:text-accent-soft">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="t-h3 mt-8">{p.title}</h3>
               <p className="t-body mt-3">{p.body}</p>
             </div>
           ))}
           <div className="flex flex-col justify-between gap-8 bg-ink p-8 md:p-10">
             <span className="t-label text-mute">Prefer puzzles?</span>
-            <Link to="/challenges/cryptic" className="group font-display text-3xl font-semibold leading-none tracking-[-0.04em] text-bone transition-colors hover:text-accent">
+            <Link to="/challenges/cryptic" className="group font-display text-3xl font-semibold leading-none tracking-[-0.04em] text-bone transition-colors hover:text-accent-soft">
               Try the cryptic track
             </Link>
           </div>
@@ -191,8 +191,8 @@ function Flow() {
           {steps.map((s, i) => (
             <div key={s.k} data-step className="relative rounded-[12px] border border-line bg-ink p-6">
               <div className="flex items-center justify-between">
-                <span className="t-label text-accent">{String(i + 1).padStart(2, '0')}</span>
-                {i < steps.length - 1 ? <Minus className="h-4 w-4 text-mute" /> : <Check className="h-4 w-4 text-accent" />}
+                <span className="t-label text-accent-soft">{String(i + 1).padStart(2, '0')}</span>
+                {i < steps.length - 1 ? <Minus className="h-4 w-4 text-mute" /> : <Check className="h-4 w-4 text-accent-soft" />}
               </div>
               <h3 className="t-h2 mt-10">{s.k}</h3>
               <p className="t-body mt-3 !text-[0.92rem]">{s.b}</p>

@@ -12,13 +12,15 @@ export const SITE = {
   /** Community size. Update as the club grows. */
   memberCount: '70+',
   logo: {
-    /** SCH1Z0 wordmark: bone letters, red dot in the 0. For dark backgrounds. */
-    dark: '/brand/sch1z0-wordmark-light.svg',
-    /** Ink letters for light backgrounds. */
-    light: '/brand/sch1z0-wordmark-dark.svg',
-    width: 653,
-    height: 87,
+    /** Horizontal lockup: the S-in-Ø monogram beside the SCH1ZØ wordmark. Bone on ink. */
+    dark: '/brand/sch1z0-lockup-light.svg',
+    /** Ink version for light backgrounds. */
+    light: '/brand/sch1z0-lockup-dark.svg',
+    width: 638,
+    height: 200,
   },
+  /** The ornamental emblem: king, arcs, wordmark and the "Cryptic × CTF Club" line. */
+  emblem: { dark: '/brand/sch1z0-emblem-light.svg', width: 1337, height: 766 },
 } as const
 
 export type SocialKey = 'discord' | 'instagram'

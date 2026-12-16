@@ -28,7 +28,7 @@ export default function Button({ href, children, variant = 'primary', size = 'md
   const cls = cn(
     'inline-flex items-center gap-2.5 whitespace-nowrap rounded-[10px] font-display font-medium transition-[color,background-color,border-color,transform] duration-200 ease-[var(--ease-expo)] active:translate-y-px',
     size === 'lg' ? 'h-[52px] px-6 text-[1.02rem]' : 'h-11 px-5 text-[0.95rem]',
-    variant === 'primary' && 'bg-bone text-accent-ink hover:bg-mist',
+    variant === 'primary' && 'bg-bone text-ink hover:bg-mist',
     variant === 'ghost' && 'border border-line-strong text-bone hover:border-mist hover:bg-bone/[0.04]',
     variant === 'text' && '!h-auto !px-0 rounded-none text-bone underline decoration-line-strong underline-offset-[6px] hover:decoration-accent',
     className,

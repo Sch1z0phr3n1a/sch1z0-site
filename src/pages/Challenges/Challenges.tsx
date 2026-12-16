@@ -19,12 +19,12 @@ function Compare() {
   return (
     <section className="section-y relative">
       <div className="container-x">
-        <SplitText lines={['Different worlds.', 'Same discipline.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent' : undefined)} />
+        <SplitText lines={['Different worlds.', 'Same discipline.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent-soft' : undefined)} />
         <Reveal className="mt-14 overflow-x-auto rounded-[16px] border border-line" selector="[data-row]">
           <div className="grid min-w-[620px] grid-cols-[1fr_1.4fr_1.4fr] border-b border-line bg-charcoal text-sm" data-row>
             <div className="t-label p-5 text-mute md:p-6">Aspect</div>
-            <Link to="/challenges/ctf" className="t-label flex items-center gap-2 border-l border-line p-5 text-accent hover:text-bone md:p-6">CTF <ArrowRight className="h-3 w-3" /></Link>
-            <Link to="/challenges/cryptic" className="t-label flex items-center gap-2 border-l border-line p-5 text-accent hover:text-bone md:p-6">Cryptic <ArrowRight className="h-3 w-3" /></Link>
+            <Link to="/challenges/ctf" className="t-label flex items-center gap-2 border-l border-line p-5 text-accent-soft hover:text-bone md:p-6">CTF <ArrowRight className="h-3 w-3" /></Link>
+            <Link to="/challenges/cryptic" className="t-label flex items-center gap-2 border-l border-line p-5 text-accent-soft hover:text-bone md:p-6">Cryptic <ArrowRight className="h-3 w-3" /></Link>
           </div>
           {rows.map((r) => (
             <div key={r.k} data-row className="grid min-w-[620px] grid-cols-[1fr_1.4fr_1.4fr] border-b border-line bg-ink transition-colors last:border-b-0 hover:bg-graphite">

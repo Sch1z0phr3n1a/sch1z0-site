@@ -9,10 +9,10 @@ import { motionState } from '../../lib/scroll'
 
 type Props = { variant: SceneVariant; tier: 'low' | 'high' }
 
-const ACCENT = new THREE.Color('#ff4328')
+const ACCENT = new THREE.Color('#d0282e')
 const BASE = new THREE.Color('#3b3a37')
-const RIM = new THREE.Color('#f2f0ea')
-const BONE = new THREE.Color('#f2f0ea')
+const RIM = new THREE.Color('#e9e6df')
+const BONE = new THREE.Color('#e9e6df')
 
 /** The three nested frames: half size, bar thickness, tumble speed. */
 const FRAMES = [

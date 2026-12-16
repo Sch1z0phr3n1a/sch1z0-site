@@ -72,7 +72,7 @@ function ProfileModal({ member, onClose }: { member: Member; onClose: () => void
           {member.handle && <div className="t-mono mt-2 text-mute">@{member.handle}</div>}
           {pending && (
             <div className="mt-6 flex gap-3 rounded-[10px] border border-dashed border-line-strong p-4">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-soft" />
               <p className="t-body !text-[0.9rem]">Development placeholder. This slot will show a verified Sch1z0 member once the team publishes their details.</p>
             </div>
           )}
@@ -162,7 +162,7 @@ export default function Members() {
           {!verified && (
             <Reveal className="mb-10">
               <div className="flex flex-col gap-3 rounded-[16px] border border-dashed border-line-strong bg-ink p-5 sm:flex-row sm:items-center md:p-6">
-                <Info className="h-5 w-5 shrink-0 text-accent" />
+                <Info className="h-5 w-5 shrink-0 text-accent-soft" />
                 <p className="t-body !text-[0.95rem]">
                   <span className="text-bone">Directory in progress.</span> Verified member profiles haven’t been published yet. Cards marked “placeholder” are empty slots, not real people.
                 </p>
@@ -181,7 +181,7 @@ export default function Members() {
                       role="tab"
                       aria-selected={filter === c.id}
                       onClick={() => setFilter(c.id)}
-                      className={cn('relative shrink-0 rounded-[10px] px-4 py-2.5 font-display text-[0.9rem] transition-colors', filter === c.id ? 'text-ink' : 'text-mute hover:text-bone')}
+                      className={cn('relative shrink-0 rounded-[10px] px-4 py-2.5 font-display text-[0.9rem] transition-colors', filter === c.id ? 'text-accent-ink' : 'text-mute hover:text-bone')}
                     >
                       {filter === c.id && <motion.span layoutId="member-filter" className="absolute inset-0 rounded-[10px] bg-accent" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
                       <span className="relative">
@@ -223,7 +223,7 @@ export default function Members() {
 
           <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-line pt-10 md:flex-row md:items-center">
             <p className="t-body max-w-xl">Part of Sch1z0 and want your profile here? Get in touch with the team.</p>
-            <a href={MAILTO} className="t-label flex items-center gap-2 text-accent hover:text-bone">
+            <a href={MAILTO} className="t-label flex items-center gap-2 text-accent-soft hover:text-bone">
               {CONTACT.email} <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </Reveal>

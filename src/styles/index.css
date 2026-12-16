@@ -1,9 +1,11 @@
-/* Hallmark · v2.0.0 · redesign: full (home, community, HQ), restyle (other routes) · theme: brand (kept: the Sch1z0 logo red #ff4328 on ink, Space Grotesk display) · genre: atmospheric · shape: Marquee hero over an index · hero: Ledge (/), Ledge (inner pages) · signature: the logo's dotted 0, built live in 3D as nested frames around a red core · built: the project */
+/* Hallmark · v2.0.0 · redesign: full (home, community, HQ), restyle (other routes) · theme: brand (the S-in-Ø identity: signal crimson #c2242a and bone on ink, Cormorant Garamond display) · genre: atmospheric · shape: Marquee hero over an index · hero: Ledge (/), Ledge (inner pages) · signature: the logo's dotted 0, built live in 3D as nested frames around a red core · built: the project */
 /* critique: the old system spoke in tracked mono capitals, grain, glows, shimmer and boxes; the brand red and the scribble were the only things that were its own, so they stay and everything around them goes quiet */
 /* Hallmark · waive 80 · the Hairline line figures and the WebGL cipher frames are the drawings flagged · the user chose Hairline as the illustration system and the frames are the logo itself */
 /* Hallmark · dropped onPointerMove, onPointerLeave, onBlur, onDone, onClick, onMouseEnter, onMouseLeave, onPointerCancel, onPointerDown, onPointerUp · the cursor-following preview, the intro loader, the magnetic buttons and the dot-grid backdrop were decoration the redesign removed */
 @import 'tailwindcss';
-@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-700.css';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 
@@ -15,22 +17,23 @@
   --color-slate: #1e1e20;
   --color-line: rgb(255 255 255 / 0.08);
   --color-line-strong: rgb(255 255 255 / 0.16);
-  --color-bone: #f2f0ea;
+  --color-bone: #e9e6df;
   --color-mist: #b9b7b1;
   --color-mute: #8d8c87;
   --color-dim: #5a5956;
-  /* sampled from the original logo scribble: rgb(255, 67, 40) */
-  --color-accent: #ff4328;
-  --color-accent-soft: #ff6a52;
-  --color-accent-deep: #c22a14;
+  /* signal crimson: the red 1 and the slash of the Ø. Fills, rules and marks. */
+  --color-accent: #c2242a;
+  /* text-safe crimson: 5:1 on ink, for small red type */
+  --color-accent-soft: #e5484a;
+  --color-accent-deep: #8f161b;
   /* semantic: a correct answer */
   --color-ok: #6fcf97;
-  /* ink set on an accent fill */
-  --color-accent-ink: #080808;
+  /* bone set on a crimson fill (5:1) */
+  --color-accent-ink: #e9e6df;
   /* focus ring: bone reads at 3:1 or better on ink and on the accent */
-  --color-focus: #f2f0ea;
+  --color-focus: #e9e6df;
 
-  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 
@@ -57,6 +60,8 @@
   html {
     background: var(--color-ink);
     color: var(--color-bone);
+    /* Cormorant defaults to old-style figures, which turn the 1 and 0 of Sch1z0 into ı and o */
+    font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -91,38 +96,43 @@
 @layer components {
   .t-mega {
     font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
     font-weight: 600;
     font-size: clamp(3.1rem, 10.5vw, 11.5rem);
-    line-height: 0.86;
-    letter-spacing: -0.055em;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
   }
   .t-display {
     font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
     font-weight: 600;
     font-size: clamp(2.3rem, 7.2vw, 7.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.045em;
+    line-height: 0.92;
+    letter-spacing: -0.015em;
   }
   .t-h1 {
     font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
     font-weight: 600;
     font-size: clamp(2.1rem, 4.8vw, 4.6rem);
-    line-height: 0.96;
-    letter-spacing: -0.04em;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
   }
   .t-h2 {
     font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
     font-weight: 600;
     font-size: clamp(1.6rem, 2.8vw, 2.6rem);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
   }
   .t-h3 {
     font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
     font-weight: 500;
     font-size: clamp(1.2rem, 1.6vw, 1.5rem);
     line-height: 1.2;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
   }
   .t-lead {
     font-size: clamp(1.05rem, 1.35vw, 1.3rem);
