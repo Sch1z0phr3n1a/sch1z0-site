@@ -44,7 +44,7 @@ function ProfileModal({ member, onClose }: { member: Member; onClose: () => void
       <motion.div
         layoutId={`member-${member.id}`}
         transition={{ duration: 0.7, ease }}
-        className="relative grid max-h-[92svh] w-full max-w-5xl overflow-hidden rounded-t-[16px] border border-line bg-graphite md:grid-cols-[0.9fr_1.1fr] md:rounded-[16px]"
+        className="relative grid max-h-[92svh] w-full max-w-5xl overflow-hidden rounded-t-[16px] border border-line bg-graphite md:grid-cols-[0.9fr_1.1fr] md:rounded-none"
         data-lenis-prevent
       >
         <div className="relative aspect-[4/3] overflow-hidden bg-charcoal md:aspect-auto md:min-h-[560px]">
@@ -64,14 +64,14 @@ function ProfileModal({ member, onClose }: { member: Member; onClose: () => void
         >
           <div className="flex items-start justify-between gap-4">
             <div className="t-label text-mist">{member.role}</div>
-            <button ref={closeRef} onClick={onClose} aria-label="Close profile" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-line-strong text-bone transition-colors hover:border-mist hover:bg-bone/[0.06]">
+            <button ref={closeRef} onClick={onClose} aria-label="Close profile" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-line-strong text-bone transition-colors hover:border-mist hover:bg-bone/[0.06]">
               <X className="h-4 w-4" />
             </button>
           </div>
           <h2 id="profile-name" className="t-h1 mt-4">{member.name}</h2>
           {member.handle && <div className="t-mono mt-2 text-mute">@{member.handle}</div>}
           {pending && (
-            <div className="mt-6 flex gap-3 rounded-[10px] border border-dashed border-line-strong p-4">
+            <div className="mt-6 flex gap-3 rounded-none border border-dashed border-line-strong p-4">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-soft" />
               <p className="t-body !text-[0.9rem]">Development placeholder. This slot will show a verified Sch1z0 member once the team publishes their details.</p>
             </div>
@@ -79,7 +79,7 @@ function ProfileModal({ member, onClose }: { member: Member; onClose: () => void
           <p className="t-lead mt-6">{member.bio}</p>
           <div className="mt-8 flex flex-wrap gap-2">
             {member.categories.map((c) => (
-              <span key={c} className="t-label rounded-[10px] bg-bone/[0.06] px-3 py-1.5 text-mist">
+              <span key={c} className="t-label rounded-none bg-bone/[0.06] px-3 py-1.5 text-mist">
                 {MEMBER_CATEGORIES.find((x) => x.id === c)?.label}
               </span>
             ))}
@@ -89,7 +89,7 @@ function ProfileModal({ member, onClose }: { member: Member; onClose: () => void
               <div className="t-label mt-10 text-mute">Expertise</div>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {member.expertise.map((e) => (
-                  <li key={e} className="rounded-[10px] border border-line-strong px-4 py-2 text-[0.92rem] text-bone">{e}</li>
+                  <li key={e} className="rounded-none border border-line-strong px-4 py-2 text-[0.92rem] text-bone">{e}</li>
                 ))}
               </ul>
             </>
@@ -107,7 +107,7 @@ function ProfileModal({ member, onClose }: { member: Member; onClose: () => void
           {!!member.socials?.length && (
             <div className="mt-10 flex flex-wrap gap-2 border-t border-line pt-6">
               {member.socials.map((s) => (
-                <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 rounded-[10px] border border-line-strong px-4 py-2 text-mist transition-colors hover:border-accent hover:text-bone">
+                <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 rounded-none border border-line-strong px-4 py-2 text-mist transition-colors hover:border-accent hover:text-bone">
                   {s.label} <ArrowUpRight className="h-3.5 w-3.5 transition-transform" />
                 </a>
               ))}
@@ -161,7 +161,7 @@ export default function Members() {
         <section className="container-x pb-24">
           {!verified && (
             <Reveal className="mb-10">
-              <div className="flex flex-col gap-3 rounded-[16px] border border-dashed border-line-strong bg-ink p-5 sm:flex-row sm:items-center md:p-6">
+              <div className="flex flex-col gap-3 rounded-none border border-dashed border-line-strong bg-ink p-5 sm:flex-row sm:items-center md:p-6">
                 <Info className="h-5 w-5 shrink-0 text-accent-soft" />
                 <p className="t-body !text-[0.95rem]">
                   <span className="text-bone">Directory in progress.</span> Verified member profiles haven’t been published yet. Cards marked “placeholder” are empty slots, not real people.
@@ -171,8 +171,8 @@ export default function Members() {
           )}
 
           {/* controls */}
-          <div className="sticky top-[calc(var(--nav-h)+0.5rem)] z-20 -mx-2 mb-10 rounded-[16px] px-2 py-2">
-            <div className="glass flex flex-col gap-3 rounded-[16px] p-2 lg:flex-row lg:items-center lg:justify-between">
+          <div className="sticky top-[calc(var(--nav-h)+0.5rem)] z-20 -mx-2 mb-10 rounded-none px-2 py-2">
+            <div className="glass flex flex-col gap-3 rounded-none p-2 lg:flex-row lg:items-center lg:justify-between">
               <LayoutGroup id="member-filters">
                 <div role="tablist" aria-label="Filter members by category" className="flex min-w-0 gap-1 overflow-x-auto">
                   {MEMBER_CATEGORIES.map((c) => (
@@ -181,9 +181,9 @@ export default function Members() {
                       role="tab"
                       aria-selected={filter === c.id}
                       onClick={() => setFilter(c.id)}
-                      className={cn('relative shrink-0 rounded-[10px] px-4 py-2.5 font-display text-[0.9rem] transition-colors', filter === c.id ? 'text-accent-ink' : 'text-mute hover:text-bone')}
+                      className={cn('relative shrink-0 rounded-none px-4 py-2.5 font-display text-[0.9rem] transition-colors', filter === c.id ? 'text-accent-ink' : 'text-mute hover:text-bone')}
                     >
-                      {filter === c.id && <motion.span layoutId="member-filter" className="absolute inset-0 rounded-[10px] bg-accent" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+                      {filter === c.id && <motion.span layoutId="member-filter" className="absolute inset-0 rounded-none bg-accent" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
                       <span className="relative">
                         <span className="hidden md:inline">{c.label}</span>
                         <span className="md:hidden">{c.short}</span>
@@ -192,7 +192,7 @@ export default function Members() {
                   ))}
                 </div>
               </LayoutGroup>
-              <label className="flex h-11 items-center gap-2 rounded-[10px] border border-line px-4 lg:w-64">
+              <label className="flex h-11 items-center gap-2 rounded-none border border-line px-4 lg:w-64">
                 <Search className="h-4 w-4 text-mute" />
                 <span className="sr-only">Search members</span>
                 <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, role, skill" className="w-full bg-transparent text-[0.92rem] text-bone placeholder:text-mute focus:outline-none" />
@@ -216,7 +216,7 @@ export default function Members() {
             </AnimatePresence>
           </motion.ul>
           {list.length === 0 && (
-            <div className="rounded-[16px] border border-line p-12 text-center">
+            <div className="rounded-none border border-line p-12 text-center">
               <p className="t-lead">No members match that filter yet.</p>
             </div>
           )}

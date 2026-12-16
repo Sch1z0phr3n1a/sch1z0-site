@@ -94,7 +94,7 @@ A `photo` always wins over the Discord avatar. Without a token or avatar the car
 ```
 src/
   components/
-    three/        CipherScene (R3F), custom shaders, frame geometry, per-route compositions, SVG fallback
+    three/        OrbitScene (R3F), custom shaders, ribbon geometry, per-route compositions, SVG fallback
     animations/   SplitText, Reveal, DecryptedText
     navigation/   Navbar (glass on scroll, active indicator, dropdown), MobileMenu
     layout/       RootLayout (Lenis, page transitions), Footer
@@ -109,11 +109,11 @@ src/
   lib/            GSAP setup, shared scroll/pointer state, hashing, utils
 ```
 
-### The 3D cipher
+### The 3D orbits
 
-One persistent WebGL scene (`components/three/`) builds the logo's dotted 0 in 3D: three nested square frames around a glowing crimson core. When the frames lock together, the view head-on is the logo icon. When they come apart they tumble on their own axes. The core lights the faces turned towards it, and short red pulses run along the edges. Every route defines a composition in `sceneConfig.ts` (how locked the frames are, how fast they tumble, position and scale); the scene eases between them on navigation. On the home page the frames start locked and come apart as you scroll.
+One persistent WebGL scene (`components/three/`) builds the logo in 3D: three red ribbon rings, each tapering along its length, orbiting a shared centre. When the rings lock into the logo pose, the view head-on is the mark. When they come apart they tumble on their own axes, and every ring keeps turning in its own plane with a highlight that travels along it. Every route defines a composition in `sceneConfig.ts` (how locked the rings are, how fast they tumble, position and scale); the scene eases between them on navigation. On the home page the rings start in the logo pose and come apart as you scroll.
 
-Performance: three small meshes sharing one shader, lazy-loaded scene chunk, adaptive DPR, a lighter tier on phones/low-memory devices, and a static SVG fallback when WebGL is unavailable or the visitor prefers reduced motion.
+Performance: three ribbon meshes sharing one shader, lazy-loaded scene chunk, adaptive DPR, a lighter tier on phones/low-memory devices, and a static SVG fallback when WebGL is unavailable or the visitor prefers reduced motion.
 
 ### Accessibility
 
@@ -123,10 +123,12 @@ Skip link, semantic landmarks, focus management on route change, keyboard-operab
 
 `public/brand/` (`-light` files are for dark backgrounds, `-dark` for light):
 
-- `sch1z0-monogram-*.svg`: the monogram, an S inside a slashed zero. The crimson slash stops where it meets the S.
-- `sch1z0-wordmark-*.svg`: SCH1ZØ in Cormorant Garamond 600, with a redrawn crimson 1 and a cut slashed zero.
-- `sch1z0-lockup-*.svg`: the monogram beside the wordmark (used in the nav).
-- `sch1z0-emblem-*.svg`: the full emblem, with the king, arcs, sparkle and the "Cryptic × CTF Club" line (used in the footer and the social image).
+- `sch1z0-mark.svg`: the mark, three red ribbon orbits woven over and under each other.
+- `sch1z0-wordmark-*.svg`: sch1z0 set wide, with the 1 and 0 in red.
+- `sch1z0-lockup-*.svg`: the mark beside the wordmark (used in the nav).
+- `sch1z0-emblem-*.svg`: the mark stacked above the wordmark.
 - Favicons (SVG, 32, 64, 180, 192, 512), a 512px Discord server icon and a 1200×630 social preview.
 
-Every mark is drawn as vector paths, so it renders the same without the font installed. Palette: bone `#E9E6DF`, signal crimson `#C2242A` (fills and marks; `#E5484A` for small red text), ink `#0B0B0C`.
+Every mark is drawn as vector paths, so it renders the same without the font installed. Palette: orbit red `#EA2A1F` (fills; ink text on it passes AA), `#FF4A3D` for red text on ink, deep red `#8C110C`, bone `#ECECEA`, ink `#080808`.
+
+Type: Archivo (variable width axis: wide for headlines, condensed capitals for labels) and IBM Plex Mono for data, codes and numbers. Corners are square throughout, and the layout sits on a visible 12-column grid.

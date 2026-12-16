@@ -1,4 +1,3 @@
-import { Plug } from '@lucasmarkes/hairline/react'
 import Button from '../../components/ui/Button'
 
 export default function NotFound() {
@@ -20,7 +19,6 @@ export default function NotFound() {
             <Button href="/hq" size="lg" variant="ghost">Open HQ</Button>
           </div>
         </div>
-        <Plug className="w-full lg:col-span-5" label="A plug on the floor that never quite reaches its socket" />
       </section>
     </>
   )

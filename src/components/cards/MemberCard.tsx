@@ -12,7 +12,7 @@ export default function MemberCard({ member, onOpen, index }: { member: Member; 
         onClick={() => onOpen(member)}
        
         aria-label={pending ? `${member.role}: profile pending` : `Open profile: ${member.name}, ${member.role}`}
-        className="group relative block aspect-[3/4] w-full overflow-hidden rounded-[16px] border border-line bg-graphite text-left transition-colors duration-200 hover:border-line-strong"
+        className="group relative block aspect-[3/4] w-full overflow-hidden rounded-none border border-line bg-graphite text-left transition-colors duration-200 hover:border-line-strong"
       >
         {pending ? (
           <div className="absolute inset-0 flex items-center justify-center">
@@ -32,7 +32,7 @@ export default function MemberCard({ member, onOpen, index }: { member: Member; 
         </div>
         <div className="absolute left-5 top-5 flex items-center gap-2">
           <span className="t-mono text-mute">{String(index + 1).padStart(2, '0')}</span>
-          {pending && <span className="t-label rounded-[6px] border border-dashed border-line-strong px-2 py-0.5 text-mute">Placeholder</span>}
+          {pending && <span className="t-label rounded-none border border-dashed border-line-strong px-2 py-0.5 text-mute">Placeholder</span>}
         </div>
       </motion.button>
   )

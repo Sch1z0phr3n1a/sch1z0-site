@@ -5,7 +5,6 @@ import PageHero from '../../components/ui/PageHero'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
 import Button from '../../components/ui/Button'
-import { Hub } from '@lucasmarkes/hairline/react'
 import ContactLine from '../../components/sections/ContactLine'
 import { DiscordIcon } from '../../components/ui/Icons'
 
@@ -31,7 +30,7 @@ function CopyInvite() {
     }
   }
   return (
-    <button onClick={copy} className="inline-flex h-[52px] items-center gap-3 rounded-[10px] border border-line-strong px-5 font-mono text-[0.85rem] text-mist transition-colors duration-200 hover:border-mist hover:text-bone active:translate-y-px" aria-label="Copy Discord invite link">
+    <button onClick={copy} className="inline-flex h-[52px] items-center gap-3 rounded-none border border-line-strong px-5 font-mono text-[0.85rem] text-mist transition-colors duration-200 hover:border-mist hover:text-bone active:translate-y-px" aria-label="Copy Discord invite link">
       {copied ? <Check className="h-4 w-4 text-accent-soft" strokeWidth={1.75} /> : <Copy className="h-4 w-4" strokeWidth={1.75} />}
       {copied ? 'Copied' : SOCIALS.discord.handle}
       <span className="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
@@ -55,7 +54,6 @@ function DiscordFeature() {
             </div>
           </Reveal>
         </div>
-        <Hub className="w-full lg:col-span-5" label="A hub with eight tiles on dashed links; the tile under the pointer rises and its link turns solid" />
       </div>
     </section>
   )

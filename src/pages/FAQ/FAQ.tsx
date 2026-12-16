@@ -43,7 +43,7 @@ export default function FAQ() {
                     {f.links && (
                       <div className="mt-5 flex flex-wrap gap-3">
                         {f.links.map((l) => (
-                          <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-[10px] border border-line-strong px-4 py-2 text-[0.92rem] text-bone transition-colors hover:border-accent">
+                          <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-none border border-line-strong px-4 py-2 text-[0.92rem] text-bone transition-colors hover:border-accent">
                             {l.label} <ArrowUpRight className="h-3.5 w-3.5 transition-transform" />
                           </a>
                         ))}

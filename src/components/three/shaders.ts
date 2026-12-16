@@ -1,76 +1,48 @@
-/* Custom GLSL for the Sch1z0 cipher frames. No scene lights: lighting is computed here. */
-
-export const frameVertex = /* glsl */ `
+/** Ribbon shading: lacquered red, darker where the ring turns away, a soft rim and a highlight that travels along each orbit. */
+export const ribbonVertex = /* glsl */ `
   attribute float aT;
-  attribute float aBar;
   varying vec3 vNormal;
-  varying vec3 vWorld;
+  varying vec3 vView;
   varying float vT;
-  varying float vBar;
+  varying float vDepth;
+  uniform float uCenterZ;
   void main() {
-    vec4 world = modelMatrix * vec4(position, 1.0);
-    vWorld = world.xyz;
-    vNormal = normalize(mat3(modelMatrix) * normal);
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vNormal = normalize(normalMatrix * normal);
+    vView = -mv.xyz;
     vT = aT;
-    vBar = aBar;
-    gl_Position = projectionMatrix * viewMatrix * world;
-  }
-`
-
-export const frameFragment = /* glsl */ `
-  uniform float uTime;
-  uniform float uFlow;
-  uniform float uOpacity;
-  uniform float uHeat;
-  uniform vec3 uCore;
-  uniform vec3 uBase;
-  uniform vec3 uRim;
-  uniform vec3 uAccent;
-  varying vec3 vNormal;
-  varying vec3 vWorld;
-  varying float vT;
-  varying float vBar;
-  void main() {
-    vec3 n = normalize(vNormal);
-    vec3 v = normalize(cameraPosition - vWorld);
-    vec3 keyDir = normalize(vec3(-0.45, 0.75, 0.55));
-    float diff = max(dot(n, keyDir), 0.0);
-    float fres = pow(1.0 - max(dot(n, v), 0.0), 2.5);
-
-    // the red core lights the faces that look at it
-    vec3 toCore = uCore - vWorld;
-    float d = length(toCore);
-    float coreLight = max(dot(n, toCore / d), 0.0) * (1.4 / (1.0 + d * d * 0.9)) * uHeat;
-
-    // a short red pulse travelling along some of the bars
-    float p = fract(vT * 0.5 - uTime * 0.11 * uFlow + vBar * 7.13);
-    float pulse = smoothstep(0.0, 0.015, p) * smoothstep(0.07, 0.015, p) * step(0.55, vBar);
-
-    vec3 col = uBase * (0.28 + 0.72 * diff) + uRim * fres * 0.55;
-    col += uAccent * (coreLight + pulse * 1.3);
-    gl_FragColor = vec4(col, uOpacity);
-    #include <colorspace_fragment>
-  }
-`
-
-export const haloVertex = /* glsl */ `
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    vec4 mv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-    mv.xy += position.xy;
+    vDepth = mv.z - uCenterZ;
     gl_Position = projectionMatrix * mv;
   }
 `
 
-export const haloFragment = /* glsl */ `
-  uniform vec3 uColor;
+export const ribbonFragment = /* glsl */ `
+  uniform vec3 uBase;
+  uniform vec3 uDeep;
+  uniform vec3 uHi;
+  uniform vec3 uInk;
+  uniform float uTime;
+  uniform float uFlow;
   uniform float uOpacity;
-  varying vec2 vUv;
+  uniform float uPhase;
+  varying vec3 vNormal;
+  varying vec3 vView;
+  varying float vT;
+  varying float vDepth;
   void main() {
-    float d = length(vUv - 0.5) * 2.0;
-    float a = pow(max(1.0 - d, 0.0), 3.0);
-    gl_FragColor = vec4(uColor, a * uOpacity);
+    vec3 n = normalize(vNormal);
+    if (!gl_FrontFacing) n = -n;
+    vec3 v = normalize(vView);
+    vec3 l = normalize(vec3(-0.45, 0.7, 0.55));
+    float diff = max(dot(n, l), 0.0) * 0.55 + 0.45;
+    float spec = pow(max(dot(n, normalize(l + v)), 0.0), 36.0);
+    float fres = pow(1.0 - abs(dot(n, v)), 2.0);
+    float front = smoothstep(-1.5, 1.1, vDepth);
+    vec3 col = mix(uDeep, uBase, front * diff);
+    col += uHi * spec * 0.55 + uBase * fres * 0.35;
+    float g = fract(vT - uTime * uFlow * 0.06 + uPhase);
+    col += uHi * smoothstep(0.035, 0.0, abs(g - 0.5)) * 0.35 * front;
+    gl_FragColor = vec4(mix(uInk, col, uOpacity), 1.0);
     #include <colorspace_fragment>
   }
 `

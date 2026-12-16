@@ -31,7 +31,7 @@ function Identity() {
           <Reveal className="mt-14 flex flex-wrap gap-2" selector="li">
             <ul className="contents">
               {SPECIALISMS.map((s) => (
-                <li key={s} className="rounded-[10px] border border-line-strong px-4 py-2 font-display text-[0.95rem] text-mist transition-colors duration-300 hover:border-accent hover:text-bone">
+                <li key={s} className="rounded-none border border-line-strong px-4 py-2 font-display text-[0.95rem] text-mist transition-colors duration-300 hover:border-accent hover:text-bone">
                   {s}
                 </li>
               ))}
@@ -96,7 +96,7 @@ function Philosophy() {
       </div>
       <div ref={track} className="flex flex-col gap-5 px-[var(--gutter)] lg:w-max lg:flex-row lg:gap-6">
         {PRINCIPLES.map((p) => (
-          <article key={p.id} className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[16px] border border-line bg-charcoal p-8 transition-colors duration-500 md:p-10 lg:h-[60vh] lg:w-[min(560px,40vw)]">
+          <article key={p.id} className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-none border border-line bg-charcoal p-8 transition-colors duration-500 md:p-10 lg:h-[60vh] lg:w-[min(560px,40vw)]">
             <div className="flex items-start justify-between">
               <span className="font-display text-[5.5rem] font-semibold leading-none tracking-[-0.06em] text-accent-soft">
                 {p.id}

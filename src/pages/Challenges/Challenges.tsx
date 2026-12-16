@@ -20,7 +20,7 @@ function Compare() {
     <section className="section-y relative">
       <div className="container-x">
         <SplitText lines={['Different worlds.', 'Same discipline.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent-soft' : undefined)} />
-        <Reveal className="mt-14 overflow-x-auto rounded-[16px] border border-line" selector="[data-row]">
+        <Reveal className="mt-14 overflow-x-auto rounded-none border border-line" selector="[data-row]">
           <div className="grid min-w-[620px] grid-cols-[1fr_1.4fr_1.4fr] border-b border-line bg-charcoal text-sm" data-row>
             <div className="t-label p-5 text-mute md:p-6">Aspect</div>
             <Link to="/challenges/ctf" className="t-label flex items-center gap-2 border-l border-line p-5 text-accent-soft hover:text-bone md:p-6">CTF <ArrowRight className="h-3 w-3" /></Link>
@@ -51,7 +51,7 @@ function Difficulty() {
         </div>
         <Reveal className="space-y-3 lg:col-span-7" selector="[data-tier]">
           {DIFFICULTY_TIERS.map((t) => (
-            <div key={t.id} data-tier className="group flex items-center gap-6 rounded-[16px] border border-line bg-ink p-5 transition-[color,background-color,border-color,transform,opacity] duration-500 hover:border-accent/40 hover:bg-graphite md:p-6">
+            <div key={t.id} data-tier className="group flex items-center gap-6 rounded-none border border-line bg-ink p-5 transition-[color,background-color,border-color,transform,opacity] duration-500 hover:border-accent/40 hover:bg-graphite md:p-6">
               <div className="flex gap-1" aria-label={`Difficulty ${t.id} of 5`}>
                 {Array.from({ length: 5 }, (_, i) => (
                   <span key={i} className={`h-6 w-1.5 rounded-full transition-colors duration-500 ${i < t.id ? 'bg-accent' : 'bg-line-strong'}`} />

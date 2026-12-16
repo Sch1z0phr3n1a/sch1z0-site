@@ -2,11 +2,12 @@ import { SITE } from '../../data/site'
 
 /**
  * The Sch1z0 identity on dark backgrounds.
- * `lockup` (default): the S-in-Ø monogram beside the SCH1ZØ wordmark.
- * `emblem`: the full ornamental lockup with the king, arcs and the club line.
+ * `lockup` (default): the three-orbit mark beside the wordmark.
+ * `emblem`: orbits stacked above the wordmark.
+ * `wordmark`: the letters alone.
  */
-export default function Logo({ className, priority, variant = 'lockup' }: { className?: string; priority?: boolean; variant?: 'lockup' | 'emblem' }) {
-  const src = variant === 'emblem' ? SITE.emblem : { dark: SITE.logo.dark, width: SITE.logo.width, height: SITE.logo.height }
+export default function Logo({ className, priority, variant = 'lockup' }: { className?: string; priority?: boolean; variant?: 'lockup' | 'emblem' | 'wordmark' }) {
+  const src = variant === 'emblem' ? SITE.emblem : variant === 'wordmark' ? SITE.wordmark : { dark: SITE.logo.dark, width: SITE.logo.width, height: SITE.logo.height }
   return (
     <img
       src={src.dark}

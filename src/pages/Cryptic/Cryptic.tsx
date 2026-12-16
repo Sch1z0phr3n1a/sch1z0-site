@@ -11,7 +11,6 @@ import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
 import DecryptedText from '../../components/animations/DecryptedText'
 import NextPage from '../../components/sections/NextPage'
-import { Query } from '@lucasmarkes/hairline/react'
 import { DiscordIcon } from '../../components/ui/Icons'
 
 const track = TRACKS.cryptic
@@ -26,7 +25,7 @@ const shiftText = (s: string, k: number) =>
 function ShiftDecoder({ text }: { text: string }) {
   const [k, setK] = useState(0)
   return (
-    <div className="mt-6 rounded-[16px] border border-line bg-ink p-5">
+    <div className="mt-6 rounded-none border border-line bg-ink p-5">
       <div className="flex items-center justify-between">
         <label htmlFor="shift" className="t-label text-mute">Decoder shift</label>
         <span className="t-label tabular-nums text-accent-soft">+{k}</span>
@@ -44,7 +43,7 @@ function ShiftDecoder({ text }: { text: string }) {
       <div className="mt-4 overflow-x-auto font-mono text-lg tracking-[0.25em] text-bone" aria-live="polite">{shiftText(text, k)}</div>
       <div className="mt-4 grid grid-cols-[repeat(13,minmax(0,1fr))] gap-1 font-mono text-[0.65rem] text-mute md:grid-cols-[repeat(26,minmax(0,1fr))]" aria-hidden>
         {Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').map((c, i) => (
-          <span key={c} className="flex flex-col items-center rounded bg-bone/[0.03] py-1">
+          <span key={c} className="flex flex-col items-center rounded-none bg-bone/[0.03] py-1">
             <span>{c}</span>
             <span className="text-accent-soft">{String.fromCharCode(((i + k) % 26) + 65)}</span>
           </span>
@@ -95,7 +94,7 @@ function PuzzleDemo() {
   }
 
   return (
-    <div className="overflow-hidden rounded-[16px] border border-line bg-graphite">
+    <div className="overflow-hidden rounded-none border border-line bg-graphite">
       {/* progress rail */}
       <div className="flex items-stretch border-b border-line">
         {PUZZLE.map((p, i) => {
@@ -119,10 +118,10 @@ function PuzzleDemo() {
             <motion.div key={current.id} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.5, ease }}>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="t-label text-accent-soft">Level {stage + 1} / {PUZZLE.length}</span>
-                <span className="t-label rounded-[10px] border border-line-strong px-2.5 py-1 text-mute">{current.kind}</span>
+                <span className="t-label rounded-none border border-line-strong px-2.5 py-1 text-mute">{current.kind}</span>
               </div>
               <p className="t-lead mt-6 max-w-2xl text-bone">{current.prompt}</p>
-              <div className="mt-8 rounded-[16px] border border-dashed border-accent/40 bg-accent/[0.04] px-5 py-6 text-center md:py-8">
+              <div className="mt-8 rounded-none border border-dashed border-accent/40 bg-accent/[0.04] px-5 py-6 text-center md:py-8">
                 <div className="t-label mb-3 text-mute">Clue</div>
                 <div className="break-all font-mono text-[clamp(1.2rem,3vw,2rem)] tracking-[0.2em] text-bone">
                   <DecryptedText text={current.clue} key={current.id} />
@@ -143,12 +142,12 @@ function PuzzleDemo() {
                   animate={status === 'wrong' ? { x: [0, -10, 10, -6, 6, 0] } : { x: 0 }}
                   transition={{ duration: 0.45 }}
                   className={cn(
-                    'h-[52px] flex-1 rounded-[10px] border bg-ink px-5 font-mono text-bone placeholder:text-mute',
+                    'h-[52px] flex-1 rounded-none border bg-ink px-5 font-mono text-bone placeholder:text-mute',
                     status === 'wrong' ? 'border-accent' : status === 'right' ? 'border-ok' : 'border-mute focus:border-bone',
                   )}
                   aria-describedby="pz-status"
                 />
-                <button type="submit" disabled={status === 'checking'} className="h-[52px] rounded-[10px] bg-bone px-6 font-display font-medium text-ink transition-colors hover:bg-mist active:translate-y-px disabled:opacity-60">
+                <button type="submit" disabled={status === 'checking'} className="h-[52px] rounded-none bg-bone px-6 font-display font-medium text-ink transition-colors hover:bg-mist active:translate-y-px disabled:opacity-60">
                   Submit
                 </button>
               </form>
@@ -179,13 +178,13 @@ function PuzzleDemo() {
               </h3>
               <p className="t-label mt-6 text-mist">All layers decoded in {attempts} attempt{attempts === 1 ? '' : 's'}</p>
               <p className="t-lead mt-6 max-w-lg">
-                Think different. Break patterns. Sch1z0. You read the layers others skim past, and that’s exactly what the daily hunt is made of.
+                You read the layers others skim past, and that’s exactly what the daily hunt is made of.
               </p>
               <div className="mt-10 flex flex-wrap justify-center gap-3">
                 <Button href={track.cta.href} size="lg" icon={<DiscordIcon size={18} />}>
                   {track.cta.label}
                 </Button>
-                <button onClick={reset} className="flex h-[52px] items-center gap-2 rounded-[10px] border border-line-strong px-5 font-display text-mist transition-colors hover:border-mist hover:text-bone">
+                <button onClick={reset} className="flex h-[52px] items-center gap-2 rounded-none border border-line-strong px-5 font-display text-mist transition-colors hover:border-mist hover:text-bone">
                   <RotateCcw className="h-4 w-4" /> Replay
                 </button>
               </div>
@@ -209,7 +208,6 @@ function Anatomy() {
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SplitText lines={['Every layer', 'tells you', 'something.']} className="t-h1" />
-          <Query className="mx-auto mt-10 w-full max-w-[380px]" label="A question mark built as a bent bar over a loose ball; the hook turns toward the pointer" />
         </div>
         <Reveal className="space-y-3 lg:col-span-7 lg:pt-24" selector="[data-layer]">
           {layers.map((l, i) => (
@@ -221,7 +219,7 @@ function Anatomy() {
               onClick={() => setActive(i)}
               aria-pressed={active === i}
               className={cn(
-                'block w-full rounded-[16px] border p-6 text-left transition-[color,background-color,border-color,transform,opacity] duration-500 md:p-8',
+                'block w-full rounded-none border p-6 text-left transition-[color,background-color,border-color,transform,opacity] duration-500 md:p-8',
                 active === i ? 'border-accent/50 bg-graphite' : 'border-line bg-ink hover:border-line-strong',
               )}
               style={{ transform: `translateX(${i * 1.5}rem)`, maxWidth: `calc(100% - ${i * 1.5}rem)` }}

@@ -18,7 +18,7 @@ type Props = {
 }
 
 /**
- * CTA button. A hover is a colour step, a press sinks a pixel, focus draws the bone ring.
+ * CTA button: a square block in condensed capitals. Primary is orbit red with ink text.
  * External links open in a new tab and carry the up-right arrow; internal links carry none.
  */
 export default function Button({ href, children, variant = 'primary', size = 'md', icon, className, onClick }: Props) {
@@ -26,11 +26,11 @@ export default function Button({ href, children, variant = 'primary', size = 'md
   const external = isExternal(href)
   const anchor = href.startsWith('#')
   const cls = cn(
-    'inline-flex items-center gap-2.5 whitespace-nowrap rounded-[10px] font-display font-medium transition-[color,background-color,border-color,transform] duration-200 ease-[var(--ease-expo)] active:translate-y-px',
-    size === 'lg' ? 'h-[52px] px-6 text-[1.02rem]' : 'h-11 px-5 text-[0.95rem]',
-    variant === 'primary' && 'bg-bone text-ink hover:bg-mist',
-    variant === 'ghost' && 'border border-line-strong text-bone hover:border-mist hover:bg-bone/[0.04]',
-    variant === 'text' && '!h-auto !px-0 rounded-none text-bone underline decoration-line-strong underline-offset-[6px] hover:decoration-accent',
+    'inline-flex items-center gap-2.5 whitespace-nowrap rounded-none font-sans font-semibold uppercase tracking-[0.06em] [font-stretch:85%] transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px',
+    size === 'lg' ? 'h-14 px-7 text-[0.95rem]' : 'h-11 px-5 text-[0.85rem]',
+    variant === 'primary' && 'bg-accent text-accent-ink hover:bg-accent-soft',
+    variant === 'ghost' && 'border border-line-strong text-bone hover:border-bone',
+    variant === 'text' && '!h-auto !px-0 text-bone underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent-soft',
     className,
   )
   const inner = (

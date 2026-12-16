@@ -13,13 +13,13 @@ export default function Footer() {
     <footer className="relative z-10 overflow-hidden border-t border-line bg-ink">
       <div className="container-x grid gap-14 pb-10 pt-20 md:grid-cols-12 md:pt-28">
         <div className="md:col-span-5">
-          <Logo variant="emblem" className="-ml-[9%] h-auto w-[300px] md:w-[340px]" />
-          <p className="t-body mt-6 max-w-sm">{SITE.description}</p>
+          <img src="/brand/sch1z0-mark.svg" alt="" width={120} height={120} className="h-[120px] w-[120px]" loading="lazy" />
+          <p className="t-body mt-8 max-w-sm">{SITE.description}</p>
           <div className="mt-8 flex gap-3">
-            <a href={SOCIALS.discord.href} target="_blank" rel="noopener noreferrer" aria-label="Sch1z0 on Discord (opens in a new tab)" className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-line-strong text-bone transition-colors duration-200 hover:border-mist hover:bg-bone/[0.04]">
+            <a href={SOCIALS.discord.href} target="_blank" rel="noopener noreferrer" aria-label="Sch1z0 on Discord (opens in a new tab)" className="flex h-12 w-12 items-center justify-center rounded-none border border-line-strong text-bone transition-colors duration-200 hover:border-bone">
               <DiscordIcon size={18} />
             </a>
-            <a href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer" aria-label="Sch1z0 on Instagram (opens in a new tab)" className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-line-strong text-bone transition-colors duration-200 hover:border-mist hover:bg-bone/[0.04]">
+            <a href={SOCIALS.instagram.href} target="_blank" rel="noopener noreferrer" aria-label="Sch1z0 on Instagram (opens in a new tab)" className="flex h-12 w-12 items-center justify-center rounded-none border border-line-strong text-bone transition-colors duration-200 hover:border-bone">
               <InstagramIcon size={18} />
             </a>
           </div>
@@ -44,6 +44,10 @@ export default function Footer() {
           <div className="t-label mt-8 text-mute">{CONTACT.label}</div>
           <a href={MAILTO} className="mt-3 block break-all text-mist transition-colors hover:text-bone">{CONTACT.email}</a>
         </div>
+      </div>
+
+      <div className="container-x pb-8">
+        <Logo variant="wordmark" className="h-auto w-full" />
       </div>
 
       <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-line py-6 md:flex-row md:items-center">

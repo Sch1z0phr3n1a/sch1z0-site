@@ -1,9 +1,9 @@
 import type { ElementType } from 'react'
-import RBSplitText from '../reactbits/SplitText'
+import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '../../lib/utils'
 
 type Props = {
-  /** Each entry renders as its own masked line. */
+  /** Each entry renders as its own line. */
   lines: string[]
   as?: ElementType
   className?: string
@@ -11,37 +11,27 @@ type Props = {
   /** 'mount' plays immediately (heroes), 'scroll' plays when it enters the viewport. */
   trigger?: 'mount' | 'scroll'
   delay?: number
-  /** seconds between characters */
+  /** kept for call sites */
   stagger?: number
 }
 
-/**
- * Masked character reveal powered by React Bits <SplitText> (GSAP SplitText under the hood).
- * Keeps the site's multi-line API: each line gets its own colour/alignment and a cascading start.
- */
-export default function SplitText({ lines, as: Tag = 'h2', className, lineClassName, trigger = 'scroll', delay = 0, stagger = 0.022 }: Props) {
+/** A multi-line heading. The whole block fades in once; letters do not move on their own. */
+export default function SplitText({ lines, as: Tag = 'h2', className, lineClassName, trigger = 'scroll', delay = 0 }: Props) {
+  const reduced = useReducedMotion()
+  const motionProps = reduced
+    ? {}
+    : trigger === 'mount'
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] as const } }
+      : { initial: { opacity: 0 }, whileInView: { opacity: 1 }, viewport: { once: true, amount: 0.4 }, transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] as const } }
   return (
-    <Tag className={className} aria-label={lines.join(' ')}>
-      {lines.map((line, i) => (
-        <span key={i} className={cn('block', lineClassName?.(i))} aria-hidden>
-          <RBSplitText
-            text={line}
-            tag="span"
-            textAlign="inherit"
-            className="!block"
-            splitType="chars"
-            mask
-            delay={stagger * 1000}
-            duration={1.15}
-            ease="expo.out"
-            from={{ yPercent: 115, rotate: 6, opacity: 0 }}
-            to={{ yPercent: 0, rotate: 0, opacity: 1, delay: delay + i * 0.12 }}
-            trigger={trigger === 'mount' ? 'load' : 'view'}
-            threshold={0.12}
-            rootMargin="0px"
-          />
-        </span>
-      ))}
+    <Tag className={className}>
+      <motion.span className="block" {...motionProps}>
+        {lines.map((line, i) => (
+          <span key={i} className={cn('block', lineClassName?.(i))}>
+            {line}
+          </span>
+        ))}
+      </motion.span>
     </Tag>
   )
 }
