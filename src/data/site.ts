@@ -4,7 +4,7 @@
  */
 export const SITE = {
   name: 'Sch1z0',
-  tagline: 'Think different. Break patterns.',
+  tagline: 'Capture flags. Crack hunts. Every day.',
   description:
     'An independent, student-led cybersecurity collective exploring the world of CTFs, cryptic hunts, and unconventional problem-solving.',
   /** Set this to the production domain once it is final (used for canonical/OG URLs). */
@@ -12,15 +12,17 @@ export const SITE = {
   /** Community size. Update as the club grows. */
   memberCount: '70+',
   logo: {
-    /** Horizontal lockup: the S-in-Ø monogram beside the SCH1ZØ wordmark. Bone on ink. */
+    /** Horizontal lockup: the three-orbit mark beside the wide sch1z0 wordmark. Bone and red on ink. */
     dark: '/brand/sch1z0-lockup-light.svg',
     /** Ink version for light backgrounds. */
     light: '/brand/sch1z0-lockup-dark.svg',
-    width: 638,
-    height: 200,
+    width: 738,
+    height: 236,
   },
-  /** The ornamental emblem: king, arcs, wordmark and the "Cryptic × CTF Club" line. */
-  emblem: { dark: '/brand/sch1z0-emblem-light.svg', width: 1337, height: 766 },
+  /** Stacked emblem: the orbits above the wordmark. */
+  emblem: { dark: '/brand/sch1z0-emblem-light.svg', width: 295, height: 274 },
+  /** The wordmark alone, used full-width in the footer. */
+  wordmark: { dark: '/brand/sch1z0-wordmark-light.svg', width: 1093, height: 137 },
 } as const
 
 export type SocialKey = 'discord' | 'instagram'

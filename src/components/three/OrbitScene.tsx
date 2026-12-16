@@ -2,69 +2,55 @@ import { useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei'
 import * as THREE from 'three'
-import { buildDust, buildFrame, frameAxes } from './cipherGeometry'
-import { dustVertex, frameFragment, frameVertex, haloFragment, haloVertex, pointFragment } from './shaders'
+import { RINGS, buildDust, buildRibbon, ringPose, tumbleAxes } from './orbitGeometry'
+import { dustVertex, pointFragment, ribbonFragment, ribbonVertex } from './shaders'
 import { SCENE_CONFIGS, type SceneVariant } from './sceneConfig'
 import { motionState } from '../../lib/scroll'
 
 type Props = { variant: SceneVariant; tier: 'low' | 'high' }
 
-const ACCENT = new THREE.Color('#d0282e')
-const BASE = new THREE.Color('#3b3a37')
-const RIM = new THREE.Color('#e9e6df')
-const BONE = new THREE.Color('#e9e6df')
-
-/** The three nested frames: half size, bar thickness, tumble speed. */
-const FRAMES = [
-  { half: 1.25, thick: 0.115, speed: 0.32 },
-  { half: 0.86, thick: 0.095, speed: -0.46 },
-  { half: 0.5, thick: 0.08, speed: 0.6 },
-]
+const RED = new THREE.Color('#ea2a1f')
+const DEEP = new THREE.Color('#5e0906')
+const HI = new THREE.Color('#ffd9cf')
+const INK = new THREE.Color('#080808')
+const BONE = new THREE.Color('#ececea')
 
 const damp = THREE.MathUtils.damp
 const TAU = Math.PI * 2
-const QUARTER = Math.PI / 2
 const nearest = (a: number, step: number) => Math.round(a / step) * step
 
-function Cipher({ variant, tier }: Props) {
+function Orbits({ variant, tier }: Props) {
   const group = useRef<THREE.Group>(null!)
-  const frames = useRef<THREE.Mesh[]>([])
-  const { viewport, gl } = useThree()
+  const rings = useRef<THREE.Group[]>([])
+  const ribbons = useRef<THREE.Mesh[]>([])
+  const { viewport, gl, camera } = useThree()
 
-  const geos = useMemo(() => FRAMES.map((f, i) => buildFrame(f.half, f.thick, 11 + i * 7)), [])
-  const axes = useMemo(() => frameAxes(FRAMES.length), [])
+  const geos = useMemo(() => RINGS.map((r) => buildRibbon(r.phase, tier === 'high' ? 360 : 200)), [tier])
+  const poses = useMemo(() => RINGS.map((_, i) => ringPose(i)), [])
+  const axes = useMemo(() => tumbleAxes(RINGS.length), [])
   const dustGeo = useMemo(() => buildDust(tier === 'high' ? 900 : 320), [tier])
 
-  const frameMat = useMemo(
+  const mats = useMemo(
     () =>
-      new THREE.ShaderMaterial({
-        vertexShader: frameVertex,
-        fragmentShader: frameFragment,
-        transparent: true,
-        uniforms: {
-          uTime: { value: 0 },
-          uFlow: { value: 1 },
-          uOpacity: { value: 0 },
-          uHeat: { value: 1 },
-          uCore: { value: new THREE.Vector3() },
-          uBase: { value: BASE },
-          uRim: { value: RIM },
-          uAccent: { value: ACCENT },
-        },
-      }),
-    [],
-  )
-  const coreMat = useMemo(() => new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0, toneMapped: false }), [])
-  const haloMat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        vertexShader: haloVertex,
-        fragmentShader: haloFragment,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: { uColor: { value: ACCENT }, uOpacity: { value: 0 } },
-      }),
+      RINGS.map(
+        (_, i) =>
+          new THREE.ShaderMaterial({
+            vertexShader: ribbonVertex,
+            fragmentShader: ribbonFragment,
+            side: THREE.DoubleSide,
+            uniforms: {
+              uBase: { value: RED },
+              uDeep: { value: DEEP },
+              uHi: { value: HI },
+              uInk: { value: INK },
+              uTime: { value: 0 },
+              uFlow: { value: 1 },
+              uOpacity: { value: 0 },
+              uPhase: { value: i * 0.33 },
+              uCenterZ: { value: -8.5 },
+            },
+          }),
+      ),
     [],
   )
   const dustMat = useMemo(
@@ -90,13 +76,11 @@ function Cipher({ variant, tier }: Props) {
   useEffect(
     () => () => {
       geos.forEach((g) => g.dispose())
+      mats.forEach((m) => m.dispose())
       dustGeo.dispose()
-      frameMat.dispose()
-      coreMat.dispose()
-      haloMat.dispose()
       dustMat.dispose()
     },
-    [geos, dustGeo, frameMat, coreMat, haloMat, dustMat],
+    [geos, mats, dustGeo, dustMat],
   )
 
   // a short burst of motion whenever the route changes
@@ -107,23 +91,25 @@ function Cipher({ variant, tier }: Props) {
     prevVariant.current = variant
   }, [variant])
 
-  const angles = useRef(FRAMES.map((_, i) => 0.9 + i * 1.7))
+  const angles = useRef(RINGS.map((_, i) => 0.9 + i * 1.7))
+  const orbit = useRef(RINGS.map(() => 0))
   const spin = useRef(0)
   const align = useRef(SCENE_CONFIGS[variant].order)
   const spread = useRef(0)
+  const opacity = useRef(0)
+  const flow = useRef(1)
   const ptr = useRef(new THREE.Vector2())
   const q = useMemo(() => new THREE.Quaternion(), [])
+  const center = useMemo(() => new THREE.Vector3(), [])
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.05)
     const cfg = SCENE_CONFIGS[variant]
     const narrow = viewport.width < 7.5
-    const fu = frameMat.uniforms
-    fu.uTime!.value += dt
     dustMat.uniforms.uTime!.value += dt
     surge.current = damp(surge.current, 0, 2.2, dt)
 
-    // home: the frames start locked into the logo and come apart as you scroll the hero
+    // home: the orbits start in the logo pose and come apart as you scroll the hero
     const vh = window.innerHeight || 1
     const hero = Math.min(motionState.scrollY / vh, 1.5)
     const alignTarget = Math.max(0, Math.min(1, (variant === 'home' ? cfg.order - hero * 0.9 : cfg.order) - surge.current * 0.6))
@@ -131,35 +117,39 @@ function Cipher({ variant, tier }: Props) {
     const a = align.current
     spread.current = damp(spread.current, (variant === 'home' ? hero * 0.5 : 0) + surge.current * 0.25, 3, dt)
 
-    // each frame tumbles about its own axis; as it aligns it settles back to rest
+    flow.current = damp(flow.current, cfg.flow, 2, dt)
+    const target = cfg.opacity * (variant === 'home' ? 1 - Math.min(hero, 1) * 0.45 : 1) * (narrow ? 0.75 : 1)
+    opacity.current = damp(opacity.current, target, 2.4, dt)
+
+    // every ring keeps orbiting in its own plane; when unlocked it also tumbles about its own axis
     const tumble = cfg.chaos + Math.min(Math.abs(motionState.velocity) * 0.02, 0.8)
-    frames.current.forEach((m, i) => {
-      if (!m) return
-      let ang = angles.current[i]! + dt * FRAMES[i]!.speed * tumble * (1 - a)
+    rings.current.forEach((ring, i) => {
+      if (!ring) return
+      let ang = angles.current[i]! + dt * RINGS[i]!.speed * 1.4 * tumble * (1 - a)
       ang = damp(ang, nearest(ang, TAU), 3.2 * a * a, dt)
       angles.current[i] = ang
-      m.quaternion.copy(q.setFromAxisAngle(axes[i]!, ang))
-      const sx = cfg.stretch[0], sy = cfg.stretch[1], sz = cfg.stretch[2]
-      const k = 1 + spread.current * (i - 1) * -0.35
-      m.scale.set(sx * k, sy * k, sz * k)
+      ring.quaternion.copy(q.setFromAxisAngle(axes[i]!, ang)).multiply(poses[i]!)
+      const k = 1 + spread.current * (i - 1) * -0.3
+      ring.scale.set(cfg.stretch[0] * k, cfg.stretch[1] * k, cfg.stretch[2] * k)
+      orbit.current[i] = orbit.current[i]! + dt * RINGS[i]!.speed * flow.current * (0.6 + surge.current)
+      const rib = ribbons.current[i]
+      if (rib) rib.rotation.z = orbit.current[i]!
+      const u = mats[i]!.uniforms
+      u.uTime!.value += dt
+      u.uFlow!.value = flow.current
+      u.uOpacity!.value = opacity.current
     })
-
-    fu.uFlow!.value = damp(fu.uFlow!.value, cfg.flow, 2, dt)
-    const opacity = cfg.opacity * (variant === 'home' ? 1 - Math.min(hero, 1) * 0.45 : 1) * (narrow ? 0.75 : 1)
-    fu.uOpacity!.value = damp(fu.uOpacity!.value, opacity, 2.4, dt)
-    coreMat.opacity = fu.uOpacity!.value
-    haloMat.uniforms.uOpacity!.value = fu.uOpacity!.value * (0.55 + surge.current * 0.6)
     dustMat.uniforms.uOpacity!.value = damp(dustMat.uniforms.uOpacity!.value, 0.5, 1.5, dt)
 
-    // pointer: eased, subtle, and calmer when the frames are locked
+    // pointer: eased, subtle, and calmer when the orbits are locked
     ptr.current.x = damp(ptr.current.x, motionState.pointerX, 3, dt)
     ptr.current.y = damp(ptr.current.y, motionState.pointerY, 3, dt)
     dustMat.uniforms.uPointer!.value.copy(ptr.current)
-    const calm = 1 - a * 0.7
+    const calm = 1 - a * 0.75
 
     const g = group.current
     spin.current += dt * (cfg.spin + surge.current * 1.2) * (1 - a)
-    spin.current = damp(spin.current, nearest(spin.current, QUARTER), 2.6 * a * a, dt)
+    spin.current = damp(spin.current, nearest(spin.current, TAU), 2.6 * a * a, dt)
     g.rotation.y = spin.current + (motionState.scrollProgress * Math.PI * 0.8 + ptr.current.x * 0.4) * calm
     g.rotation.x = damp(g.rotation.x, (cfg.tilt - ptr.current.y * 0.25 + motionState.scrollProgress * 0.3) * calm, 3, dt)
     g.rotation.z = damp(g.rotation.z, ptr.current.x * 0.05 * calm, 3, dt)
@@ -171,21 +161,19 @@ function Cipher({ variant, tier }: Props) {
     g.position.y = damp(g.position.y, ty, 2.2, dt)
     g.scale.setScalar(damp(g.scale.x, ts, 2.2, dt))
     g.updateMatrixWorld()
-    fu.uCore!.value.setFromMatrixPosition(g.matrixWorld)
+    // the shader darkens whatever sits behind the centre of the structure
+    center.setFromMatrixPosition(g.matrixWorld).applyMatrix4(camera.matrixWorldInverse)
+    mats.forEach((m) => (m.uniforms.uCenterZ!.value = center.z))
   })
 
   return (
     <>
       <group ref={group}>
         {geos.map((geo, i) => (
-          <mesh key={i} ref={(m) => { if (m) frames.current[i] = m }} geometry={geo} material={frameMat} frustumCulled={false} />
+          <group key={i} ref={(r) => { if (r) rings.current[i] = r }}>
+            <mesh ref={(m) => { if (m) ribbons.current[i] = m }} geometry={geo} material={mats[i]} frustumCulled={false} />
+          </group>
         ))}
-        <mesh material={coreMat}>
-          <sphereGeometry args={[0.16, 32, 16]} />
-        </mesh>
-        <mesh material={haloMat} frustumCulled={false}>
-          <planeGeometry args={[1.5, 1.5]} />
-        </mesh>
       </group>
       <points geometry={dustGeo} material={dustMat} frustumCulled={false} />
     </>
@@ -202,7 +190,7 @@ function CameraRig() {
   return null
 }
 
-export default function CipherScene({ variant, tier }: Props) {
+export default function OrbitScene({ variant, tier }: Props) {
   return (
     <Canvas
       className="!fixed inset-0 !h-[100lvh] !w-screen"
@@ -215,7 +203,7 @@ export default function CipherScene({ variant, tier }: Props) {
       <PerformanceMonitor />
       <AdaptiveDpr pixelated={false} />
       <CameraRig />
-      <Cipher variant={variant} tier={tier} />
+      <Orbits variant={variant} tier={tier} />
     </Canvas>
   )
 }

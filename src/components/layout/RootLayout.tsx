@@ -17,6 +17,19 @@ function FrozenOutlet() {
   return frozen
 }
 
+/** The 12-column grid the layout sits on, drawn as faint rules behind the content. */
+function GridLines() {
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[1]">
+      <div className="container-x grid h-full grid-cols-4 md:grid-cols-12">
+        {Array.from({ length: 12 }, (_, i) => (
+          <div key={i} className={`border-l border-bone/[0.045] ${i >= 4 ? 'hidden md:block' : ''} ${i === 3 ? 'border-r md:border-r-0' : ''} ${i === 11 ? 'md:border-r' : ''}`} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function PageFallback() {
   return <div className="min-h-dvh" />
 }
@@ -65,6 +78,7 @@ function Shell() {
   return (
     <>
       <SceneLayer />
+      <GridLines />
       <Navbar />
       <AnimatePresence mode="wait" onExitComplete={onExitComplete}>
         <motion.div

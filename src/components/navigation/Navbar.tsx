@@ -38,7 +38,7 @@ export default function Navbar() {
 
   return (
     <>
-      <a href="#main" className="sr-only z-[400] rounded bg-accent px-4 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <a href="#main" className="sr-only z-[400] rounded-none bg-accent px-4 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
       <header
@@ -47,19 +47,13 @@ export default function Navbar() {
           hidden && !menuOpen ? '-translate-y-[120%]' : 'translate-y-0',
         )}
       >
-        <div className="container-x pt-3 md:pt-4">
-          <nav
-            aria-label="Primary"
-            className={cn(
-              'flex h-[60px] items-center justify-between rounded-[14px] border pl-4 pr-2 transition-[background-color,border-color] duration-300',
-              scrolled || menuOpen ? 'glass' : 'border-transparent bg-transparent',
-            )}
-          >
+        <div className={cn('border-b transition-[background-color,border-color] duration-300', scrolled || menuOpen ? 'border-line bg-ink/92 backdrop-blur-md' : 'border-transparent bg-transparent')}>
+          <nav aria-label="Primary" className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
             <Link to="/" className="relative z-10 flex items-center" aria-label="Sch1z0 home">
               <Logo className="h-8 w-auto md:h-9" priority />
             </Link>
 
-            <ul className="hidden items-center gap-1 lg:flex">
+            <ul className="hidden items-center lg:flex">
               {NAV_ITEMS.map((item) => {
                 const active = isActive(pathname, item.to)
                 const hasChildren = !!item.children?.length
@@ -74,8 +68,8 @@ export default function Navbar() {
                       to={item.to}
                       end={item.to === '/'}
                       className={cn(
-                        'group relative flex items-center gap-1 rounded-[10px] px-4 py-2 font-display text-[0.92rem] tracking-[-0.01em] transition-colors duration-300',
-                        active ? 'text-bone' : 'text-mute hover:text-bone',
+                        't-label group relative flex h-[var(--nav-h)] items-center gap-1 px-4 !text-[0.82rem] transition-colors duration-200',
+                        active ? 'text-bone shadow-[inset_0_-2px_0_var(--color-accent)]' : 'text-mute hover:text-bone',
                       )}
                       onFocus={() => hasChildren && setDropdown(item.to)}
                     >
@@ -89,9 +83,9 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3"
+                          className="absolute left-0 top-full w-72"
                         >
-                          <ul className="glass rounded-[14px] p-2">
+                          <ul className="border border-line bg-ink">
                             {item.children!.map((c) => (
                               <li key={c.to}>
                                 <NavLink
@@ -100,7 +94,7 @@ export default function Navbar() {
                                     if (!e.currentTarget.closest('li')?.parentElement?.contains(e.relatedTarget as Node)) setDropdown(null)
                                   }}
                                   className={({ isActive: a }) =>
-                                    cn('flex items-center justify-between rounded-[8px] px-4 py-3 transition-colors', a ? 'bg-bone/[0.07] text-bone' : 'text-mist hover:bg-bone/[0.05] hover:text-bone')
+                                    cn('flex items-center justify-between border-b border-line px-4 py-3.5 transition-colors last:border-b-0', a ? 'bg-bone/[0.06] text-bone' : 'text-mist hover:bg-bone/[0.04] hover:text-bone')
                                   }
                                 >
                                   <span className="font-display">{c.label}</span>
@@ -120,12 +114,12 @@ export default function Navbar() {
             <div className="flex items-center gap-2">
               <Link
                 to="/community"
-                className="hidden h-11 items-center rounded-[10px] border border-line-strong px-5 font-display text-[0.9rem] font-medium text-bone transition-colors duration-200 hover:border-mist hover:bg-bone/[0.04] sm:inline-flex"
+                className="t-label hidden h-10 items-center bg-accent px-5 !text-[0.82rem] !text-accent-ink transition-colors duration-150 hover:bg-accent-soft sm:inline-flex"
               >
-                Join Sch1z0
+                Join
               </Link>
               <button
-                className="relative flex h-11 w-11 items-center justify-center rounded-[10px] border border-line-strong transition-colors hover:border-mist lg:hidden"
+                className="relative flex h-10 w-10 items-center justify-center border border-line-strong transition-colors hover:border-bone lg:hidden"
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"

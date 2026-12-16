@@ -9,7 +9,6 @@ import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
 import DecryptedText from '../../components/animations/DecryptedText'
 import NextPage from '../../components/sections/NextPage'
-import { Padlock } from '@lucasmarkes/hairline/react'
 import { DiscordIcon } from '../../components/ui/Icons'
 import { cn } from '../../lib/utils'
 
@@ -43,7 +42,7 @@ function Console() {
         </div>
 
         <Reveal y={60}>
-          <div className="overflow-hidden rounded-[16px] border border-line bg-graphite">
+          <div className="overflow-hidden rounded-none border border-line bg-graphite">
             {/* console header */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 md:px-7">
               <div className="flex items-center gap-3">
@@ -69,11 +68,11 @@ function Console() {
                         aria-controls="ctf-cat-panel"
                         onClick={() => setActive(c.id)}
                         className={cn(
-                          'relative flex w-full items-center gap-3 rounded-[10px] px-3 py-3 text-left transition-colors',
+                          'relative flex w-full items-center gap-3 rounded-none px-3 py-3 text-left transition-colors',
                           active === c.id ? 'text-bone' : 'text-mute hover:bg-bone/[0.03] hover:text-bone',
                         )}
                       >
-                        {active === c.id && <motion.span layoutId="ctf-cat" className="absolute inset-0 rounded-[10px] border border-accent/40 bg-accent/[0.07]" transition={{ type: 'spring', stiffness: 400, damping: 36 }} />}
+                        {active === c.id && <motion.span layoutId="ctf-cat" className="absolute inset-0 rounded-none border border-accent/40 bg-accent/[0.07]" transition={{ type: 'spring', stiffness: 400, damping: 36 }} />}
                         <span className="t-mono relative w-10 text-accent-soft">{c.code}</span>
                         <span className="relative font-display">{c.label}</span>
                       </button>
@@ -100,7 +99,7 @@ function Console() {
                     <div className="t-label mt-10 text-mute">What you’ll practise</div>
                     <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                       {cat.skills.map((s) => (
-                        <li key={s} className="flex items-center gap-3 rounded-[10px] border border-line bg-ink px-4 py-3 text-[0.95rem] text-mist">
+                        <li key={s} className="flex items-center gap-3 rounded-none border border-line bg-ink px-4 py-3 text-[0.95rem] text-mist">
                           <span className="h-1.5 w-1.5 rounded-full bg-accent" /> {s}
                         </li>
                       ))}
@@ -119,7 +118,7 @@ function Console() {
                       role="radio"
                       aria-checked={tier === t.id}
                       onClick={() => setTier(t.id)}
-                      className={cn('flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors', tier === t.id ? 'bg-bone/[0.06] text-bone' : 'text-mute hover:text-bone')}
+                      className={cn('flex w-full items-center gap-3 rounded-none px-3 py-2.5 text-left transition-colors', tier === t.id ? 'bg-bone/[0.06] text-bone' : 'text-mute hover:text-bone')}
                     >
                       <span className="flex gap-0.5" aria-hidden>
                         {Array.from({ length: 5 }, (_, i) => (
@@ -135,7 +134,6 @@ function Console() {
                     {DIFFICULTY_TIERS[tier - 1]!.body}
                   </motion.p>
                 </AnimatePresence>
-                <Padlock className="mx-auto mt-6 w-full max-w-[260px]" label="A padlock; bring the pointer close and the shackle swings open" />
               </div>
             </div>
           </div>
@@ -153,7 +151,7 @@ function Pillars() {
     <section className="section-y relative">
       <div className="container-x">
         <SplitText lines={['Method over', 'luck. Every day.']} className="t-h1" lineClassName={(i) => (i === 1 ? 'text-accent-soft' : undefined)} />
-        <Reveal className="mt-14 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="mt-14 grid gap-px overflow-hidden rounded-none border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {track.pillars.map((p, i) => (
             <div key={p.title} className="group relative bg-ink p-8 transition-colors duration-500 hover:bg-graphite md:p-10">
               <span className="t-label text-mute transition-colors group-hover:text-accent-soft">{String(i + 1).padStart(2, '0')}</span>
@@ -189,7 +187,7 @@ function Flow() {
         </Reveal>
         <Reveal className="mt-12 grid gap-4 md:grid-cols-5" selector="[data-step]">
           {steps.map((s, i) => (
-            <div key={s.k} data-step className="relative rounded-[12px] border border-line bg-ink p-6">
+            <div key={s.k} data-step className="relative rounded-none border border-line bg-ink p-6">
               <div className="flex items-center justify-between">
                 <span className="t-label text-accent-soft">{String(i + 1).padStart(2, '0')}</span>
                 {i < steps.length - 1 ? <Minus className="h-4 w-4 text-mute" /> : <Check className="h-4 w-4 text-accent-soft" />}

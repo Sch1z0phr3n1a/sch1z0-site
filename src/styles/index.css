@@ -1,41 +1,37 @@
-/* Hallmark · v2.0.0 · redesign: full (home, community, HQ), restyle (other routes) · theme: brand (the S-in-Ø identity: signal crimson #c2242a and bone on ink, Cormorant Garamond display) · genre: atmospheric · shape: Marquee hero over an index · hero: Ledge (/), Ledge (inner pages) · signature: the logo's dotted 0, built live in 3D as nested frames around a red core · built: the project */
-/* critique: the old system spoke in tracked mono capitals, grain, glows, shimmer and boxes; the brand red and the scribble were the only things that were its own, so they stay and everything around them goes quiet */
-/* Hallmark · waive 80 · the Hairline line figures and the WebGL cipher frames are the drawings flagged · the user chose Hairline as the illustration system and the frames are the logo itself */
-/* Hallmark · dropped onPointerMove, onPointerLeave, onBlur, onDone, onClick, onMouseEnter, onMouseLeave, onPointerCancel, onPointerDown, onPointerUp · the cursor-following preview, the intro loader, the magnetic buttons and the dot-grid backdrop were decoration the redesign removed */
+/* Sch1z0 · orbit identity · type: Archivo across its width axis (125% headlines, 82% labels) and IBM Plex Mono for data · shape: square corners on a visible 12-column grid · colour: orbit red #EA2A1F on ink · signature: the logo's three orbits, built live in 3D */
+/* critique: the previous pass read as generated: a borrowed all-caps slogan, headlines sliding in word by word, scroll-scrubbed paragraphs, rounded glass cards and stock line art. This pass keeps the content and rebuilds the frame: plain type, hard edges, a visible grid */
 @import 'tailwindcss';
-@import '@fontsource/cormorant-garamond/latin-500.css';
-@import '@fontsource/cormorant-garamond/latin-600.css';
-@import '@fontsource/cormorant-garamond/latin-700.css';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
 
 /* ───────────────────────── Tokens ───────────────────────── */
 @theme {
   --color-ink: #080808;
-  --color-graphite: #0f0f10;
-  --color-charcoal: #161617;
-  --color-slate: #1e1e20;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.16);
-  --color-bone: #e9e6df;
-  --color-mist: #b9b7b1;
-  --color-mute: #8d8c87;
-  --color-dim: #5a5956;
-  /* signal crimson: the red 1 and the slash of the Ø. Fills, rules and marks. */
-  --color-accent: #c2242a;
-  /* text-safe crimson: 5:1 on ink, for small red type */
-  --color-accent-soft: #e5484a;
-  --color-accent-deep: #8f161b;
+  --color-graphite: #0e0e0e;
+  --color-charcoal: #141414;
+  --color-slate: #1d1d1d;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.2);
+  --color-bone: #ececea;
+  --color-mist: #b4b4af;
+  --color-mute: #8a8a84;
+  --color-dim: #55554f;
+  /* orbit red: the rings and the 1 and 0 of the wordmark. Fills, rules and marks (4.7:1 under ink text) */
+  --color-accent: #ea2a1f;
+  /* text-safe red: 5.6:1 on ink, for small red type */
+  --color-accent-soft: #ff4a3d;
+  --color-accent-deep: #8c110c;
   /* semantic: a correct answer */
   --color-ok: #6fcf97;
-  /* bone set on a crimson fill (5:1) */
-  --color-accent-ink: #e9e6df;
-  /* focus ring: bone reads at 3:1 or better on ink and on the accent */
-  --color-focus: #e9e6df;
+  /* ink set on a red fill */
+  --color-accent-ink: #080808;
+  --color-focus: #ececea;
 
-  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  /* one family across its width axis: expanded for headlines (the wordmark is wide), condensed for labels */
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -45,7 +41,7 @@
 
 @layer base {
   :root {
-    --nav-h: 76px;
+    --nav-h: 64px;
     --gutter: clamp(1.25rem, 4vw, 3.5rem);
     --section-gap: clamp(7.5rem, 12vw, 11rem);
     color-scheme: dark;
@@ -60,7 +56,6 @@
   html {
     background: var(--color-ink);
     color: var(--color-bone);
-    /* Cormorant defaults to old-style figures, which turn the 1 and 0 of Sch1z0 into ı and o */
     font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -93,63 +88,69 @@
 }
 
 /* ───────────────────────── Type ───────────────────────── */
+@layer utilities {
+  .font-display { font-stretch: 112%; }
+}
+
 @layer components {
   .t-mega {
     font-family: var(--font-display);
-    font-variant-numeric: lining-nums;
-    font-weight: 600;
-    font-size: clamp(3.1rem, 10.5vw, 11.5rem);
-    line-height: 0.88;
-    letter-spacing: -0.02em;
+    font-stretch: 125%;
+    font-weight: 620;
+    font-size: clamp(2.5rem, 7.2vw, 8rem);
+    line-height: 0.93;
+    letter-spacing: -0.04em;
   }
   .t-display {
     font-family: var(--font-display);
-    font-variant-numeric: lining-nums;
+    font-stretch: 125%;
     font-weight: 600;
-    font-size: clamp(2.3rem, 7.2vw, 7.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.015em;
+    font-size: clamp(2.1rem, 5.4vw, 5.8rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
   }
   .t-h1 {
     font-family: var(--font-display);
-    font-variant-numeric: lining-nums;
+    font-stretch: 118%;
     font-weight: 600;
-    font-size: clamp(2.1rem, 4.8vw, 4.6rem);
-    line-height: 0.98;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.85rem, 3.5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
   }
   .t-h2 {
     font-family: var(--font-display);
-    font-variant-numeric: lining-nums;
+    font-stretch: 112%;
     font-weight: 600;
-    font-size: clamp(1.6rem, 2.8vw, 2.6rem);
-    line-height: 1.05;
-    letter-spacing: -0.005em;
+    font-size: clamp(1.35rem, 2.1vw, 2rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
   }
   .t-h3 {
     font-family: var(--font-display);
-    font-variant-numeric: lining-nums;
-    font-weight: 500;
-    font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+    font-stretch: 106%;
+    font-weight: 600;
+    font-size: clamp(1.1rem, 1.3vw, 1.3rem);
     line-height: 1.2;
-    letter-spacing: 0;
+    letter-spacing: -0.01em;
   }
   .t-lead {
-    font-size: clamp(1.05rem, 1.35vw, 1.3rem);
-    line-height: 1.55;
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    line-height: 1.5;
     color: var(--color-mist);
   }
-  .t-body { font-size: 1rem; line-height: 1.65; color: var(--color-mist); }
-  /* labels: the body face, a step smaller, sentence case, untracked */
+  .t-body { font-size: 1rem; line-height: 1.6; color: var(--color-mist); }
+  /* labels: the same family, condensed, in small capitals */
   .t-label {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 450;
-    line-height: 1.4;
-    letter-spacing: 0;
+    font-stretch: 82%;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
   /* mono is for code, flags, hashes and figures */
-  .t-mono { font-family: var(--font-mono); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+  .t-mono { font-family: var(--font-mono); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 
   .container-x {
     width: 100%;
@@ -164,18 +165,24 @@
   .panel {
     background: var(--color-graphite);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
     color: var(--color-bone);
   }
   .panel-solid {
     background: var(--color-graphite);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
     color: var(--color-bone);
   }
   .glass {
-    background: color-mix(in srgb, var(--color-ink) 92%, transparent);
-    border: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-ink) 94%, transparent);
+    border-color: var(--color-line);
+  }
+  /* section marker: index number and name above a rule */
+  .marker {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-line-strong);
   }
 }
 

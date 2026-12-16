@@ -1,6 +1,6 @@
 /**
- * Per-route compositions for the persistent Sch1z0 cipher: three nested square frames
- * around a red core, the logo's dotted 0 in 3D. The scene eases between these targets on navigation.
+ * Per-route compositions for the persistent Sch1z0 orbits: the logo's three red rings in 3D.
+ * The scene eases between these targets on navigation.
  */
 export type SceneVariant =
   | 'home'
@@ -19,9 +19,9 @@ export type SceneConfig = {
   x: number
   y: number
   scale: number
-  /** 1 = frames locked together (the logo, seen head-on), 0 = frames tumbling apart */
+  /** 1 = rings in the logo pose, seen head-on; 0 = rings tumbling apart */
   order: number
-  /** how fast unlocked frames tumble */
+  /** how fast unlocked rings tumble */
   chaos: number
   /** non-uniform stretch of the structure */
   stretch: [number, number, number]
@@ -29,7 +29,7 @@ export type SceneConfig = {
   opacity: number
   /** idle rotation speed (rad/s) */
   spin: number
-  /** speed of the red pulses travelling along the frame edges */
+  /** how fast each ring orbits in its own plane */
   flow: number
   /** base tilt */
   tilt: number
@@ -49,7 +49,7 @@ const base: SceneConfig = {
 }
 
 export const SCENE_CONFIGS: Record<SceneVariant, SceneConfig> = {
-  home: { ...base, y: 0.05, scale: 0.98, order: 1, tilt: 0, opacity: 0.68 },
+  home: { ...base, x: 2.2, y: 0.35, scale: 1.05, order: 1, tilt: 0, opacity: 0.85 },
   about: { ...base, x: 2.6, y: -0.1, scale: 0.86, order: 0.2, chaos: 0.9, spin: 0.08, opacity: 0.9 },
   challenges: { ...base, scale: 0.95, order: 0.55, chaos: 0.8, stretch: [1.25, 0.9, 1.1], opacity: 0.8, spin: 0.14 },
   ctf: { ...base, x: 2.7, scale: 0.92, order: 1, chaos: 0.4, spin: 0.18, flow: 1.8, tilt: 0.35, opacity: 0.95 },
