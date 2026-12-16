@@ -28,31 +28,43 @@ export function ringPose(i: number) {
   return new THREE.Quaternion().setFromEuler(new THREE.Euler(ORBIT.alpha, 0, RINGS[i]!.psi, 'ZYX'))
 }
 
-/** A circular ribbon in the XY plane. Its width tapers around the loop, so one side reads heavier. aT runs 0..1 around it. */
-export function buildRibbon(phase: number, segments = 360) {
+/**
+ * A solid band around a circle in the XY plane: the logo's ribbon given thickness.
+ * Its cross-section is a rounded rectangle (a superellipse) that is wide in the plane and thin across it,
+ * and its width tapers around the loop so one side reads heavier, as in the 2D mark.
+ * Vertices wrap around both loops instead of duplicating a seam, so computed normals stay smooth.
+ */
+export function buildBand(phase: number, segments = 320, profile = 24) {
   const R = ORBIT.radius
   const W = R * ORBIT.width
-  const pos = new Float32Array((segments + 1) * 2 * 3)
-  const nrm = new Float32Array((segments + 1) * 2 * 3)
-  const t = new Float32Array((segments + 1) * 2)
-  for (let i = 0; i <= segments; i++) {
+  const T = W * 0.16 // half thickness
+  const n = 5 // superellipse exponent: 2 = ellipse, higher = squarer
+  const pos = new Float32Array(segments * profile * 3)
+  for (let i = 0; i < segments; i++) {
     const a = (i / segments) * Math.PI * 2
     const w = (W * (0.62 + 0.38 * Math.cos(a - phase))) / 2
     const c = Math.cos(a), s = Math.sin(a)
-    pos.set([c * (R + w), s * (R + w), 0, c * (R - w), s * (R - w), 0], i * 6)
-    nrm.set([0, 0, 1, 0, 0, 1], i * 6)
-    t[i * 2] = t[i * 2 + 1] = i / segments
+    for (let j = 0; j < profile; j++) {
+      const th = (j / profile) * Math.PI * 2
+      const ct = Math.cos(th), st = Math.sin(th)
+      const x = w * Math.sign(ct) * Math.abs(ct) ** (2 / n)
+      const z = T * Math.sign(st) * Math.abs(st) ** (2 / n)
+      pos.set([c * (R + x), s * (R + x), z], (i * profile + j) * 3)
+    }
   }
   const idx: number[] = []
   for (let i = 0; i < segments; i++) {
-    const o = i * 2
-    idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2)
+    const i2 = (i + 1) % segments
+    for (let j = 0; j < profile; j++) {
+      const j2 = (j + 1) % profile
+      const a0 = i * profile + j, a1 = i * profile + j2, b0 = i2 * profile + j, b1 = i2 * profile + j2
+      idx.push(a0, b0, a1, a1, b0, b1)
+    }
   }
   const g = new THREE.BufferGeometry()
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-  g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3))
-  g.setAttribute('aT', new THREE.BufferAttribute(t, 1))
   g.setIndex(idx)
+  g.computeVertexNormals()
   g.computeBoundingSphere()
   return g
 }

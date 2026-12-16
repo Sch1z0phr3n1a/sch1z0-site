@@ -2,16 +2,15 @@ import { useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei'
 import * as THREE from 'three'
-import { RINGS, buildDust, buildRibbon, ringPose, tumbleAxes } from './orbitGeometry'
-import { dustVertex, pointFragment, ribbonFragment, ribbonVertex } from './shaders'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { RINGS, buildBand, buildDust, ringPose, tumbleAxes } from './orbitGeometry'
+import { dustVertex, pointFragment } from './shaders'
 import { SCENE_CONFIGS, type SceneVariant } from './sceneConfig'
 import { motionState } from '../../lib/scroll'
 
 type Props = { variant: SceneVariant; tier: 'low' | 'high' }
 
-const RED = new THREE.Color('#ea2a1f')
-const DEEP = new THREE.Color('#5e0906')
-const HI = new THREE.Color('#ffd9cf')
+const RED = new THREE.Color('#c41a12')
 const INK = new THREE.Color('#080808')
 const BONE = new THREE.Color('#ececea')
 
@@ -23,36 +22,43 @@ function Orbits({ variant, tier }: Props) {
   const group = useRef<THREE.Group>(null!)
   const rings = useRef<THREE.Group[]>([])
   const ribbons = useRef<THREE.Mesh[]>([])
-  const { viewport, gl, camera } = useThree()
+  const { viewport, gl } = useThree()
 
-  const geos = useMemo(() => RINGS.map((r) => buildRibbon(r.phase, tier === 'high' ? 360 : 200)), [tier])
+  const geos = useMemo(() => RINGS.map((r) => (tier === 'high' ? buildBand(r.phase, 320, 24) : buildBand(r.phase, 200, 14))), [tier])
   const poses = useMemo(() => RINGS.map((_, i) => ringPose(i)), [])
   const axes = useMemo(() => tumbleAxes(RINGS.length), [])
   const dustGeo = useMemo(() => buildDust(tier === 'high' ? 900 : 320), [tier])
 
+  // red lacquer: a glossy clear coat over a slightly metallic red. Phones get the plain standard material.
   const mats = useMemo(
     () =>
-      RINGS.map(
-        (_, i) =>
-          new THREE.ShaderMaterial({
-            vertexShader: ribbonVertex,
-            fragmentShader: ribbonFragment,
-            side: THREE.DoubleSide,
-            uniforms: {
-              uBase: { value: RED },
-              uDeep: { value: DEEP },
-              uHi: { value: HI },
-              uInk: { value: INK },
-              uTime: { value: 0 },
-              uFlow: { value: 1 },
-              uOpacity: { value: 0 },
-              uPhase: { value: i * 0.33 },
-              uCenterZ: { value: -8.5 },
-            },
-          }),
+      RINGS.map(() =>
+        tier === 'high'
+          ? new THREE.MeshPhysicalMaterial({ color: RED.clone(), roughness: 0.42, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1 })
+          : new THREE.MeshStandardMaterial({ color: RED.clone(), roughness: 0.4, metalness: 0.05, envMapIntensity: 1 }),
       ),
-    [],
+    [tier],
   )
+  const key = useRef<THREE.DirectionalLight>(null!)
+  const rim = useRef<THREE.DirectionalLight>(null!)
+  const scene = useThree((s) => s.scene)
+
+  // a soft studio room, generated on the device (no download), gives the lacquer something to reflect
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl)
+    const room = new RoomEnvironment()
+    const env = pmrem.fromScene(room, 0.04).texture
+    scene.environment = env
+    // the far side of each ring sinks into the page colour, so depth reads without blur
+    scene.fog = new THREE.Fog(INK, 7.6, 13)
+    return () => {
+      scene.environment = null
+      scene.fog = null
+      env.dispose()
+      room.dispose()
+      pmrem.dispose()
+    }
+  }, [gl, scene])
   const dustMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -100,7 +106,6 @@ function Orbits({ variant, tier }: Props) {
   const flow = useRef(1)
   const ptr = useRef(new THREE.Vector2())
   const q = useMemo(() => new THREE.Quaternion(), [])
-  const center = useMemo(() => new THREE.Vector3(), [])
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.05)
@@ -118,7 +123,7 @@ function Orbits({ variant, tier }: Props) {
     spread.current = damp(spread.current, (variant === 'home' ? hero * 0.5 : 0) + surge.current * 0.25, 3, dt)
 
     flow.current = damp(flow.current, cfg.flow, 2, dt)
-    const target = cfg.opacity * (variant === 'home' ? 1 - Math.min(hero, 1) * 0.45 : 1) * (narrow ? 0.75 : 1)
+    const target = cfg.opacity * (variant === 'home' ? 1 - Math.min(hero, 1) * 0.45 : 1) * (narrow ? 0.6 : 1)
     opacity.current = damp(opacity.current, target, 2.4, dt)
 
     // every ring keeps orbiting in its own plane; when unlocked it also tumbles about its own axis
@@ -134,10 +139,12 @@ function Orbits({ variant, tier }: Props) {
       orbit.current[i] = orbit.current[i]! + dt * RINGS[i]!.speed * flow.current * (0.6 + surge.current)
       const rib = ribbons.current[i]
       if (rib) rib.rotation.z = orbit.current[i]!
-      const u = mats[i]!.uniforms
-      u.uTime!.value += dt
-      u.uFlow!.value = flow.current
-      u.uOpacity!.value = opacity.current
+      // fade by sinking the material into the page colour: overlapping solids stay sorted, unlike real transparency
+      // colours mix in linear light, so the fade runs on a gamma curve to look even to the eye
+      const fade = opacity.current ** 2.2
+      const m = mats[i]!
+      m.color.copy(INK).lerp(RED, fade)
+      m.envMapIntensity = 0.55 * fade
     })
     dustMat.uniforms.uOpacity!.value = damp(dustMat.uniforms.uOpacity!.value, 0.5, 1.5, dt)
 
@@ -160,14 +167,15 @@ function Orbits({ variant, tier }: Props) {
     g.position.x = damp(g.position.x, tx, 2.2, dt)
     g.position.y = damp(g.position.y, ty, 2.2, dt)
     g.scale.setScalar(damp(g.scale.x, ts, 2.2, dt))
-    g.updateMatrixWorld()
-    // the shader darkens whatever sits behind the centre of the structure
-    center.setFromMatrixPosition(g.matrixWorld).applyMatrix4(camera.matrixWorldInverse)
-    mats.forEach((m) => (m.uniforms.uCenterZ!.value = center.z))
+    const lit = opacity.current ** 2.2
+    key.current.intensity = 2.6 * lit
+    rim.current.intensity = 1.4 * lit
   })
 
   return (
     <>
+      <directionalLight ref={key} position={[3, 4, 6]} color="#fff3ee" />
+      <directionalLight ref={rim} position={[-5, -1, -4]} color="#ff9a8a" />
       <group ref={group}>
         {geos.map((geo, i) => (
           <group key={i} ref={(r) => { if (r) rings.current[i] = r }}>
