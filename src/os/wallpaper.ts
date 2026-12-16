@@ -66,7 +66,84 @@ function hills(ctx: CanvasRenderingContext2D, w: number, h: number, base: number
 
 const cache = new Map<string, string>()
 
+/**
+ * A glassy, Aero-style backdrop in the spirit of the Vista and 7 era: deep blue, ribbons of light,
+ * soft bokeh. Painted smooth at full size, not pixelated.
+ */
+function aero(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  const r = rng(21)
+  const bg = ctx.createRadialGradient(w * 0.55, h * 0.45, 0, w * 0.55, h * 0.5, w * 0.8)
+  bg.addColorStop(0, '#1d8fd8')
+  bg.addColorStop(0.45, '#0b4f9c')
+  bg.addColorStop(1, '#03122e')
+  ctx.fillStyle = bg
+  ctx.fillRect(0, 0, w, h)
+
+  ctx.globalCompositeOperation = 'lighter'
+  // ribbons of light sweeping across
+  const ribbons = [
+    { y: 0.62, amp: 0.16, color: '120,230,255', width: 0.16 },
+    { y: 0.7, amp: 0.12, color: '90,255,190', width: 0.1 },
+    { y: 0.55, amp: 0.2, color: '160,200,255', width: 0.07 },
+    { y: 0.78, amp: 0.08, color: '80,170,255', width: 0.22 },
+  ]
+  for (const rb of ribbons) {
+    for (let k = 0; k < 26; k++) {
+      const off = (k - 13) * h * rb.width * 0.04
+      ctx.beginPath()
+      ctx.moveTo(-w * 0.1, h * (rb.y + 0.12) + off)
+      ctx.bezierCurveTo(w * 0.3, h * (rb.y - rb.amp) + off, w * 0.6, h * (rb.y + rb.amp) + off * 1.4, w * 1.1, h * (rb.y - 0.18) + off)
+      const fade = 1 - Math.abs(k - 13) / 13
+      ctx.strokeStyle = `rgba(${rb.color},${0.05 * fade})`
+      ctx.lineWidth = h * rb.width * 0.08
+      ctx.stroke()
+    }
+    ctx.beginPath()
+    ctx.moveTo(-w * 0.1, h * (rb.y + 0.12))
+    ctx.bezierCurveTo(w * 0.3, h * (rb.y - rb.amp), w * 0.6, h * (rb.y + rb.amp), w * 1.1, h * (rb.y - 0.18))
+    ctx.strokeStyle = `rgba(${rb.color},0.55)`
+    ctx.lineWidth = 1.5
+    ctx.stroke()
+  }
+  // a soft glow where the light gathers
+  const glow = ctx.createRadialGradient(w * 0.62, h * 0.6, 0, w * 0.62, h * 0.6, h * 0.45)
+  glow.addColorStop(0, 'rgba(180,240,255,0.35)')
+  glow.addColorStop(1, 'rgba(180,240,255,0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, w, h)
+  // bokeh
+  for (let i = 0; i < 60; i++) {
+    const x = r() * w
+    const y = h * 0.2 + r() * h * 0.75
+    const rad = 4 + r() * r() * 34
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad)
+    g.addColorStop(0, `rgba(200,240,255,${0.05 + r() * 0.12})`)
+    g.addColorStop(1, 'rgba(200,240,255,0)')
+    ctx.fillStyle = g
+    ctx.beginPath()
+    ctx.arc(x, y, rad, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  // the sch1z0 orbit, faint, like a watermark in the glow
+  ctx.globalCompositeOperation = 'source-over'
+  ctx.globalAlpha = 0.18
+  orbit(ctx, w * 0.62, h * 0.42, h * 0.2, '#ffffff', 2)
+  ctx.globalAlpha = 1
+  // gentle vignette
+  const v = ctx.createRadialGradient(w / 2, h / 2, h * 0.4, w / 2, h / 2, w * 0.75)
+  v.addColorStop(0, 'rgba(0,0,0,0)')
+  v.addColorStop(1, 'rgba(0,0,20,0.55)')
+  ctx.fillStyle = v
+  ctx.fillRect(0, 0, w, h)
+}
+
+export const isSmooth = (kind: Wallpaper) => kind === 'aero'
+
 export function wallpaperUrl(kind: Wallpaper, w = 400, h = 225): string {
+  if (kind === 'aero' && w === 400) {
+    w = 1600
+    h = 900
+  }
   const key = `${kind}-${w}`
   if (cache.has(key)) return cache.get(key)!
   const c = document.createElement('canvas')
@@ -75,7 +152,9 @@ export function wallpaperUrl(kind: Wallpaper, w = 400, h = 225): string {
   const ctx = c.getContext('2d')!
   const r = rng(7)
 
-  if (kind === 'night') {
+  if (kind === 'aero') {
+    aero(ctx, w, h)
+  } else if (kind === 'night') {
     const g = ctx.createLinearGradient(0, 0, 0, h)
     g.addColorStop(0, '#04050d')
     g.addColorStop(0.55, '#141040')
@@ -136,12 +215,13 @@ export function wallpaperUrl(kind: Wallpaper, w = 400, h = 225): string {
     ctx.fillStyle = '#008080'
     ctx.fillRect(0, 0, w, h)
   }
-  const url = c.toDataURL()
+  const url = kind === 'aero' ? c.toDataURL('image/jpeg', 0.9) : c.toDataURL()
   cache.set(key, url)
   return url
 }
 
 export const WALLPAPERS: { id: Wallpaper; name: string }[] = [
+  { id: 'aero', name: 'Aurora (Aero)' },
   { id: 'night', name: 'Night drop' },
   { id: 'day', name: 'Field day' },
   { id: 'redline', name: 'Red orbit' },

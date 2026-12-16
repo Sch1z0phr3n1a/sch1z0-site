@@ -48,6 +48,33 @@ body {
   overflow: hidden;
 }
 
+/* the dinosaur cursor: yellow everywhere, blue over things you can click */
+.os-root,
+.os-root * {
+  cursor: url('/cursors/dino.png') 1 1, default;
+}
+.os-root a,
+.os-root button:not(:disabled),
+.os-root summary,
+.os-root [role='tab'],
+.os-root select,
+.os-root label,
+.os-root input[type='checkbox'],
+.os-root input[type='radio'],
+.os-root tr {
+  cursor: url('/cursors/dino-link.png') 1 1, pointer;
+}
+.os-root input[type='text'],
+.os-root input[type='password'],
+.os-root textarea,
+.os-term,
+.os-term * {
+  cursor: text;
+}
+.os-grip {
+  cursor: nwse-resize !important;
+}
+
 /* desktop icons */
 .os-icons {
   position: absolute;

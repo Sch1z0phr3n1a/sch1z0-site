@@ -6,7 +6,7 @@ import Icon, { type IconName } from './icons'
 import { close, toggle, wm, zoom } from './wm'
 import { EGGS, eggs, find } from './eggs'
 import { settings } from './settings'
-import { wallpaperUrl } from './wallpaper'
+import { isSmooth, wallpaperUrl } from './wallpaper'
 import { DISCORD_URL } from '../data/site'
 import './os.css'
 
@@ -241,7 +241,7 @@ export default function Desktop() {
   return (
     <div
       className={`os-root ${glitch ? 'os-glitch' : ''} ${crt ? 'os-crt' : ''}`}
-      style={{ zoom: zoom(), backgroundImage: `url(${wallpaperUrl(glitch ? 'static' : wallpaper)})` }}
+      style={{ zoom: zoom(), backgroundImage: `url(${wallpaperUrl(glitch ? 'static' : wallpaper)})`, imageRendering: !glitch && isSmooth(wallpaper) ? 'auto' : undefined }}
       onPointerDown={() => {
         setStart(false)
         setMenu(null)
