@@ -1025,3 +1025,42 @@ table > thead > tr > th {
     flex-basis: 120px;
   }
 }
+
+/* real websites inside Orbit Navigator */
+.os-web.os-web-live {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.os-live {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.os-livebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+  background: #ffffe1;
+  border-bottom: 1px solid #808080;
+  font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.os-livebar span {
+  flex: 1;
+}
+.os-livebar a {
+  white-space: nowrap;
+  color: #0000ee;
+}
+.os-live iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #fff;
+}

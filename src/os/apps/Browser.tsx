@@ -15,7 +15,7 @@ import PixelLogo from '../PixelLogo'
  * and a few of them count as secrets.
  */
 type Go = (url: string) => void
-type Page = { title: string; body: ReactNode; source?: string; plain?: boolean }
+type Page = { title: string; body: ReactNode; source?: string; plain?: boolean; live?: boolean }
 
 const HOME = 'sch1z0://home'
 const BOOKMARKS = [
@@ -198,21 +198,79 @@ function Hotel() {
   )
 }
 
-function page(url: string, go: Go): Page {
-  const u = url.trim()
-  if (/^https?:\/\//i.test(u))
+
+/**
+ * Real websites load in a sandboxed frame. Many big sites refuse to be framed (they send
+ * X-Frame-Options or a frame-ancestors policy), and the browser shows nothing; those get a
+ * page with a button to open them in a real tab instead. YouTube links become its embed player.
+ */
+const REFUSES_FRAMING = [
+  'google.', 'gmail.com', 'discord.com', 'discord.gg', 'instagram.com', 'facebook.com', 'whatsapp.com', 'x.com',
+  'twitter.com', 'github.com', 'linkedin.com', 'reddit.com', 'chatgpt.com', 'openai.com', 'claude.ai', 'amazon.',
+  'netflix.com', 'spotify.com', 'twitch.tv', 'microsoft.com', 'apple.com', 'stackoverflow.com', 'paypal.com',
+]
+
+function youtubeEmbed(url: URL) {
+  const host = url.hostname.replace(/^www\.|^m\./, '')
+  let id: string | null = null
+  if (host === 'youtu.be') id = url.pathname.slice(1)
+  else if (host === 'youtube.com') id = url.searchParams.get('v') ?? url.pathname.match(/^\/(?:shorts|embed)\/([\w-]+)/)?.[1] ?? null
+  return id && /^[\w-]{6,20}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null
+}
+
+function WebFrame({ src, original }: { src: string; original: string }) {
+  const [loaded, setLoaded] = useState(false)
+  return (
+    <div className="os-live">
+      <div className="os-livebar">
+        <span>{loaded ? 'Live page.' : 'Connecting...'} Some sites refuse to load inside other sites; if this stays blank, open it in a real tab.</span>
+        <a href={original} target="_blank" rel="noopener noreferrer">Open in a new tab</a>
+      </div>
+      <iframe
+        key={src}
+        src={src}
+        title={original}
+        onLoad={() => setLoaded(true)}
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+        referrerPolicy="no-referrer"
+        allow="fullscreen; encrypted-media; picture-in-picture"
+        allowFullScreen
+      />
+    </div>
+  )
+}
+
+function webPage(raw: string): Page {
+  let url: URL
+  try {
+    url = new URL(raw.replace(/^http:\/\//i, 'https://'))
+  } catch {
+    return { title: 'Bad address', body: (<><h1>That address does not parse</h1><p>Check it and try again.</p></>) }
+  }
+  const href = url.toString()
+  const yt = youtubeEmbed(url)
+  if (yt) return { title: 'YouTube', body: <WebFrame src={yt} original={href} />, live: true }
+  const host = url.hostname.toLowerCase()
+  if (REFUSES_FRAMING.some((d) => (d.endsWith('.') ? host.includes(d) : host === d || host.endsWith('.' + d)))) {
     return {
-      title: 'Outside the sch1z0 web',
+      title: host,
       body: (
         <>
-          <h1>That is the real internet</h1>
-          <p>Orbit Navigator only knows the sch1z0 web. For {u}, use your actual browser.</p>
+          <h1>{host} will not open in here</h1>
+          <p>That site refuses to load inside other websites, which is a sensible security setting. Open it in your real browser instead.</p>
           <p>
-            <a href={u} target="_blank" rel="noopener noreferrer">Open {u} in a new tab</a>
+            <a href={href} target="_blank" rel="noopener noreferrer">Open {host} in a new tab</a>
           </p>
         </>
       ),
     }
+  }
+  return { title: host, body: <WebFrame src={href} original={href} />, live: true }
+}
+
+function page(url: string, go: Go): Page {
+  const u = url.trim()
+  if (/^https?:\/\//i.test(u)) return webPage(u)
   if (u === 'about:blank') return { title: 'about:blank', body: null }
   if (u === 'about:sch1z0' || u === 'about:')
     return { title: 'About Orbit Navigator', body: (<><h1>Orbit Navigator 0.21</h1><p>Built by the sch1z0 admins at an unreasonable hour. Renders tables beautifully. Renders everything else as tables.</p></>) }
@@ -396,7 +454,8 @@ const normalize = (raw: string) => {
   const s = raw.trim()
   if (!s) return HOME
   if (/^(sch1z0|https?|about|view-source):/i.test(s)) return s
-  if (/^[\w-]+\.(com|org|net|io|dev|gg)(\/.*)?$/i.test(s)) return `https://${s}`
+  // anything that looks like a domain goes to the real web
+  if (/^[\w-]+(\.[\w-]+)+(:\d+)?(\/\S*)?$/i.test(s) && !/^(robots\.txt|levels|hof)$/i.test(s)) return `https://${s}`
   return `sch1z0://${s.replace(/^\/+/, '')}`
 }
 
@@ -524,7 +583,7 @@ export default function Browser({ win }: { win: Win }) {
           </button>
         ))}
       </div>
-      <div ref={view} className="os-web sunken-panel">
+      <div ref={view} className={`os-web sunken-panel ${p?.live ? 'os-web-live' : ''}`}>
         {vs ? <pre className="os-source">{src}</pre> : p!.plain ? <pre className="os-plain">{p!.body}</pre> : p!.body}
       </div>
       <StatusBar cells={[loading ? 'Loading...' : 'Done', url.startsWith('http') ? 'Internet zone' : 'sch1z0 zone', `${tabs.length} tab${tabs.length > 1 ? 's' : ''}`]} />
