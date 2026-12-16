@@ -7,6 +7,8 @@ import { ScrollTrigger } from '../../lib/gsap'
 import Navbar from '../navigation/Navbar'
 import Footer from './Footer'
 import SceneLayer from '../three/SceneLayer'
+import { Toaster } from 'sonner'
+import CommandPalette from '../navigation/CommandPalette'
 
 const ease = [0.76, 0, 0.24, 1] as const
 
@@ -80,6 +82,20 @@ function Shell() {
       <SceneLayer />
       <GridLines />
       <Navbar />
+      <CommandPalette />
+      <Toaster
+        position="bottom-left"
+        theme="dark"
+        toastOptions={{
+          unstyled: true,
+          classNames: {
+            toast: 'flex w-[340px] items-start gap-3 border border-line-strong bg-graphite p-4 text-bone font-sans',
+            title: 'text-[0.95rem] font-medium',
+            description: 'mt-1 text-[0.86rem] text-mist',
+            icon: 'mt-0.5 text-accent-soft',
+          },
+        }}
+      />
       <AnimatePresence mode="wait" onExitComplete={onExitComplete}>
         <motion.div
           key={location.pathname}

@@ -1,10 +1,10 @@
 import { useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
 import { SITE } from '../../data/site'
-import { TRACKS } from '../../data/challenges'
+import { DAY, OVERHEARD } from '../../data/lively'
 import { hasVerifiedMembers, visibleMembers } from '../../data/members'
 import SplitText from '../../components/animations/SplitText'
 import Reveal from '../../components/animations/Reveal'
@@ -13,7 +13,10 @@ import Marker from '../../components/ui/Marker'
 import FinalCTA from '../../components/sections/FinalCTA'
 import ContactLine from '../../components/sections/ContactLine'
 import MemberCard from '../../components/cards/MemberCard'
-import { cn } from '../../lib/utils'
+import Terminal from '../../components/home/Terminal'
+import ClueCard from '../../components/home/ClueCard'
+import Countdown from '../../components/home/Countdown'
+import LevelArchive from '../../components/home/LevelArchive'
 
 function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -21,95 +24,143 @@ function Hero() {
   useGSAP(
     () => {
       if (reduced) return
-      gsap.from('.hero-meta', { opacity: 0, duration: 0.8, delay: 0.5, ease: 'power2.out' })
+      gsap.from('.hero-meta', { opacity: 0, y: 8, duration: 0.7, delay: 0.45, ease: 'power2.out' })
     },
     { scope: ref, dependencies: [reduced] },
   )
-  const spec = [
+  const facts = [
     { k: 'Members', v: SITE.memberCount },
-    { k: 'CTF level', v: '1 / day' },
-    { k: 'Cryptic level', v: '1 / day' },
-    { k: 'Run by', v: 'Students' },
+    { k: 'Tracks', v: 'CTF + cryptic' },
     { k: 'Lives on', v: 'Discord' },
   ]
 
   return (
     <section ref={ref} className="relative flex min-h-[100svh] flex-col pb-10 pt-[calc(var(--nav-h)+1.5rem)]">
       <div className="container-x hero-meta">
-        <Marker n="00" note="student-led cybersecurity">Sch1z0</Marker>
+        <Marker n="00" note="est. by students, run at night">Sch1z0</Marker>
       </div>
 
-      <div className="container-x mt-auto pt-24">
-        <SplitText as="h1" trigger="mount" delay={0.15} lines={['Capture flags.', 'Crack hunts.', 'Every day.']} className="t-mega max-w-[14ch]" lineClassName={(i) => (i === 2 ? 'text-accent-soft' : undefined)} />
+      <div className="container-x mt-auto pt-20">
+        <SplitText
+          as="h1"
+          trigger="mount"
+          delay={0.1}
+          lines={['Puzzles for', 'people who read', 'the source']}
+          className="t-mega max-w-[13ch]"
+          lineClassName={(i) => (i === 2 ? 'text-accent-soft' : undefined)}
+        />
       </div>
 
-      <div className="container-x hero-meta mt-12 grid items-end gap-10 md:mt-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="t-lead max-w-md">A student-led cybersecurity club. One new CTF level and one new cryptic hunt level, posted every day.</p>
+      <div className="container-x hero-meta mt-12 grid items-end gap-10 md:mt-14 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <p className="t-lead max-w-lg">
+            Sch1z0 is a student-run club for CTF players and cryptic hunters. Two new levels go up on the server every night, and the warm-up below works right here in your browser.
+          </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button href="/challenges" size="lg">See the challenges</Button>
-            <Button href="/about" size="lg" variant="ghost">About</Button>
+            <Button href="#warmup" size="lg">Try the warm-up</Button>
+            <Button href="/challenges" size="lg" variant="ghost">How levels work</Button>
           </div>
         </div>
-        <dl className="grid grid-cols-2 border-t border-line-strong sm:grid-cols-5 lg:col-span-7">
-          {spec.map((s) => (
-            <div key={s.k} className="border-b border-line py-4 pr-4 sm:border-b-0 sm:border-r sm:pl-4 sm:first:pl-0 sm:last:border-r-0">
-              <dt className="t-label text-mute">{s.k}</dt>
-              <dd className="t-mono mt-2 !text-[0.95rem] text-bone">{s.v}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="grid gap-8 border-t border-line-strong pt-6 sm:grid-cols-[auto_1fr] sm:gap-12 lg:col-span-6">
+          <Countdown />
+          <dl className="grid grid-cols-3 gap-4 self-end">
+            {facts.map((f) => (
+              <div key={f.k}>
+                <dt className="t-label text-mute">{f.k}</dt>
+                <dd className="mt-2 font-mono text-[0.92rem] text-bone">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   )
 }
 
-function Intro() {
+function Warmup() {
+  return (
+    <section id="warmup" className="section-y relative scroll-mt-[var(--nav-h)]">
+      <div className="container-x">
+        <Marker n="01" note="no account needed">Warm-up</Marker>
+        <div className="mb-12 mt-12 grid gap-6 lg:grid-cols-12">
+          <h2 className="t-h1 lg:col-span-7">Solve one before you join</h2>
+          <p className="t-body self-end lg:col-span-4 lg:col-start-9">
+            Two tiny levels, one of each kind. The terminal hides a flag in a picture of a cat. The clue next to it is one thirteen-step shuffle away from its answer.
+          </p>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <Terminal />
+          </div>
+          <div className="lg:col-span-4">
+            <ClueCard />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Archive() {
   return (
     <section className="section-y relative">
       <div className="container-x">
-        <Marker n="01" note="who we are">About</Marker>
-        <div className="mt-14 grid gap-12 lg:grid-cols-12">
-          <h2 className="t-h1 lg:col-span-6">A club for people who like hard problems.</h2>
-          <div className="space-y-6 lg:col-span-5 lg:col-start-8">
-            <p className="t-lead text-bone">
-              Sch1z0 is run by students and led by experienced CTF and cryptic hunt players. Every day there is a new CTF level and a new cryptic level waiting on the server.
-            </p>
-            <p className="t-body">
-              Nobody needs a background to start. Pick up a level, get stuck, ask in the channel, and work it out with the people around you. The next day, there is another one.
-            </p>
-            <Button href="/community" variant="text">How to join</Button>
-          </div>
+        <Marker n="02" note="sample levels">Archive</Marker>
+        <h2 className="t-h1 mb-12 mt-12 max-w-[18ch]">What a week of levels looks like</h2>
+        <LevelArchive />
+      </div>
+    </section>
+  )
+}
+
+function Night() {
+  return (
+    <section className="section-y relative">
+      <div className="container-x">
+        <Marker n="03" note="times in IST">A night on the server</Marker>
+        <div className="mt-12 grid gap-12 lg:grid-cols-12">
+          <h2 className="t-h1 lg:col-span-4">From drop to writeup</h2>
+          <Reveal as="ol" selector="li" className="lg:col-span-8">
+            {DAY.map((d) => (
+              <li key={d.t} className="grid grid-cols-[4.5rem_1fr] gap-6 border-t border-line py-6 last:border-b md:grid-cols-[6rem_12rem_1fr]">
+                <span className="font-mono text-[0.95rem] text-accent-soft">{d.t}</span>
+                <span className="font-display text-[1.15rem] font-medium text-bone [font-stretch:110%]">{d.title}</span>
+                <span className="t-body col-start-2 md:col-start-auto">{d.body}</span>
+              </li>
+            ))}
+          </Reveal>
         </div>
       </div>
     </section>
   )
 }
 
-/** The three disciplines as a ruled index: number, name, what it involves, where to go. */
-function WhatWeDo() {
-  const items = [
-    { n: '01', title: 'Capture the Flag', body: 'Exploit deliberately vulnerable systems, break weak crypto, dissect binaries and files. Real security skills, practised legally.', tags: ['Web', 'Crypto', 'Forensics', 'Rev', 'Misc'], to: '/challenges/ctf' },
-    { n: '02', title: 'Cryptic Hunts', body: 'Multi-layered puzzle trails where every clue hides a story. Decode, interpret, research, and leap only when the logic holds.', tags: ['Ciphers', 'OSINT', 'Wordplay', 'Lateral'], to: '/challenges/cryptic' },
-    { n: '03', title: 'Daily Levels', body: 'A new CTF level and a new cryptic level every day. Show up, solve, discuss, repeat.', tags: ['Daily CTF', 'Daily cryptic'], to: '/challenges' },
+/** The two tracks, described by what actually turns up in them. */
+function Tracks() {
+  const tracks = [
+    { n: 'A', title: 'Capture the flag', to: '/challenges/ctf', body: 'Break something that was built to be broken, then prove it with a flag.', shows: ['A web app with one bad assumption', 'A binary that lies about what it does', 'Crypto that someone rolled themselves', 'A disk image with a deleted folder'] },
+    { n: 'B', title: 'Cryptic hunts', to: '/challenges/cryptic', body: 'Follow a trail of clues where the answer is a word, a place or a name.', shows: ['A photo with the answer in the background', 'A poem that is also a cipher', 'A website with a page nobody links to', 'A song title, a date and a postcode'] },
   ]
   return (
     <section className="section-y relative">
       <div className="container-x">
-        <Marker n="02" note="three tracks">What we do</Marker>
-        <Reveal as="ol" selector="li" className="mt-14 grid border-l border-t border-line md:grid-cols-3">
-          {items.map((it) => (
-            <li key={it.n} className="border-b border-r border-line">
-              <Link to={it.to} className="group flex h-full min-h-[22rem] flex-col p-6 transition-colors duration-200 hover:bg-bone/[0.03] md:p-8">
+        <Marker n="04" note="two tracks">What turns up</Marker>
+        <Reveal as="ol" selector="li" className="mt-12 grid border-l border-t border-line md:grid-cols-2">
+          {tracks.map((t) => (
+            <li key={t.n} className="border-b border-r border-line">
+              <Link to={t.to} className="group flex h-full flex-col p-6 transition-colors duration-200 hover:bg-bone/[0.03] md:p-10">
                 <div className="flex items-center justify-between">
-                  <span className="t-mono text-mute group-hover:text-accent-soft">{it.n}</span>
+                  <span className="font-mono text-[0.8rem] text-mute">track {t.n}</span>
                   <ArrowUpRight className="h-5 w-5 text-mute transition-colors group-hover:text-accent-soft" strokeWidth={1.5} aria-hidden />
                 </div>
-                <h3 className="t-h2 mt-auto pt-16">{it.title}</h3>
-                <p className="t-body mt-4">{it.body}</p>
-                <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1">
-                  {it.tags.map((tag) => (
-                    <li key={tag} className="t-mono text-mute">{tag}</li>
+                <h3 className="t-display mt-12 !text-[clamp(2rem,4vw,3.6rem)]">{t.title}</h3>
+                <p className="t-body mt-4 max-w-md">{t.body}</p>
+                <ul className="mt-8 border-t border-line">
+                  {t.shows.map((s) => (
+                    <li key={s} className="flex gap-4 border-b border-line py-3 text-[0.95rem] text-mist">
+                      <span className="font-mono text-accent-soft">→</span>
+                      {s}
+                    </li>
                   ))}
                 </ul>
               </Link>
@@ -121,34 +172,18 @@ function WhatWeDo() {
   )
 }
 
-/** The two daily tracks as a split editorial spread: no cards, equal weight. */
-function DailyPreview() {
+function Overheard() {
   return (
     <section className="section-y relative">
       <div className="container-x">
-        <Marker n="03" note="posted daily">Daily</Marker>
-        <div className="mb-14 mt-14 grid gap-8 lg:grid-cols-12">
-          <h2 className="t-h1 lg:col-span-7">Two tracks, one level each, every day.</h2>
-          <p className="t-body self-end lg:col-span-4 lg:col-start-9">CTF and cryptic hunts carry equal weight. Do one, or both.</p>
-        </div>
-        <Reveal className="grid border-y border-line md:grid-cols-2">
-          {(['ctf', 'cryptic'] as const).map((id, i) => {
-            const t = TRACKS[id]
-            return (
-              <Link key={id} to={t.route} className={cn('group relative flex flex-col py-12 md:px-12 md:py-16', i === 0 ? 'md:pl-0' : 'border-t border-line md:border-l md:border-t-0 md:pr-0')}>
-                <div className="flex items-center justify-between">
-                  <span className="t-mono text-accent-soft">{t.code}</span>
-                  <span className="t-label text-mute">Daily</span>
-                </div>
-                <h3 className="t-h1 mt-16 transition-colors duration-300 group-hover:text-accent-soft">{t.name}</h3>
-                <p className="t-body mt-4 max-w-md">{t.summary}</p>
-                <span className="t-label mt-10 inline-flex items-center gap-3 text-bone">
-                  <span className="underline decoration-accent decoration-2 underline-offset-[6px]">Open the {t.name} track</span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-mute" strokeWidth={1.75} aria-hidden />
-                </span>
-              </Link>
-            )
-          })}
+        <Marker n="06" note="paraphrased, lovingly">Overheard in #general</Marker>
+        <Reveal as="ul" selector="li" className="mt-12 grid gap-x-12 md:grid-cols-2">
+          {OVERHEARD.map((q) => (
+            <li key={q} className="border-t border-line py-6 font-display text-[clamp(1.25rem,2vw,1.8rem)] font-medium leading-snug text-bone [font-stretch:108%]">
+              <span className="mr-3 font-mono text-[0.9rem] text-mute">&gt;</span>
+              {q}
+            </li>
+          ))}
         </Reveal>
       </div>
     </section>
@@ -166,7 +201,7 @@ function MembersPreview() {
   return (
     <section className="section-y relative">
       <div className="container-x">
-        <Marker n="04" note="core team">Members</Marker>
+        <Marker n="05" note="core team">Members</Marker>
         <div className="mb-14 mt-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <h2 className="t-h1">The people running it.</h2>
           <Button href="/members" variant="ghost">Full directory</Button>
@@ -184,14 +219,16 @@ function MembersPreview() {
 export default function Home() {
   return (
     <>
-      <title>Sch1z0: capture flags, crack hunts, every day</title>
+      <title>Sch1z0: puzzles for people who read the source</title>
       <meta name="description" content={SITE.description} />
       <Hero />
       <div className="relative bg-ink/80">
-        <Intro />
-        <WhatWeDo />
-        <DailyPreview />
+        <Warmup />
+        <Archive />
+        <Night />
+        <Tracks />
         <MembersPreview />
+        <Overheard />
         <FinalCTA />
         <div className="container-x pb-24">
           <ContactLine />

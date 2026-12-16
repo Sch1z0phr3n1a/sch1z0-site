@@ -15,7 +15,7 @@ type Props = {
   stagger?: number
 }
 
-/** A multi-line heading. The whole block fades in once; letters do not move on their own. */
+/** A multi-line heading. The whole block fades in once; letters do not move on their own. Trailing periods are dropped: headings end bare. */
 export default function SplitText({ lines, as: Tag = 'h2', className, lineClassName, trigger = 'scroll', delay = 0 }: Props) {
   const reduced = useReducedMotion()
   const motionProps = reduced
@@ -28,7 +28,7 @@ export default function SplitText({ lines, as: Tag = 'h2', className, lineClassN
       <motion.span className="block" {...motionProps}>
         {lines.map((line, i) => (
           <span key={i} className={cn('block', lineClassName?.(i))}>
-            {line}
+            {line.replace(/\.$/, '')}
           </span>
         ))}
       </motion.span>
