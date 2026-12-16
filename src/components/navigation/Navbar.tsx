@@ -5,6 +5,7 @@ import { ChevronDown } from 'lucide-react'
 import { NAV_ITEMS } from '../../data/navigation'
 import Logo from '../ui/Logo'
 import MobileMenu from './MobileMenu'
+import { Keycap, openPalette } from './CommandPalette'
 import { cn } from '../../lib/utils'
 
 const isActive = (pathname: string, to: string) => (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(to + '/'))
@@ -112,6 +113,14 @@ export default function Navbar() {
             </ul>
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={openPalette}
+                aria-label="Open the command palette"
+                className="hidden h-10 items-center gap-2 border border-line px-3 text-[0.86rem] text-mute transition-colors hover:border-line-strong hover:text-bone md:flex"
+              >
+                Jump to <Keycap>{/mac|iphone|ipad/i.test(navigator.userAgent) ? '⌘' : 'Ctrl'}</Keycap><Keycap>K</Keycap>
+              </button>
               <Link
                 to="/community"
                 className="t-label hidden h-10 items-center bg-accent px-5 !text-[0.82rem] !text-accent-ink transition-colors duration-150 hover:bg-accent-soft sm:inline-flex"

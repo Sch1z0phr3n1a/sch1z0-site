@@ -2,7 +2,7 @@
 
 The multi-page website for **Sch1z0**, a student-led cybersecurity collective (CTFs, cryptic hunts, unconventional problem-solving).
 
-**Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Three.js + React Three Fiber + Drei (custom GLSL) · GSAP + ScrollTrigger + SplitText · Motion (formerly Framer Motion) · React Bits · Astryx (HQ) · Hairline · Lenis · Lucide
+**Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Three.js + React Three Fiber + Drei (custom GLSL) · GSAP + ScrollTrigger + SplitText · Motion (formerly Framer Motion) · React Bits · Astryx (HQ) · Hairline · Lenis · Lucide · cmdk (command palette, Ctrl/⌘ K) · Sonner (toasts) · NumberFlow (drop countdown) · Embla (level carousel) · sugar-high (code highlighting)
 
 ## Run it
 
@@ -60,6 +60,10 @@ Answers are normalised (lowercase, letters and digits only) then hashed:
 ```bash
 node -e "console.log(require('crypto').createHash('sha256').update('youranswer').digest('hex'))"
 ```
+
+## Home page content
+
+The warm-up terminal, the cryptic clue, the sample levels, the night timeline and the "overheard" lines all live in `src/data/lively.ts`. They are illustrative writing, not a live feed: edit them freely. `DROP_HOUR_IST` sets the hour the countdown counts down to.
 
 ## React Bits
 

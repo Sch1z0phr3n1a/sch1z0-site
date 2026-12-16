@@ -4,7 +4,7 @@
  */
 export const SITE = {
   name: 'Sch1z0',
-  tagline: 'Capture flags. Crack hunts. Every day.',
+  tagline: 'Puzzles for people who read the source',
   description:
     'An independent, student-led cybersecurity collective exploring the world of CTFs, cryptic hunts, and unconventional problem-solving.',
   /** Set this to the production domain once it is final (used for canonical/OG URLs). */
